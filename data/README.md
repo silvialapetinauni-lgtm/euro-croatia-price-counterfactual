@@ -16,7 +16,7 @@ Si ottengono con `R/01_download_hicp.R`. Eurostat rivede le serie: annotare la d
 
 | File | Data download | Chi |
 |---|---|---|
-| `hicp_minr_I25.rds`, `hicp_iw.rds` | ottobre 2026 | Silvia |
+| `hicp_minr_I25.rds`, `hicp_iw.rds` | ottobre 2026 | |
 
 ## `processed/`
 
