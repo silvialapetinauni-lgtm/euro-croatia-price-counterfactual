@@ -1,7 +1,8 @@
 # Installa (se mancano) e carica i pacchetti usati nel progetto.
 
 packages <- c(
-  "eurostat",  # download dei dati Eurostat
+  "hicp",      # download dei dati Eurostat (ECOICOP v2)
+  "data.table",
   "dplyr",
   "tidyr",
   "readr",

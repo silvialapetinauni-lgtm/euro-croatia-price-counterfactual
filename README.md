@@ -38,7 +38,7 @@ e serve una riduzione di dimensione (fattori via PCA, lasso).
 
 - **Fonte**: Eurostat `prc_hicp_minr` — HICP, ECOICOP ver. 2, indici mensili, base 2025 = 100 (`I25`).
 - **Non** mescolare con il vecchio `prc_hicp_midx` (ECOICOP v1, base 2015).
-- **Pesi**: dataset Eurostat dei pesi HICP per voce (codice da verificare in Fase 1).
+- **Pesi**: Eurostat `prc_hicp_iw` (per mille, annuali, ECOICOP v2).
 - **Trattate**: Croazia (HR), CP00 + tutte le voci allo stesso livello ECOICOP dei controlli.
 - **Controlli**: altri paesi UE allo stesso livello ECOICOP. Esclusi: Croazia, Bulgaria
   (euro dal 2026, possibili anticipazioni), aggregati (EU, EA, EEA).
@@ -71,7 +71,8 @@ orizzonte 36, 61 origini). Placebo nel tempo e nello spazio, robustezze come da 
 .
 ├── R/                     # script di analisi, numerati in ordine di esecuzione
 │   ├── 00_setup.R         # installazione/caricamento pacchetti
-│   ├── 01_download_data.R # download da Eurostat (Fase 1)
+│   ├── 01_download_hicp.R # download indici e pesi da Eurostat + conteggi (Fase 1)
+│   ├── 02_verifica_dati.R # controlli dei dati rispetto al memorandum (Fase 1)
 │   ├── config.R           # parametri condivisi (date, esclusioni, kmax, CV)
 │   └── utils.R            # funzioni di supporto (trasformazioni, ecc.)
 ├── data/
@@ -90,7 +91,8 @@ Requisiti: R ≥ 4.2.
 
 ```r
 source("R/00_setup.R")         # installa i pacchetti mancanti
-source("R/01_download_data.R") # scarica prc_hicp_minr in data/raw/
+source("R/01_download_hicp.R") # indici, pesi e conteggi in data/raw/
+source("R/02_verifica_dati.R") # verifica dei dati, vedi docs/verifica_dati.md
 ```
 
 Tutti gli script vanno lanciati dalla cartella principale del repository.
@@ -98,8 +100,9 @@ Tutti gli script vanno lanciati dalla cartella principale del repository.
 ## Piano di lavoro
 
 - [ ] **Fase 0** — Approvazione del memorandum e mail al Prof. Barigozzi
-- [ ] **Fase 1** — Dati: download, verifica inizio serie croate, conteggio di N e T0, pulizia,
-      trasformazioni, tabella delle misure di politica croate
+- [ ] **Fase 1** — Dati
+  - [x] download, verifica inizio serie croate, conteggio di N e T0 ([verifica](docs/verifica_dati.md))
+  - [ ] pulizia, trasformazioni, tabella delle misure di politica croate
 - [ ] **Fase 2** — Cross-validation rolling e confronto fuori campione dei tre metodi
 - [ ] **Fase 3** — Stime principali (Bai e Wang, FarmTreat, effetti cumulati)
 - [ ] **Fase 4** — Placebo e robustezza
