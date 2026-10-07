@@ -1,0 +1,24 @@
+# Installa (se mancano) e carica i pacchetti usati nel progetto.
+
+packages <- c(
+  "eurostat",  # download dei dati Eurostat
+  "dplyr",
+  "tidyr",
+  "readr",
+  "lubridate",
+  "ggplot2",
+  "glmnet",    # lasso per FarmTreat
+  "sandwich"   # stimatori HAC per l'inferenza
+)
+
+missing <- packages[!packages %in% rownames(installed.packages())]
+if (length(missing) > 0) install.packages(missing)
+
+invisible(lapply(packages, library, character.only = TRUE))
+
+source("R/config.R")
+source("R/utils.R")
+
+for (p in c(path_raw, path_processed, path_figures, path_tables)) {
+  dir.create(p, showWarnings = FALSE, recursive = TRUE)
+}
