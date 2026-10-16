@@ -21,3 +21,7 @@ Thumbs.db
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+
+# Python
+__pycache__/
+output/tables/verifiche_stagionalita/cv_errori.csv
