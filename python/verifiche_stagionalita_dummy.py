@@ -107,7 +107,7 @@ pre = np.arange(TT) < T0
 t_iva = int(np.where(date == "2017-01-01")[0][0])
 
 
-def hr_destag(s, two_sets=None, drop_iva=None, excl_dates=()):
+def hr_destag(s, two_sets=None, drop_iva=None, excl_dates=(), solo_forma=False):
     """Destagionalizzazione del memorandum: medie del solo pre.
     TOTAL: due set (2005-12 e 2013-22); CP111: un set, senza gen. 2017.
     excl_dates: altri mesi da escludere dalle medie (impulsi)."""
@@ -120,9 +120,12 @@ def hr_destag(s, two_sets=None, drop_iva=None, excl_dates=()):
     regimi = [anno < 2013, anno >= 2013] if two_sets else [np.ones(TT, bool)]
     out_y = y.copy()
     for reg in regimi:
+        mu = np.array([y[reg & (mese == m) & pre & ~excl].mean() for m in range(1, 13)])
+        if solo_forma:   # il break cambia solo la forma, il livello e' quello di tutto il pre
+            mu = mu - mu.mean() + y[pre & ~excl].mean()
         for m in range(1, 13):
             ss = reg & (mese == m)
-            out_y[ss] = y[ss] - y[ss & pre & ~excl].mean()
+            out_y[ss] = y[ss] - mu[m - 1]
     return out_y
 
 
@@ -412,7 +415,7 @@ say(f"\n  Gennaio 2017: peso di CP111 nel TOTAL croato = {w17:.1f} per mille; co
     f" circa {w17/1000*(y_raw['CP111'][t_iva]-0.13):.2f} p.p.; t dell'impulso in TOTAL = {tT[t_iva]:+.2f}")
 
 # --- B.4 Break nella costante: sup-F di Andrews ----------------------------------------
-say("\n--- Break nella costante (sup-F di Andrews, trimming 15%; v.c. 5% = 8,85, 1% = 12,35) ---")
+say("\n--- Break nella costante (sup-F di Andrews, trimming 15%; v.c. 10% = 7,17, 5% = 8,85, 1% = 12,35) ---")
 
 
 def supF(y, Xb):
@@ -432,6 +435,7 @@ def supF(y, Xb):
 
 for s, kw, lab in [("TOTAL", dict(two_sets=False), "TOTAL, un set di medie"),
                    ("TOTAL", dict(two_sets=True), "TOTAL, due set di medie (memorandum)"),
+                   ("TOTAL", dict(two_sets=True, solo_forma=True), "TOTAL, due set, solo forma"),
                    ("CP111", dict(), "CP111, un set, senza gen. 2017")]:
     for fac_lab, F in FAC.items():
         y = hr_destag(s, **kw)[pre]
@@ -466,12 +470,15 @@ def counterfactual(s, dummies, **kw):
         excl[t_iva] = True
     reg = anno >= 2013 if kw.get("two_sets", s == "TOTAL") else np.ones(TT, bool)
     mu = np.array([yr[pre & reg & (mese == m) & ~excl].mean() for m in range(1, 13)])
+    if kw.get("solo_forma", False):
+        mu = mu - mu.mean() + yr[pre & ~excl].mean()
     lvl = np.cumsum(pred + mu[mese[~pre] - 1])
     return b, se, lvl[[0, 11, 35]]
 
 
 specs = {
     "TOTAL": [("memorandum: due set, nessuna dummy", {}, {}),
+              ("due set solo forma (livello di tutto il pre)", {}, dict(solo_forma=True)),
               ("un set di medie", {}, dict(two_sets=False)),
               ("due set + impulso gen. 2017", {"imp17": imp17}, {}),
               ("due set + impulso apr. 2022 (anche fuori dalle medie)", {"imp22": imp22}, dict(excl_dates=["2022-04-01"])),

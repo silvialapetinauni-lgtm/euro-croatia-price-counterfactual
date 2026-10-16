@@ -132,11 +132,13 @@ PARTE B. DUMMY (IMPULSI E GRADINI) PER LE SERIE CROATE
 
   Gennaio 2017: peso di CP111 nel TOTAL croato = 54.6 per mille; contributo dello shock IVA a TOTAL circa 0.09 p.p.; t dell'impulso in TOTAL = +0.91
 
---- Break nella costante (sup-F di Andrews, trimming 15%; v.c. 5% = 8,85, 1% = 12,35) ---
+--- Break nella costante (sup-F di Andrews, trimming 15%; v.c. 10% = 7,17, 5% = 8,85, 1% = 12,35) ---
   TOTAL, un set di medie                 gruppi (k=3)     sup-F =   4.15 a 2018-08
   TOTAL, un set di medie                 divisioni (k=2)  sup-F =   4.27 a 2014-09
   TOTAL, due set di medie (memorandum)   gruppi (k=3)     sup-F =   1.57 a 2018-08
   TOTAL, due set di medie (memorandum)   divisioni (k=2)  sup-F =   2.03 a 2012-02
+  TOTAL, due set, solo forma             gruppi (k=3)     sup-F =   6.94 a 2013-03
+  TOTAL, due set, solo forma             divisioni (k=2)  sup-F =   4.98 a 2013-03
   CP111, un set, senza gen. 2017         gruppi (k=3)     sup-F =   3.96 a 2019-12
   CP111, un set, senza gen. 2017         divisioni (k=2)  sup-F =   5.68 a 2013-04
 
@@ -147,6 +149,8 @@ PARTE B. DUMMY (IMPULSI E GRADINI) PER LE SERIE CROATE
   HR TOTAL
     memorandum: due set, nessuna dummy                         cost. +0.027 lambda [-0.242  0.012  0.083]
       controfattuale cumulato h=1,12,36: [ 0.92  6.2  13.  ]  diff. vs memorandum: [0. 0. 0.]
+    due set solo forma (livello di tutto il pre)               cost. +0.026 lambda [-0.238  0.     0.086]
+      controfattuale cumulato h=1,12,36: [ 0.89  6.56 14.16]  diff. vs memorandum: [-0.03  0.36  1.16]
     un set di medie                                            cost. +0.028 lambda [-0.244 -0.038  0.073]
       controfattuale cumulato h=1,12,36: [ 0.97  6.78 14.58]  diff. vs memorandum: [0.05 0.58 1.58]
     due set + impulso gen. 2017                                cost. +0.026 lambda [-0.243  0.01   0.083] imp17 +0.27 (t +0.9)
