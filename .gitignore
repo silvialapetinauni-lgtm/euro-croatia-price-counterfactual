@@ -21,3 +21,6 @@ Thumbs.db
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+
+# Python
+__pycache__/
