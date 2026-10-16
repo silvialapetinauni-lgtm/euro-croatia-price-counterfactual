@@ -22,10 +22,10 @@
 # Usa SOLO i controlli e, per la Croazia, SOLO il pre-trattamento:
 # nessuna informazione croata successiva a dicembre 2022.
 #
-# Input:   data/raw/hicp_minr_I25.rds   (scaricato da 01_download_hicp.R)
-# Output:  output/tables/livelli/*.csv
-#          output/tables/livelli/sintesi.txt
-#          output/figures/livelli_scree.png
+# Input:   data/raw/hicp_minr_I25.rds   (scaricato da R/fase1_dati/01_download_hicp.R)
+# Output:  output/fase1_scelte_trasformazioni/livelli/*.csv
+#          output/fase1_scelte_trasformazioni/livelli/sintesi.txt
+#          output/fase1_scelte_trasformazioni/livelli/livelli_scree.png
 #
 # Prima volta: install.packages(c("data.table", "glmnet"))
 # Da eseguire dalla cartella principale del progetto (come gli altri script).
@@ -35,9 +35,9 @@
 library(data.table)
 library(glmnet)
 
-out_dir <- "output/tables/livelli"
+out_dir <- "output/fase1_scelte_trasformazioni/livelli"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create("output/figures", recursive = TRUE, showWarnings = FALSE)
+dir.create("output/fase1_scelte_trasformazioni/livelli", recursive = TRUE, showWarnings = FALSE)
 
 # --- Parametri (dal memorandum v2.9) ---------------------------------
 ue27  <- c("AT","BE","BG","CY","CZ","DE","DK","EE","EL","ES","FI","FR","HR",
@@ -165,7 +165,7 @@ gen_corr <- function(L1, L2)   # correlazione generalizzata (Pelger e Xiong, 202
 
 # --- 1-4 e 6. Diagnostiche strutturali ---------------------------------
 variab <- autov <- criteri <- forza <- residui <- stabil <- list()
-png("output/figures/livelli_scree.png", width = 1000, height = 450)
+png("output/fase1_scelte_trasformazioni/livelli/livelli_scree.png", width = 1000, height = 450)
 par(mfrow = c(1, 2))
 
 for (l in names(ctrl)) {
@@ -339,4 +339,4 @@ cat(if (all(cmp$variazione <= soglia_regola))
       "=> Con la regola: DIVISIONI come specificazione principale.\n"
     else "=> Con la regola: GRUPPI come specificazione principale, divisioni come robustezza.\n")
 sink()
-cat("\nFatto. Risultati in", out_dir, "e output/figures/livelli_scree.png\n")
+cat("\nFatto. Risultati in", out_dir, "e output/fase1_scelte_trasformazioni/livelli/livelli_scree.png\n")

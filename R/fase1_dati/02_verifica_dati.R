@@ -4,7 +4,7 @@
 # all'analisi del memorandum (campioni, donor pool, CV, placebo, pesi,
 # struttura fattoriale). Non modifica i dati.
 #
-# Output: output/tables/verifica_dati.csv (un controllo per riga, OK/NO)
+# Output: output/fase1_dati/verifica_dati.csv (un controllo per riga, OK/NO)
 # Da lanciare dalla cartella principale del repository.
 # =====================================================================
 
@@ -122,6 +122,7 @@ controlla("Numero di fattori Bai-Ng IC_p2 (kmax = 15)", which.min(ic), which.min
 
 ris <- rbindlist(risultati)
 print(ris, nrows = Inf)
-dir.create(path_tables, showWarnings = FALSE, recursive = TRUE)
-fwrite(ris, file.path(path_tables, "verifica_dati.csv"))
+out_dir <- file.path(path_output, "fase1_dati")
+dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+fwrite(ris, file.path(out_dir, "verifica_dati.csv"))
 if (any(ris$esito == "NO")) message("ATTENZIONE: alcuni controlli non sono superati")

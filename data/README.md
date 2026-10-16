@@ -10,9 +10,9 @@ File presenti:
 |---|---|---|
 | `hicp_minr_I25.rds` | Indici HICP mensili, ECOICOP v2, base 2025 = 100, 1996-01 – 2025-12, UE27 + NO, IS, CH | Eurostat `prc_hicp_minr` |
 | `hicp_iw.rds` | Pesi delle voci (per mille), annuali 2005–2025 | Eurostat `prc_hicp_iw` |
-| `conteggi.csv` | N, n0, T0 per livello COICOP | prodotto da `R/01_download_hicp.R` |
+| `conteggi.csv` | N, n0, T0 per livello COICOP | prodotto da `R/fase1_dati/01_download_hicp.R` |
 
-Si ottengono con `R/01_download_hicp.R`. Eurostat rivede le serie: annotare la data del download.
+Si ottengono con `R/fase1_dati/01_download_hicp.R`. Eurostat rivede le serie: annotare la data del download.
 
 | File | Data download | Chi |
 |---|---|---|
@@ -20,5 +20,7 @@ Si ottengono con `R/01_download_hicp.R`. Eurostat rivede le serie: annotare la d
 
 ## `processed/`
 
-Dati prodotti dagli script (filtri, variazioni log mensili, destagionalizzazione,
-standardizzazione). Si possono sempre ricreare da `raw/`.
+Dati trasformati secondo il MEMORANDUM v2.11, prodotti da `R/fase1_dati/03_trasforma_dati.R`
+(variazioni log mensili, destagionalizzazione, standardizzazione dei controlli).
+Si possono sempre ricreare da `raw/`. Elenco e contenuto di ogni file in
+[`processed/README.md`](processed/README.md).

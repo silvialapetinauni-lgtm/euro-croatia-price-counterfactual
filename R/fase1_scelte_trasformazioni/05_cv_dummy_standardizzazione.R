@@ -21,7 +21,7 @@
 # gradino 1. Le medie stagionali croate escludono i mesi con un impulso.
 #
 # Input:  data/raw/hicp_minr_I25.rds
-# Output: output/tables/verifiche_stagionalita/cv_*.csv e cv_sintesi.txt
+# Output: output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/cv_*.csv e cv_sintesi.txt
 # Prima volta: install.packages(c("data.table", "glmnet"))
 # Da eseguire dalla cartella principale del progetto. Tempo: circa 10 minuti.
 # =====================================================================
@@ -29,7 +29,7 @@
 library(data.table)
 library(glmnet)
 
-out_dir <- "output/tables/verifiche_stagionalita"
+out_dir <- "output/fase1_scelte_trasformazioni/stagionalita_standardizzazione"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 ue27  <- c("AT","BE","BG","CY","CZ","DE","DK","EE","EL","ES","FI","FR","HR",

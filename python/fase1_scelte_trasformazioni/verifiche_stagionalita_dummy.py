@@ -20,8 +20,8 @@ come nel memorandum (non sono trattati). Nessun dato croato del post entra
 nei calcoli.
 
 Uso (dalla cartella principale del progetto, come gli script R):
-      python3 python/verifiche_stagionalita_dummy.py
-Output: output/tables/verifiche_stagionalita/ ; sintesi in docs/verifiche_stagionalita_dummy.md
+      python3 python/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.py
+Output: output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/ ; sintesi in docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md
 Pacchetti: numpy, pandas, pyreadr.
 """
 
@@ -33,7 +33,7 @@ import pyreadr
 import os
 
 RAW = "data/raw/"
-OUT = "output/tables/verifiche_stagionalita/"
+OUT = "output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/"
 os.makedirs(OUT, exist_ok=True)
 f_hicp = sys.argv[1] if len(sys.argv) > 1 else RAW + "hicp_minr_I25.rds"
 f_iw = sys.argv[2] if len(sys.argv) > 2 else RAW + "hicp_iw.rds"

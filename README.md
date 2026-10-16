@@ -4,7 +4,7 @@ Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, U
 
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Il memorandum completo del progetto è in [`docs/memorandum_progetto.pdf`](docs/memorandum_progetto.pdf).
+Il memorandum completo del progetto è in [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf).
 
 ## Domanda di ricerca
 
@@ -65,48 +65,94 @@ Dettagli su dove mettere i file in [`data/README.md`](data/README.md).
 Validazione: cross-validation rolling-origin solo sul pre-trattamento (finestra iniziale 120 mesi,
 orizzonte 36, 61 origini). Placebo nel tempo e nello spazio, robustezze come da Sezione 8 del memorandum.
 
+## Dove trovo cosa (guida rapida)
+
+| Mi serve… | Dove |
+|---|---|
+| il memorandum (riferimento per tutte le scelte) | [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) |
+| cambiare un parametro (paesi, date, `kmax`, CV) | [`R/config.R`](R/config.R) |
+| riscaricare i dati da Eurostat | [`R/fase1_dati/01_download_hicp.R`](R/fase1_dati/01_download_hicp.R) → `data/raw/` |
+| sapere se i dati vanno bene | [`docs/fase1_dati/verifica_dati.md`](docs/fase1_dati/verifica_dati.md) |
+| **i dati pronti per l'analisi** (variazioni, destagionalizzati, standardizzati) | [`data/processed/`](data/processed/) — elenco file in [`data/processed/README.md`](data/processed/README.md) |
+| rigenerare i dati pronti | [`R/fase1_dati/03_trasforma_dati.R`](R/fase1_dati/03_trasforma_dati.R) |
+| perché due blocchi croati, gennaio 2017, standardizzazione, gruppi vs divisioni | [`docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md`](docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md) e [`R/fase1_scelte_trasformazioni/`](R/fase1_scelte_trasformazioni/) |
+| tabelle e grafici prodotti | [`output/`](output/), una sottocartella per fase |
+| tabella delle misure di politica croate | [`docs/fase1_dati/misure_politica_croate.md`](docs/fase1_dati/misure_politica_croate.md) |
+| cosa è stato fatto nelle sessioni | [`docs/sessioni/`](docs/sessioni/) |
+| il paper | [`paper/`](paper/) |
+
+Nella CV (Fase 2) si parte dai file `data/processed/*_inflazione_grezza` e si ricalcolano
+medie stagionali e standardizzazione in ogni finestra; nelle stime (Fase 3) si usano i file
+`*_destag_*`, `hr_destag_2blocchi` e `benchmark_*_destag`.
+
 ## Struttura del repository
+
+La stessa divisione per fase si ripete in `R/`, `docs/` e `output/`: script, note e risultati
+di una fase hanno lo stesso nome di cartella. Ogni cartella di script ha un `README.md` con
+cosa fa ciascun file.
 
 ```
 .
-├── R/                     # script di analisi, numerati in ordine di esecuzione
-│   ├── 00_setup.R         # installazione/caricamento pacchetti
-│   ├── 01_download_hicp.R # download indici e pesi da Eurostat + conteggi (Fase 1)
-│   ├── 02_verifica_dati.R # controlli dei dati rispetto al memorandum (Fase 1)
-│   ├── config.R           # parametri condivisi (date, esclusioni, kmax, CV)
-│   └── utils.R            # funzioni di supporto (trasformazioni, ecc.)
+├── R/
+│   ├── 00_setup.R                     # installa e carica i pacchetti
+│   ├── config.R                       # parametri condivisi (date, paesi, kmax, CV)
+│   ├── utils.R                        # funzioni di supporto
+│   ├── fase1_dati/                    # FASE 1: dati
+│   │   ├── 01_download_hicp.R         #   download Eurostat + conteggi N, n0, T0
+│   │   ├── 02_verifica_dati.R         #   controlli dei dati rispetto al memorandum
+│   │   └── 03_trasforma_dati.R        #   trasformazioni v2.11 -> data/processed/
+│   ├── fase1_scelte_trasformazioni/   # FASE 1: verifiche che hanno deciso le trasformazioni
+│   │   ├── 04_confronto_livelli.R     #   gruppi vs divisioni ECOICOP
+│   │   └── 05_cv_dummy_standardizzazione.R  # dummy croate e standardizzazione (CV)
+│   ├── fase2_cv/                      # FASE 2: cross-validation rolling (da fare)
+│   ├── fase3_stime/                   # FASE 3: Bai e Wang, FarmTreat, benchmark (da fare)
+│   └── fase4_robustezza/              # FASE 4: placebo e robustezza (da fare)
+├── python/
+│   └── fase1_scelte_trasformazioni/   # Canova-Hansen, shock, grafici standardizzazione
 ├── data/
-│   ├── raw/               # dati originali, mai modificati a mano
-│   └── processed/         # dati puliti e trasformati prodotti dagli script
-├── docs/                  # memorandum, note, tabella delle misure di politica croate
+│   ├── raw/                           # dati Eurostat originali: non si toccano
+│   └── processed/                     # dati trasformati, pronti per CV e stime
+├── docs/
+│   ├── memorandum/                    # memorandum del progetto
+│   ├── fase1_dati/                    # report verifica dati, misure di politica croate
+│   ├── fase1_scelte_trasformazioni/   # sintesi delle decisioni su stagionalità e standardizzazione
+│   └── sessioni/                      # resoconti delle sessioni di lavoro
 ├── output/
-│   ├── figures/
-│   └── tables/
-└── paper/                 # paper finale (in inglese)
+│   ├── fase1_dati/                    # verifica_dati.csv
+│   └── fase1_scelte_trasformazioni/
+│       ├── livelli/                   # confronto gruppi vs divisioni
+│       └── stagionalita_standardizzazione/  # tabelle CV, Canova-Hansen; figure/ con i grafici
+└── paper/                             # paper finale (in inglese)
 ```
+
+Convenzioni: tutti gli script si lanciano dalla cartella principale del repository; gli script
+sono numerati in ordine di esecuzione su tutto il progetto (il prossimo è `06_`); ogni script
+nuovo va nella cartella della sua fase e salva in `output/<fase>/`.
 
 ## Come iniziare
 
-Requisiti: R ≥ 4.2.
+Requisiti: R ≥ 4.2 (Python 3 solo per le verifiche in `python/`).
 
 ```r
-source("R/00_setup.R")         # installa i pacchetti mancanti
-source("R/01_download_hicp.R") # indici, pesi e conteggi in data/raw/
-source("R/02_verifica_dati.R") # verifica dei dati, vedi docs/verifica_dati.md
+source("R/00_setup.R")                    # installa i pacchetti mancanti
+source("R/fase1_dati/01_download_hicp.R") # indici, pesi e conteggi in data/raw/ (salta se già presenti)
+source("R/fase1_dati/02_verifica_dati.R") # verifica dei dati
+source("R/fase1_dati/03_trasforma_dati.R")# dati pronti in data/processed/ (circa 20 secondi)
 ```
-
-Tutti gli script vanno lanciati dalla cartella principale del repository.
 
 ## Piano di lavoro
 
-- [ ] **Fase 0** — Approvazione del memorandum e mail al Prof. Barigozzi
-- [ ] **Fase 1** — Dati
-  - [x] download, verifica inizio serie croate, conteggio di N e T0 ([verifica](docs/verifica_dati.md))
-  - [ ] pulizia, trasformazioni, tabella delle misure di politica croate
-- [ ] **Fase 2** — Cross-validation rolling e confronto fuori campione dei tre metodi
-- [ ] **Fase 3** — Stime principali (Bai e Wang, FarmTreat, effetti cumulati)
-- [ ] **Fase 4** — Placebo e robustezza
-- [ ] **Fase 5** — Scrittura del paper
+| Fase | Cosa | Script | Stato |
+|---|---|---|---|
+| 0 | Approvazione del memorandum, mail al Prof. Barigozzi | — | da fare |
+| 1 | Download, verifica dati, conteggi N e T0 | `R/fase1_dati/01`–`02` | fatto |
+| 1 | Scelte su livello, stagionalità, dummy, standardizzazione | `R/fase1_scelte_trasformazioni/` | fatto |
+| 1 | Trasformazioni (MEMORANDUM v2.11) | `R/fase1_dati/03` | fatto |
+| 1 | Tabella delle misure di politica croate | `docs/fase1_dati/misure_politica_croate.md` | da fare |
+| 2 | Cross-validation rolling e confronto fuori campione dei tre metodi | `R/fase2_cv/` | da fare |
+| 3 | Stime principali (Bai e Wang, FarmTreat, effetti cumulati) | `R/fase3_stime/` | da fare |
+| 4 | Placebo e robustezza | `R/fase4_robustezza/` | da fare |
+| 5 | Scrittura del paper | `paper/` | da fare |
 
 ## Regole di lavoro
 

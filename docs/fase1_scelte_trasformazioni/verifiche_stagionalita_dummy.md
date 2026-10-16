@@ -4,13 +4,13 @@ Verifiche per la Sezione 5.5 del memorandum. Script (da lanciare dalla cartella 
 
 ```
 pip install numpy pandas pyreadr matplotlib
-python3 python/verifiche_stagionalita_dummy.py   # Canova-Hansen, ricerca di shock, test sui break
-python3 python/verifiche_standardizzazione.py    # standardizzazione + grafici
-Rscript R/05_cv_dummy_standardizzazione.R        # cross-validation (circa 2 minuti)
+python3 python/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.py   # Canova-Hansen, ricerca di shock, test sui break
+python3 python/fase1_scelte_trasformazioni/verifiche_standardizzazione.py    # standardizzazione + grafici
+Rscript R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.R        # cross-validation (circa 2 minuti)
 ```
 
-Risultati in `output/tables/verifiche_stagionalita/`, grafici in
-`output/figures/standardizzazione_*.png`.
+Risultati in `output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/`, grafici in
+`output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_*.png`.
 
 | Questione | Decisione |
 |---|---|
@@ -140,16 +140,16 @@ serie più volatili:
 Le deviazioni standard dei gruppi vanno da 0,04 (affitti tedeschi) a 11,8: un rapporto di
 270 a 1. Il 5% delle serie più volatili fa il 49% della varianza.
 
-![Esempi](../output/figures/standardizzazione_1_esempi.png)
+![Esempi](../../output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_1_esempi.png)
 
-![Deviazioni standard](../output/figures/standardizzazione_2_dev_standard.png)
+![Deviazioni standard](../../output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_2_dev_standard.png)
 
-![Composizione dei fattori](../output/figures/standardizzazione_5_composizione_fattori_divisioni.png)
+![Composizione dei fattori](../../output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_5_composizione_fattori_divisioni.png)
 
 Il primo fattore standardizzato (blu) mostra lo shock energetico 2021-22, un motore europeo
 vero; quello non standardizzato (arancione) è rumore stagionale di poche voci.
 
-![Primo fattore](../output/figures/standardizzazione_6_primo_fattore.png)
+![Primo fattore](../../output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_6_primo_fattore.png)
 
 ## 5. Nota su gruppi o divisioni
 

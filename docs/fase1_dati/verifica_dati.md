@@ -1,7 +1,7 @@
 # Verifica dei dati (Fase 1)
 
 Risultato di `R/02_verifica_dati.R` sui dati in `data/raw/` (Eurostat `prc_hicp_minr`, unità I25,
-e `prc_hicp_iw`, scaricati a ottobre 2026). Tabella completa: `output/tables/verifica_dati.csv`.
+e `prc_hicp_iw`, scaricati a ottobre 2026). Tabella completa: `output/fase1_dati/verifica_dati.csv`.
 
 **Esito: i dati sono adatti all'analisi descritta nel memorandum.** Tutti i 27 controlli sono superati.
 
