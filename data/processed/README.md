@@ -1,6 +1,6 @@
 # Dati trasformati (MEMORANDUM v2.11)
 
-Prodotti da `R/03_trasforma_dati.R` il 16/10/2026 a partire da `data/raw/hicp_minr_I25.rds`. Ogni file e' salvato in `.rds` e `.csv`.
+Prodotti da `R/fase1_dati/03_trasforma_dati.R` il 16/10/2026 a partire da `data/raw/hicp_minr_I25.rds`. Ogni file e' salvato in `.rds` e `.csv`.
 Formato largo: una riga per mese (gen 2005 - dic 2025, 252 mesi), colonna `time` e una colonna per serie (`PAESE_VOCE`).
 Variazioni mensili: y_t = 100 * (log P_t - log P_{t-1}), in punti percentuali.
 

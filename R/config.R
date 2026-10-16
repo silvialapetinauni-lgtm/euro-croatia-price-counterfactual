@@ -1,11 +1,10 @@
-# Parametri condivisi del progetto (vedi docs/memorandum_progetto.pdf).
+# Parametri condivisi del progetto (vedi docs/memorandum/memorandum_progetto.pdf).
 # Ogni script fa source("R/config.R") invece di ridefinire questi valori.
 
 # --- Percorsi ---------------------------------------------------------------
 path_raw       <- "data/raw"
 path_processed <- "data/processed"
-path_figures   <- "output/figures"
-path_tables    <- "output/tables"
+path_output    <- "output"         # risultati: una sottocartella per fase
 
 # --- Dati -------------------------------------------------------------------
 dataset_hicp <- "prc_hicp_minr"  # ECOICOP v2, NON mescolare con prc_hicp_midx

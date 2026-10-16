@@ -13,11 +13,11 @@ Controlli:
      fattore (numero effettivo di serie = 1 / somma dei pesi al quadrato);
   4. quanto si somigliano i due spazi dei fattori (correlazioni canoniche);
   5. R2 delle serie croate (TOTAL, CP111) sui fattori nel pre.
-La cross-validation (il criterio decisivo) e' in R/05_cv_dummy_standardizzazione.R.
+La cross-validation (il criterio decisivo) e' in R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.R.
 
-Figure in output/figures/standardizzazione_*.png; tabelle in
-output/tables/verifiche_stagionalita/standardizzazione.txt.
-Uso, dalla cartella principale del progetto:  python3 python/verifiche_standardizzazione.py
+Figure in output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/standardizzazione_*.png; tabelle in
+output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/standardizzazione.txt.
+Uso, dalla cartella principale del progetto:  python3 python/fase1_scelte_trasformazioni/verifiche_standardizzazione.py
 Pacchetti: numpy, pandas, pyreadr, matplotlib.
 """
 
@@ -29,8 +29,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-FIG = "output/figures/"
-OUT = "output/tables/verifiche_stagionalita/"
+FIG = "output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/figure/"
+OUT = "output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/"
 os.makedirs(FIG, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 
