@@ -76,12 +76,13 @@ orizzonte 36, 61 origini). Placebo nel tempo e nello spazio, robustezze come da 
 | **i dati pronti per l'analisi** (variazioni, destagionalizzati, standardizzati) | [`data/processed/`](data/processed/) — elenco file in [`data/processed/README.md`](data/processed/README.md) |
 | rigenerare i dati pronti | [`R/fase1_dati/03_trasforma_dati.R`](R/fase1_dati/03_trasforma_dati.R) |
 | perché due blocchi croati, gennaio 2017, standardizzazione, gruppi vs divisioni | [`docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md`](docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md) e [`R/fase1_scelte_trasformazioni/`](R/fase1_scelte_trasformazioni/) |
+| cosa c'è in ogni file di dati e in quale fase si usa | [`data/README.md`](data/README.md), [`data/raw/README.md`](data/raw/README.md), [`data/processed/README.md`](data/processed/README.md) e i README delle sottocartelle |
 | tabelle e grafici prodotti | [`output/`](output/), una sottocartella per fase |
 | tabella delle misure di politica croate | [`docs/fase1_dati/misure_politica_croate.md`](docs/fase1_dati/misure_politica_croate.md) |
 | cosa è stato fatto nelle sessioni | [`docs/sessioni/`](docs/sessioni/) |
 | il paper | [`paper/`](paper/) |
 
-Nella CV (Fase 2) si parte dai file `data/processed/*_inflazione_grezza` e si ricalcolano
+Nella CV (Fase 2) si parte dai file `*_inflazione_grezza` (in `data/processed/croazia/` e `controlli_*/`) e si ricalcolano
 medie stagionali e standardizzazione in ogni finestra; nelle stime (Fase 3) si usano i file
 `*_destag_*`, `hr_destag_2blocchi` e `benchmark_*_destag`.
 
@@ -112,6 +113,11 @@ cosa fa ciascun file.
 ├── data/
 │   ├── raw/                           # dati Eurostat originali: non si toccano
 │   └── processed/                     # dati trasformati, pronti per CV e stime
+│       ├── croazia/                   #   HR_TOTAL, HR_CP111 (grezze, destag. a 2 blocchi, medie)
+│       ├── controlli_gruppi/          #   1.113 serie: grezze, destag nostd, destag std
+│       ├── controlli_divisioni/       #   325 serie: idem
+│       ├── benchmark/                 #   TOTAL e CP111 dei 25 paesi
+│       └── supporto/                  #   calendario, deviazioni standard, elenchi serie
 ├── docs/
 │   ├── memorandum/                    # memorandum del progetto
 │   ├── fase1_dati/                    # report verifica dati, misure di politica croate
