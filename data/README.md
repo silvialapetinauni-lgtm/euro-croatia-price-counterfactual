@@ -1,26 +1,18 @@
 # Dati
 
-## `raw/`
+Due cartelle, una per stato del dato:
 
-Dati originali così come scaricati da Eurostat. Non vanno modificati a mano.
+| Cartella | Cosa contiene | Chi la produce | Si modifica a mano? |
+|---|---|---|---|
+| [`raw/`](raw/) | dati Eurostat originali, così come scaricati | `R/fase1_dati/01_download_hicp.R` | **no, mai** |
+| [`processed/`](processed/) | dati trasformati (variazioni, destagionalizzazione, standardizzazione) pronti per CV e stime | `R/fase1_dati/03_trasforma_dati.R` | no: si rigenerano dallo script |
 
-File presenti:
+Percorso nella pipeline:
 
-| File | Contenuto | Fonte |
-|---|---|---|
-| `hicp_minr_I25.rds` | Indici HICP mensili, ECOICOP v2, base 2025 = 100, 1996-01 – 2025-12, UE27 + NO, IS, CH | Eurostat `prc_hicp_minr` |
-| `hicp_iw.rds` | Pesi delle voci (per mille), annuali 2005–2025 | Eurostat `prc_hicp_iw` |
-| `conteggi.csv` | N, n0, T0 per livello COICOP | prodotto da `R/fase1_dati/01_download_hicp.R` |
+```
+Eurostat ──01_download──► raw/ ──02_verifica (controlli)
+                           │
+                           └──03_trasforma──► processed/ ──► Fase 2 (CV) ──► Fase 3 (stime) ──► Fase 4 (robustezza)
+```
 
-Si ottengono con `R/fase1_dati/01_download_hicp.R`. Eurostat rivede le serie: annotare la data del download.
-
-| File | Data download | Chi |
-|---|---|---|
-| `hicp_minr_I25.rds`, `hicp_iw.rds` | ottobre 2026 | |
-
-## `processed/`
-
-Dati trasformati secondo il MEMORANDUM v2.11, prodotti da `R/fase1_dati/03_trasforma_dati.R`
-(variazioni log mensili, destagionalizzazione, standardizzazione dei controlli).
-Si possono sempre ricreare da `raw/`. Elenco e contenuto di ogni file in
-[`processed/README.md`](processed/README.md).
+Ogni cartella ha un README con la descrizione dei file e dello step in cui si usano.
