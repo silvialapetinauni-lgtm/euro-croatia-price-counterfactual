@@ -2,9 +2,13 @@
 # 02_verifica_dati.R
 # Verifica che i dati scaricati con 01_download_hicp.R siano adatti
 # all'analisi del memorandum (campioni, donor pool, CV, placebo, pesi,
-# struttura fattoriale). Non modifica i dati.
+# struttura fattoriale, rumore delle serie croate). Non modifica i dati.
+#
+# La parte "Rumore delle serie croate" (memorandum v2.12, Sez. 6) usa i file
+# di data/processed/: lanciare prima R/fase1_dati/03_trasforma_dati.R.
 #
 # Output: output/fase1_dati/verifica_dati.csv (un controllo per riga, OK/NO)
+#         output/fase1_dati/rumore_serie_croate.csv (varianza spiegata e R2 pre)
 # Da lanciare dalla cartella principale del repository.
 # =====================================================================
 
@@ -120,9 +124,69 @@ controlla("Varianza spiegata da 1 / 3 / 5 / 10 fattori (%)",
           paste(round(100 * quota_fatt[c(1, 3, 5, 10)], 1), collapse = " / "), TRUE)
 controlla("Numero di fattori Bai-Ng IC_p2 (kmax = 15)", which.min(ic), which.min(ic) < bai_ng_kmax)
 
+# --- Rumore delle serie croate (memorandum Sez. 6) ----------------------
+# Quanto i fattori dei controlli spiegano TOTAL e CP111 croati prima dell'euro.
+# Solo pre (gen 2005 - dic 2022). Controlli: medie stagionali e standardizzazione
+# ricalcolate sul solo pre dai file grezzi. Serie croate: destagionalizzate a
+# due blocchi (medie gia' calcolate sul solo pre). Pannelli e k come i metodi:
+# divisioni k = 2 (Bai e Wang, Bai e Ng), gruppi k = 14 (PCR/FarmTreat), gruppi
+# k = 3 (Bai e Ng IC_p2, confronto con la Tabella 14 del memorandum).
+pp <- file.path(path_processed)
+if (!file.exists(file.path(pp, "croazia", "hr_destag_2blocchi.rds")))
+  stop("Mancano i file di data/processed/: lanciare prima R/fase1_dati/03_trasforma_dati.R")
+hr  <- readRDS(file.path(pp, "croazia", "hr_destag_2blocchi.rds"))
+cal <- readRDS(file.path(pp, "supporto", "calendario.rds"))
+pre <- !cal$post
+stopifnot(identical(hr$time, cal$time), sum(pre) == T0)
+
+# Controlli del solo pre: tolte le medie per mese, poi (se std) divisi per la sd
+prepara <- function(liv, std) {
+  X <- as.matrix(readRDS(file.path(pp, paste0("controlli_", liv),
+                                   paste0("controlli_", liv, "_inflazione_grezza.rds")))[pre, -1])
+  m <- cal$mese[pre]
+  for (k in 1:12) X[m == k, ] <- sweep(X[m == k, , drop = FALSE], 2, colMeans(X[m == k, , drop = FALSE]))
+  if (std) X <- sweep(X, 2, apply(X, 2, sd), "/")
+  X
+}
+
+config <- data.table(pannello = c("divisioni", "gruppi", "gruppi"), k = c(2, 14, 3),
+                     uso = c("Bai e Wang, Bai e Ng", "PCR, FarmTreat", "confronto Tab. 14 (Bai-Ng IC_p2)"))
+rumore <- list()
+for (std in c(TRUE, FALSE)) for (liv in unique(config$pannello)) {
+  X  <- prepara(liv, std)
+  pc <- prcomp(X, center = FALSE, scale. = FALSE)
+  quota <- cumsum(pc$sdev^2) / sum(pc$sdev^2)
+  for (i in which(config$pannello == liv)) {
+    k <- config$k[i]
+    F <- pc$x[, 1:k, drop = FALSE]
+    r2 <- sapply(c("HR_TOTAL", "HR_CP111"), function(s) {
+      y <- hr[[s]][pre]
+      Z <- if (s == "HR_CP111") cbind(F, iva2017 = cal$impulso_CP111_2017[pre]) else F
+      summary(lm(y ~ Z))$r.squared
+    })
+    rumore[[length(rumore) + 1]] <- data.table(
+      versione = if (std) "standardizzata" else "non standardizzata", pannello = liv,
+      N = ncol(X), k = k, uso = config$uso[i],
+      var_1 = quota[1], var_3 = quota[3], var_5 = quota[5], var_k = quota[k],
+      R2_TOTAL = r2[["HR_TOTAL"]], R2_CP111 = r2[["HR_CP111"]])
+  }
+}
+rumore <- rbindlist(rumore)
+num <- c("var_1", "var_3", "var_5", "var_k", "R2_TOTAL", "R2_CP111")
+rumore[, (num) := lapply(.SD, round, 3), .SDcols = num]
+print(rumore)
+
+pr <- rumore[versione == "standardizzata"]
+for (i in seq_len(nrow(pr)))
+  controlla(sprintf("Rumore (std, %s k=%d): varianza spiegata %% / R2 pre TOTAL / R2 pre CP111",
+                    pr$pannello[i], pr$k[i]),
+            sprintf("%.1f / %.2f / %.2f", 100 * pr$var_k[i], pr$R2_TOTAL[i], pr$R2_CP111[i]),
+            pr$R2_TOTAL[i] > 0.1 && pr$R2_CP111[i] > 0.1)
+
 ris <- rbindlist(risultati)
 print(ris, nrows = Inf)
 out_dir <- file.path(path_output, "fase1_dati")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 fwrite(ris, file.path(out_dir, "verifica_dati.csv"))
+fwrite(rumore, file.path(out_dir, "rumore_serie_croate.csv"))
 if (any(ris$esito == "NO")) message("ATTENZIONE: alcuni controlli non sono superati")
