@@ -11,7 +11,7 @@
 #         output/fase1_dati/rumore_serie_croate.csv (varianza spiegata e R2 pre)
 #         output/fase1_dati/numero_fattori.csv (IC_p2 e rapporto tra autovalori, campione intero e pre)
 #         output/fase1_dati/stagionalita_hr_break.csv (test F sui due blocchi)
-#         output/fase1_dati/figure/medie_stagionali_hr.png
+#         output/fase1_dati/figure/medie_stagionali_hr.png, scree_controlli.png
 # Da lanciare dalla cartella principale del repository.
 # =====================================================================
 
@@ -216,6 +216,23 @@ for (campione in c("intero", "pre")) for (std in c(TRUE, FALSE)) for (liv in c("
 }
 nfatt <- rbindlist(nfatt)
 print(nfatt)
+
+# Scree plot sul campione di stima (2005-2025), controlli standardizzati
+dir.create(file.path(path_output, "fase1_dati", "figure"), showWarnings = FALSE, recursive = TRUE)
+png(file.path(path_output, "fase1_dati", "figure", "scree_controlli.png"),
+    width = 1600, height = 650, res = 160)
+par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+for (liv in c("divisioni", "gruppi")) {
+  X  <- pannello_intero(liv, TRUE)
+  ev <- eigen(tcrossprod(X), symmetric = TRUE, only.values = TRUE)$values
+  q  <- 100 * ev[1:15] / sum(ev)
+  k_ic <- nfatt[campione == "intero" & versione == "standardizzata" & pannello == liv, k_ICp2]
+  plot(1:15, q, type = "l", col = "grey60", xlab = "component", ylab = "variance explained (%)",
+       main = sprintf("%s (N = %d), IC_p2: k = %d", if (liv == "gruppi") "Groups" else "Divisions",
+                      ncol(X), k_ic))
+  points(1:15, q, pch = 16, col = ifelse(1:15 <= k_ic, "#c0392b", "#1f5fa8"))
+}
+dev.off()
 
 # Stagionalita' croata: un set di medie contro due blocchi (2005-2012, 2013-2022)
 # Test F sul solo pre, serie grezze; per CP111 con l'impulso di gennaio 2017.
