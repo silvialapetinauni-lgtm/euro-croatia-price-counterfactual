@@ -19,7 +19,7 @@ per cambiarli si cambia lo script e lo si rilancia (circa 20 secondi).
 | [`croazia/`](croazia/) | le serie trattate HR_TOTAL e HR_CP111: grezze, destagionalizzate a due blocchi, medie stagionali | Fase 2 (grezze, ricalcolo per finestra), Fase 3 (destagionalizzate + medie per tornare ai livelli) |
 | [`controlli_gruppi/`](controlli_gruppi/) | pannello dei controlli a livello di gruppi ECOICOP (1.113 serie, 25 paesi) | Fase 2 (grezze), Fase 3 (PCA/fattori: `std` o `nostd`) |
 | [`controlli_divisioni/`](controlli_divisioni/) | pannello dei controlli a livello di divisioni ECOICOP (325 serie) | come i gruppi, come alternativa / robustezza |
-| [`benchmark/`](benchmark/) | stessa voce negli altri 25 paesi (TOTAL, CP111) | Fase 2 e 3: benchmark a bassa dimensione (OLS) |
+| [`benchmark/`](benchmark/) | stessa voce negli altri 25 paesi (TOTAL, CP111); TOTAL anche non destagionalizzato | Fase 2 e 3: benchmark a bassa dimensione (OLS); Fase 4: placebo tra paesi (TOTAL grezzo) |
 | [`supporto/`](supporto/) | calendario, deviazioni standard, elenchi delle serie | in tutte le fasi, per indici temporali, dummy e controlli |
 
 ## Scelte (v2.11)
