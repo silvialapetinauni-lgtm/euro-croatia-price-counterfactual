@@ -116,7 +116,7 @@ cosa fa ciascun file.
 │       ├── croazia/                   #   HR_TOTAL, HR_CP111 (grezze, destag. a 2 blocchi, medie)
 │       ├── controlli_gruppi/          #   1.113 serie: grezze, destag nostd, destag std
 │       ├── controlli_divisioni/       #   325 serie: idem
-│       ├── benchmark/                 #   TOTAL e CP111 dei 25 paesi
+│       ├── benchmark/                 #   TOTAL e CP111 dei 25 paesi (TOTAL anche grezzo)
 │       └── supporto/                  #   calendario, deviazioni standard, elenchi serie
 ├── docs/
 │   ├── memorandum/                    # memorandum del progetto

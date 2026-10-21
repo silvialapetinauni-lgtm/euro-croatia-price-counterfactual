@@ -162,6 +162,8 @@ file_out <- list(
   controlli_gruppi_inflazione_grezza    = largo(grezze$gruppi),
   controlli_divisioni_inflazione_grezza = largo(grezze$divisioni),
   benchmark_TOTAL_destag             = largo(destag$benchmark_TOTAL),
+  # TOTAL dei 25 paesi non destagionalizzato: per i placebo tra paesi (memorandum Sez. 5)
+  benchmark_TOTAL_inflazione_grezza  = largo(grezze$benchmark_TOTAL),
   benchmark_CP111_destag             = largo(destag$benchmark_CP111),
   calendario                         = calendario,
   deviazioni_standard_controlli      = sd_tab,
@@ -223,6 +225,11 @@ for (p in c("gruppi", "divisioni"))
                   names(file_out[[paste0("controlli_", p, "_destag_nostd")]])) &&
         identical(names(file_out[[paste0("controlli_", p, "_destag_std")]]),
                   names(file_out[[paste0("controlli_", p, "_inflazione_grezza")]])))
+
+# 6b. Benchmark TOTAL grezzo: stesse colonne del destag, e destagionalizzato lo riproduce
+esito("6b. benchmark_TOTAL_inflazione_grezza: stesse colonne di benchmark_TOTAL_destag e destag(grezza) = destag",
+      identical(names(file_out$benchmark_TOTAL_inflazione_grezza), names(file_out$benchmark_TOTAL_destag)) &&
+      isTRUE(all.equal(destag_pieno(grezze$benchmark_TOTAL), destag$benchmark_TOTAL)))
 
 # 7. Medie stagionali croate
 cat("\n7. Medie stagionali croate (punti percentuali):\n")
