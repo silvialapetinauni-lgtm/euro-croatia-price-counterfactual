@@ -9,6 +9,9 @@
 #
 # Output: output/fase1_dati/verifica_dati.csv (un controllo per riga, OK/NO)
 #         output/fase1_dati/rumore_serie_croate.csv (varianza spiegata e R2 pre)
+#         output/fase1_dati/numero_fattori_pre.csv (IC_p2 e rapporto tra autovalori)
+#         output/fase1_dati/stagionalita_hr_break.csv (test F sui due blocchi)
+#         output/fase1_dati/figure/medie_stagionali_hr.png
 # Da lanciare dalla cartella principale del repository.
 # =====================================================================
 
@@ -159,20 +162,26 @@ for (std in c(TRUE, FALSE)) for (liv in unique(config$pannello)) {
   for (i in which(config$pannello == liv)) {
     k <- config$k[i]
     F <- pc$x[, 1:k, drop = FALSE]
-    r2 <- sapply(c("HR_TOTAL", "HR_CP111"), function(s) {
+    reg <- function(s, impulso = TRUE) {
       y <- hr[[s]][pre]
-      Z <- if (s == "HR_CP111") cbind(F, iva2017 = cal$impulso_CP111_2017[pre]) else F
-      summary(lm(y ~ Z))$r.squared
-    })
+      Z <- if (s == "HR_CP111" && impulso) cbind(F, iva2017 = cal$impulso_CP111_2017[pre]) else F
+      summary(lm(y ~ Z))
+    }
+    r2 <- c(HR_TOTAL = reg("HR_TOTAL")$r.squared, HR_CP111 = reg("HR_CP111")$r.squared)
+    r2a <- c(HR_TOTAL = reg("HR_TOTAL")$adj.r.squared, HR_CP111 = reg("HR_CP111")$adj.r.squared)
+    r2_noimp <- reg("HR_CP111", impulso = FALSE)$r.squared
     rumore[[length(rumore) + 1]] <- data.table(
       versione = if (std) "standardizzata" else "non standardizzata", pannello = liv,
       N = ncol(X), k = k, uso = config$uso[i],
       var_1 = quota[1], var_3 = quota[3], var_5 = quota[5], var_k = quota[k],
-      R2_TOTAL = r2[["HR_TOTAL"]], R2_CP111 = r2[["HR_CP111"]])
+      R2_TOTAL = r2[["HR_TOTAL"]], R2_CP111 = r2[["HR_CP111"]],
+      R2adj_TOTAL = r2a[["HR_TOTAL"]], R2adj_CP111 = r2a[["HR_CP111"]],
+      R2_CP111_senza_impulso = r2_noimp)
   }
 }
 rumore <- rbindlist(rumore)
-num <- c("var_1", "var_3", "var_5", "var_k", "R2_TOTAL", "R2_CP111")
+num <- c("var_1", "var_3", "var_5", "var_k", "R2_TOTAL", "R2_CP111", "R2adj_TOTAL", "R2adj_CP111",
+         "R2_CP111_senza_impulso")
 rumore[, (num) := lapply(.SD, round, 3), .SDcols = num]
 print(rumore)
 
@@ -183,10 +192,69 @@ for (i in seq_len(nrow(pr)))
             sprintf("%.1f / %.2f / %.2f", 100 * pr$var_k[i], pr$R2_TOTAL[i], pr$R2_CP111[i]),
             pr$R2_TOTAL[i] > 0.1 && pr$R2_CP111[i] > 0.1)
 
+# Numero di fattori sul solo pre: IC_p2 di Bai e Ng (2002) e rapporto tra
+# autovalori di Ahn e Horenstein (2013), kmax = 15, per pannello e versione
+nfatt <- list()
+for (std in c(TRUE, FALSE)) for (liv in c("divisioni", "gruppi")) {
+  X  <- prepara(liv, std); Tn <- nrow(X); Nn <- ncol(X)
+  ev <- eigen(tcrossprod(X) / (Nn * Tn), symmetric = TRUE, only.values = TRUE)$values
+  V  <- sapply(0:bai_ng_kmax, function(k) sum(ev[-seq_len(k)]))
+  icp2 <- sapply(1:bai_ng_kmax, function(k) log(V[k + 1]) + k * (Nn + Tn) / (Nn * Tn) * log(min(Nn, Tn)))
+  er <- ev[1:bai_ng_kmax] / ev[2:(bai_ng_kmax + 1)]
+  nfatt[[length(nfatt) + 1]] <- data.table(
+    versione = if (std) "standardizzata" else "non standardizzata", pannello = liv, T = Tn, N = Nn,
+    k_ICp2 = which.min(icp2), k_ER = which.max(er),
+    quota_ev_1_5 = paste(round(100 * ev[1:5] / sum(ev), 1), collapse = " / "),
+    ER_1_4 = paste(round(er[1:4], 2), collapse = " / "))
+}
+nfatt <- rbindlist(nfatt)
+print(nfatt)
+
+# Stagionalita' croata: un set di medie contro due blocchi (2005-2012, 2013-2022)
+# Test F sul solo pre, serie grezze; per CP111 con l'impulso di gennaio 2017.
+# Si riporta anche F per ogni anno di break 2008-2018 (la data 2013 e' stata
+# cercata nei dati: il valore critico corretto e' piu' alto di quello standard).
+stag <- list()
+hrg <- readRDS(file.path(pp, "croazia", "hr_inflazione_grezza.rds"))
+mf <- factor(cal$mese[pre]); imp <- cal$impulso_CP111_2017[pre]; an <- cal$anno[pre]
+for (s in c("HR_TOTAL", "HR_CP111")) {
+  y <- hrg[[s]][pre]
+  modello <- function(b) if (s == "HR_CP111") lm(y ~ mf:b + imp) else lm(y ~ mf:b)
+  r <- if (s == "HR_CP111") lm(y ~ mf + imp) else lm(y ~ mf)   # un solo set di medie
+  F_anno <- sapply(2008:2018, function(a) anova(r, modello(factor(an >= a)))$F[2])
+  u <- modello(factor(an >= 2013))
+  stag[[s]] <- data.table(serie = s, F_2013 = anova(r, u)$F[2], p_2013 = anova(r, u)$`Pr(>F)`[2],
+                          anno_F_max = (2008:2018)[which.max(F_anno)], F_max = max(F_anno),
+                          F_per_anno = paste(paste0(2008:2018, ":", round(F_anno, 2)), collapse = " "),
+                          acf12_un_set = acf(resid(r), plot = FALSE)$acf[13],
+                          acf12_due_blocchi = acf(resid(u), plot = FALSE)$acf[13])
+}
+stag <- rbindlist(stag)
+print(stag)
+
+# Grafico delle medie stagionali croate nei due blocchi
+medie <- readRDS(file.path(pp, "croazia", "hr_medie_stagionali_2blocchi.rds"))
+dir.create(file.path(path_output, "fase1_dati", "figure"), showWarnings = FALSE, recursive = TRUE)
+png(file.path(path_output, "fase1_dati", "figure", "medie_stagionali_hr.png"),
+    width = 1600, height = 650, res = 160)
+par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+for (s in c("HR_TOTAL", "HR_CP111")) {
+  m1 <- medie[serie == s & blocco == 1, media]; m2 <- medie[serie == s & blocco == 2, media]
+  plot(1:12, m1, type = "b", pch = 16, col = "#1f5fa8", ylim = range(c(m1, m2, 0)),
+       xaxt = "n", xlab = "", ylab = "average monthly change (pp)", main = s)
+  axis(1, 1:12, month.abb, las = 2); abline(h = 0, col = "grey60")
+  lines(1:12, m2, type = "b", pch = 17, col = "#c0392b")
+  legend("topright", c("2005-2012", "2013-2022"), col = c("#1f5fa8", "#c0392b"),
+         pch = c(16, 17), lty = 1, bty = "n")
+}
+dev.off()
+
 ris <- rbindlist(risultati)
 print(ris, nrows = Inf)
 out_dir <- file.path(path_output, "fase1_dati")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 fwrite(ris, file.path(out_dir, "verifica_dati.csv"))
 fwrite(rumore, file.path(out_dir, "rumore_serie_croate.csv"))
+fwrite(nfatt, file.path(out_dir, "numero_fattori_pre.csv"))
+fwrite(stag, file.path(out_dir, "stagionalita_hr_break.csv"))
 if (any(ris$esito == "NO")) message("ATTENZIONE: alcuni controlli non sono superati")
