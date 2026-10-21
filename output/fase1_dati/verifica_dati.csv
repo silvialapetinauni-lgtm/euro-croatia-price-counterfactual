@@ -26,3 +26,6 @@ Pesi croati 2023-25 per tutti i gruppi usati,46 su 46,OK
 Pannello per la PCA (T0-1 mesi x N serie),215 x 1113,OK
 Varianza spiegata da 1 / 3 / 5 / 10 fattori (%),7.3 / 13.1 / 17.6 / 25.4,OK
 Numero di fattori Bai-Ng IC_p2 (kmax = 15),3,OK
+"Rumore (std, divisioni k=2): varianza spiegata % / R2 pre TOTAL / R2 pre CP111",14.8 / 0.53 / 0.56,OK
+"Rumore (std, gruppi k=14): varianza spiegata % / R2 pre TOTAL / R2 pre CP111",30.4 / 0.56 / 0.59,OK
+"Rumore (std, gruppi k=3): varianza spiegata % / R2 pre TOTAL / R2 pre CP111",13.1 / 0.43 / 0.54,OK

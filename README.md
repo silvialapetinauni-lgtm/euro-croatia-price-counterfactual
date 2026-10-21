@@ -100,7 +100,7 @@ cosa fa ciascun file.
 │   ├── utils.R                        # funzioni di supporto
 │   ├── fase1_dati/                    # FASE 1: dati
 │   │   ├── 01_download_hicp.R         #   download Eurostat + conteggi N, n0, T0
-│   │   ├── 02_verifica_dati.R         #   controlli dei dati rispetto al memorandum
+│   │   ├── 02_verifica_dati.R         #   controlli dei dati + rumore serie croate (dopo 03)
 │   │   └── 03_trasforma_dati.R        #   trasformazioni v2.11 -> data/processed/
 │   ├── fase1_scelte_trasformazioni/   # FASE 1: verifiche che hanno deciso le trasformazioni
 │   │   ├── 04_confronto_livelli.R     #   gruppi vs divisioni ECOICOP
@@ -142,8 +142,8 @@ Requisiti: R ≥ 4.2 (Python 3 solo per le verifiche in `python/`).
 ```r
 source("R/00_setup.R")                    # installa i pacchetti mancanti
 source("R/fase1_dati/01_download_hicp.R") # indici, pesi e conteggi in data/raw/ (salta se già presenti)
-source("R/fase1_dati/02_verifica_dati.R") # verifica dei dati
 source("R/fase1_dati/03_trasforma_dati.R")# dati pronti in data/processed/ (circa 20 secondi)
+source("R/fase1_dati/02_verifica_dati.R") # verifica dei dati e rumore delle serie croate (usa data/processed/)
 ```
 
 ## Piano di lavoro

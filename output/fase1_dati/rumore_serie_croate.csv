@@ -1,0 +1,7 @@
+versione,pannello,N,k,uso,var_1,var_3,var_5,var_k,R2_TOTAL,R2_CP111,R2adj_TOTAL,R2adj_CP111,R2_CP111_senza_impulso
+standardizzata,divisioni,325,2,"Bai e Wang, Bai e Ng",0.097,0.183,0.234,0.148,0.532,0.56,0.528,0.554,0.461
+standardizzata,gruppi,1113,14,"PCR, FarmTreat",0.073,0.131,0.176,0.304,0.559,0.586,0.528,0.555,0.495
+standardizzata,gruppi,1113,3,confronto Tab. 14 (Bai-Ng IC_p2),0.073,0.131,0.176,0.131,0.429,0.543,0.421,0.535,0.443
+non standardizzata,divisioni,325,2,"Bai e Wang, Bai e Ng",0.147,0.313,0.416,0.235,0.003,0.102,-0.006,0.089,0.026
+non standardizzata,gruppi,1113,14,"PCR, FarmTreat",0.071,0.172,0.248,0.462,0.416,0.344,0.375,0.295,0.262
+non standardizzata,gruppi,1113,3,confronto Tab. 14 (Bai-Ng IC_p2),0.071,0.172,0.248,0.172,0.003,0.084,-0.012,0.067,0.007
