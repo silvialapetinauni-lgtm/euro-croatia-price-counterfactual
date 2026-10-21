@@ -4,7 +4,7 @@
 %
 % Required packages in the preamble:
 %   \usepackage{amsmath,amssymb,booktabs,graphicx,threeparttable,natbib}
-% Numbers: output/fase1_dati/rumore_serie_croate.csv, numero_fattori_pre.csv,
+% Numbers: output/fase1_dati/rumore_serie_croate.csv, numero_fattori.csv,
 %          stagionalita_hr_break.csv (produced by R/fase1_dati/02_verifica_dati.R)
 % Figure:  output/fase1_dati/figure/medie_stagionali_hr.png
 % =====================================================================
@@ -131,19 +131,28 @@ average inflation may plausibly have changed. We place the boundary in January r
 number of years; a boundary in July 2013 is one of our robustness checks.
 
 \paragraph{Statistical evidence.} Table~\ref{tab:seasonal-break} tests a single set of twelve
-monthly means against two block-specific sets on the pre-treatment sample.\footnote{Unrestricted
-model: twelve month-by-block means; restricted model: twelve monthly means; for CP111 both models
-include the January~2017 dummy. $F$ statistics have $(12, T_0-24)$ degrees of freedom for TOTAL.}
-For TOTAL the restriction is rejected ($F=2.57$, nominal $p=0.003$), the January mean changes sign
-(from $+0.38$ to $-0.15$ percentage points, Figure~\ref{fig:seasonal-hr}), and the
-twelfth-order autocorrelation of the residuals falls from $0.19$ to $0.07$, i.e.\ a single set of
-means leaves seasonality in the series. Two caveats are in order. First, the date was suggested by
-the data and only afterwards linked to EU accession: across candidate break years 2008--2018 the
-$F$ statistic peaks in 2013, so the nominal $p$-value overstates the evidence, and the relevant
-benchmark is the distribution of a supremum statistic \citep{andrews1993}. Second, the statistic
-is almost as large for later years (2.2--2.5 for 2014--2018), so the data identify a change after
-2012 rather than its exact month. For CP111 we find no evidence of a change in the seasonal shape
-($F=0.89$, $p=0.56$); the main change is in its level, average annualised inflation rising from
+monthly means against two block-specific sets on the pre-treatment sample, in two versions: on the
+raw series, and conditionally on the first three European factors, i.e.\ testing whether the
+Croatian seasonal pattern changed in a way that common European shocks do not explain.\footnote{Unrestricted
+model: twelve month-by-block means; restricted model: twelve monthly means. Both models include the
+January~2017 dummy for CP111 and, in the conditional version, the first three principal components of
+the standardised groups. Under the null the statistic is $F(12,\,T_0-24-q)$, where $q$ is the number
+of common regressors.}
+
+For TOTAL the evidence is clear once European shocks are controlled for: $F=6.07$ ($p<0.001$), the
+statistic is maximised exactly in 2013 over all candidate break years 2008--2018, with a sharp peak
+(4.06 for 2012, 5.35 for 2014), and the twelfth-order autocorrelation of the residuals falls from
+$0.15$ to $0.003$, i.e.\ a single set of means leaves seasonality in the series. On the raw series the
+change is also significant ($F=2.57$, $p=0.003$), but the peak is flat (2.2--2.6 for any break year
+from 2012 onwards), because the European common component adds variance that masks the Croatian
+change. The January mean changes sign, from $+0.38$ to $-0.15$ percentage points
+(Figure~\ref{fig:seasonal-hr}). Since the break year was located by a search over candidate dates and
+only afterwards linked to EU accession, nominal $p$-values overstate the evidence and the relevant
+benchmark is the supremum distribution of \citet{andrews1993}; with $F=6.07$ the conclusion is
+unaffected.
+
+For CP111 there is no evidence of a change in the seasonal shape ($F=1.53$, $p=0.12$, conditional;
+$0.89$ unconditional). The main change is in its level: average annualised inflation rises from
 2.7\% in 2005--2012 to 3.8\% in 2013--2022 (excluding January 2017). We nevertheless treat both series
 in the same way: block-specific means absorb this shift in the mean, the cost is twelve additional
 parameters, and whether the cost is worth paying is decided by the cross-validation of
@@ -158,18 +167,22 @@ not relative to zero.
 \begin{threeparttable}
 \caption{Change in Croatian seasonality: one set of monthly means versus two blocks (pre-treatment)}
 \label{tab:seasonal-break}
-\begin{tabular}{lcccccc}
+\begin{tabular}{llccccc}
 \toprule
- & $F$ (break 2013) & $p$-value & $\arg\max$ year & $\sup F$ & \multicolumn{2}{c}{Residual autocorr.\ at lag 12} \\
+ & Controls for & $F$ (break 2013) & $p$-value & Year of max.\ $F$ & \multicolumn{2}{c}{Resid.\ autocorr.\ lag 12} \\
 \cmidrule(lr){6-7}
- & & & 2008--2018 & & one set & two blocks \\
+ & European factors & & & 2008--2018 & one set & two blocks \\
 \midrule
-TOTAL & 2.57 & 0.003 & 2013 & 2.57 & 0.19 & 0.07 \\
-CP111 & 0.89 & 0.560 & 2017 & 2.73 & 0.04 & 0.02 \\
+TOTAL & yes ($k=3$) & 6.07 & $<0.001$ & 2013 & 0.15 & 0.00 \\
+      & no          & 2.57 & 0.003    & 2013 & 0.19 & 0.07 \\
+\addlinespace
+CP111 & yes ($k=3$) & 1.53 & 0.118    & 2013 & 0.02 & $-0.03$ \\
+      & no          & 0.89 & 0.560    & 2017 & 0.04 & 0.02 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item Sample January 2005--December 2022. CP111 models include a January~2017 impulse. $p$-values are
+\item Sample January 2005--December 2022. CP111 models include a January~2017 impulse. Factors: first
+three principal components of the standardised groups, estimated on 2005--2025. $p$-values are
 nominal; since the break year is searched over 2008--2018 they overstate the evidence
 \citep{andrews1993}. Source: \texttt{output/fase1\_dati/stagionalita\_hr\_break.csv}.
 \end{tablenotes}
@@ -235,53 +248,63 @@ The share of the panel's variance explained by the first $k$ components is
 \subsection{Number of factors}
 \label{sec:noise-k}
 
-We use two information-based criteria on the pre-treatment panel. The $IC_{p2}$ criterion of
-\citet{baing2002} trades off fit and the number of factors,
+We use two information-based criteria. The $IC_{p2}$ criterion of \citet{baing2002} trades off fit
+and the number of factors,
 \begin{equation}
-  \hat k_{IC} = \arg\min_{1\le k\le k_{\max}}\ \ln V(k) + k\,\frac{N+T_0}{NT_0}\,\ln\min(N,T_0),
+  \hat k_{IC} = \arg\min_{1\le k\le k_{\max}}\ \ln V(k) + k\,\frac{N+T}{NT}\,\ln\min(N,T),
   \qquad V(k)=\sum_{r>k}\hat\mu_r,
 \end{equation}
 and the eigenvalue-ratio estimator of \citet{ahnhorenstein2013} looks for the largest gap in the
-spectrum, $\hat k_{ER}=\arg\max_{k\le k_{\max}}\hat\mu_k/\hat\mu_{k+1}$, with $k_{\max}=15$.
-Table~\ref{tab:factors} reports both.
+spectrum, $\hat k_{ER}=\arg\max_{k\le k_{\max}}\hat\mu_k/\hat\mu_{k+1}$, with $k_{\max}=15$. The
+sample on which the criteria are computed must be the one on which the factors are estimated. In
+\citet{bai2026} the factors are extracted from the controls over the whole period $t=1,\dots,T$
+(January 2005--December 2025, $T=252$), which is legitimate because the controls are untreated; this
+is therefore the sample that determines $k$. Table~\ref{tab:factors} also reports the criteria on the
+pre-treatment sample alone, as a stability check.
 
 \begin{table}[t]
 \centering
 \begin{threeparttable}
-\caption{Factor structure of the control panels, pre-treatment sample}
+\caption{Factor structure of the control panels}
 \label{tab:factors}
-\begin{tabular}{llcccccc}
+\begin{tabular}{lllccccc}
 \toprule
-Version & Panel & $N$ & \multicolumn{3}{c}{Variance explained $s(k)$, \%} & $\hat k_{IC}$ & $\hat k_{ER}$ \\
+Sample & Version & Panel & \multicolumn{3}{c}{Variance explained $s(k)$, \%} & $\hat k_{IC}$ & $\hat k_{ER}$ \\
 \cmidrule(lr){4-6}
  & & & $k=1$ & $k=3$ & $k=5$ & & \\
 \midrule
-Standardised     & Divisions & 325   & 9.7  & 18.3 & 23.4 & 3  & 1 \\
-                 & Groups    & 1,113 & 7.3  & 13.1 & 17.6 & 3  & 1 \\
-Non-standardised & Divisions & 325   & 14.7 & 31.3 & 41.6 & 12 & 4 \\
-                 & Groups    & 1,113 & 7.1  & 17.2 & 24.8 & 13 & 1 \\
+2005--2025 & Standardised     & Divisions & 8.7  & 17.0 & 22.0 & \textbf{2}  & 1 \\
+($T=252$)  &                  & Groups    & 6.7  & 12.1 & 16.4 & 3  & 1 \\
+           & Non-standardised & Divisions & 13.4 & 28.4 & 38.1 & 13 & 1 \\
+           &                  & Groups    & 7.4  & 16.3 & 23.2 & 15 & 1 \\
+\addlinespace
+2005--2022 & Standardised     & Divisions & 9.7  & 18.3 & 23.4 & 3  & 1 \\
+($T_0=216$)&                  & Groups    & 7.3  & 13.1 & 17.6 & 3  & 1 \\
+           & Non-standardised & Divisions & 14.7 & 31.3 & 41.6 & 12 & 4 \\
+           &                  & Groups    & 7.1  & 17.2 & 24.8 & 13 & 1 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item $T_0=216$ (January 2005--December 2022); controls seasonally adjusted (and, where indicated,
-standardised) on the pre-treatment sample; $k_{\max}=15$. Sources:
-\texttt{output/fase1\_dati/rumore\_serie\_croate.csv} and \texttt{numero\_fattori\_pre.csv}.
+\item $N=325$ divisions and $1{,}113$ groups; $k_{\max}=15$. Full sample: controls seasonally adjusted
+and standardised on 2005--2025, as in estimation. Pre-treatment sample: both recomputed on 2005--2022.
+Sources: \texttt{output/fase1\_dati/numero\_fattori.csv} and \texttt{rumore\_serie\_croate.csv}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-In the standardised panels both criteria agree that the factor structure is dominated by one strong
-factor (the eigenvalue ratio peaks at $k=1$: $\hat\mu_1/\hat\mu_2=1.91$ for divisions and $2.33$ for
-groups), with $IC_{p2}$ adding two weaker ones. In the non-standardised panels the criteria disagree
-and $IC_{p2}$ selects 12--13 factors: without rescaling, the spectrum has no clear gap, which is
-the symptom of components that track individual volatile items rather than pervasive shocks.
+Three results stand out. First, on the estimation sample $IC_{p2}$ selects $k=2$ for the standardised
+divisions, which is the number of factors we use for \citet{bai2026} and \citet{baing2021}. On the
+pre-treatment sample alone it selects $k=3$: the third eigenvalue is close to the penalty threshold,
+and Table~\ref{tab:r2} shows that the fit of the Croatian series is identical with two or three
+factors ($R^2$ changes by less than $0.001$); $k=1$ and $k=3$ are robustness checks. Second, the
+eigenvalue ratio peaks at $k=1$ in all standardised panels ($\hat\mu_1/\hat\mu_2$ between 1.7 and
+2.3): there is one dominant European factor and a few weaker ones. Third, without standardisation
+the spectrum has no clear gap and $IC_{p2}$ selects 12--15 factors, the symptom of components that
+track individual volatile items rather than pervasive shocks.
 
-Our choices of $k$ follow the role that $k$ plays in each method. For \citet{bai2026} $k$ is a
+The number of factors plays a different role in each method. For \citet{bai2026} $k$ is a
 \emph{structural} parameter: the post-treatment regression estimates $k+1$ coefficients from 36
-months, so the factors must be few and strong. We use $k=2$ on divisions, which lies between the
-two criteria in Table~\ref{tab:factors} ($\hat k_{ER}=1$, $\hat k_{IC}=3$); Table~\ref{tab:r2} shows
-that the fit of both Croatian series is insensitive to this choice ($R^2$ changes by less than
-$0.001$ between $k=2$ and $k=3$), and $k=1$ and $k=3$ are robustness checks. For PCR and FarmTreat
+months, so the factors must be few and strong, and $k$ is fixed by $IC_{p2}$. For PCR and FarmTreat
 $k$ is a \emph{prediction} parameter: there is no post-treatment regression, so additional, weaker
 components are admissible whenever they improve the counterfactual, and $k$ is chosen by rolling
 cross-validation on TOTAL ($k=14$ in our previous round; Section~\ref{sec:cv}).
