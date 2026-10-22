@@ -73,6 +73,7 @@ orizzonte 36, 61 origini). Placebo nel tempo e nello spazio, robustezze come da 
 | cambiare un parametro (paesi, date, `kmax`, CV) | [`R/config.R`](R/config.R) |
 | riscaricare i dati da Eurostat | [`R/fase1_dati/01_download_hicp.R`](R/fase1_dati/01_download_hicp.R) → `data/raw/` |
 | sapere se i dati vanno bene | [`docs/fase1_dati/verifica_dati.md`](docs/fase1_dati/verifica_dati.md) |
+| diagnostiche sui fattori (forza, residui, stabilità, cambio di regime) | [`docs/fase1_dati/diagnostiche_fattori.md`](docs/fase1_dati/diagnostiche_fattori.md) |
 | **i dati pronti per l'analisi** (variazioni, destagionalizzati, standardizzati) | [`data/processed/`](data/processed/) — elenco file in [`data/processed/README.md`](data/processed/README.md) |
 | rigenerare i dati pronti | [`R/fase1_dati/03_trasforma_dati.R`](R/fase1_dati/03_trasforma_dati.R) |
 | perché due blocchi croati, gennaio 2017, standardizzazione, gruppi vs divisioni | [`docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md`](docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md) e [`R/fase1_scelte_trasformazioni/`](R/fase1_scelte_trasformazioni/) |
@@ -101,7 +102,8 @@ cosa fa ciascun file.
 │   ├── fase1_dati/                    # FASE 1: dati
 │   │   ├── 01_download_hicp.R         #   download Eurostat + conteggi N, n0, T0
 │   │   ├── 02_verifica_dati.R         #   controlli dei dati + rumore serie croate (dopo 03)
-│   │   └── 03_trasforma_dati.R        #   trasformazioni v2.11 -> data/processed/
+│   │   ├── 03_trasforma_dati.R        #   trasformazioni v2.11 -> data/processed/
+│   │   └── 06_diagnostiche_fattori.R  #   diagnostiche sui fattori dei controlli (Sez. 8.7)
 │   ├── fase1_scelte_trasformazioni/   # FASE 1: verifiche che hanno deciso le trasformazioni
 │   │   ├── 04_confronto_livelli.R     #   gruppi vs divisioni ECOICOP
 │   │   └── 05_cv_dummy_standardizzazione.R  # dummy croate e standardizzazione (CV)
@@ -132,7 +134,7 @@ cosa fa ciascun file.
 ```
 
 Convenzioni: tutti gli script si lanciano dalla cartella principale del repository; gli script
-sono numerati in ordine di esecuzione su tutto il progetto (il prossimo è `06_`); ogni script
+sono numerati in ordine di esecuzione su tutto il progetto (il prossimo è `07_`); ogni script
 nuovo va nella cartella della sua fase e salva in `output/<fase>/`.
 
 ## Come iniziare
@@ -144,6 +146,7 @@ source("R/00_setup.R")                    # installa i pacchetti mancanti
 source("R/fase1_dati/01_download_hicp.R") # indici, pesi e conteggi in data/raw/ (salta se già presenti)
 source("R/fase1_dati/03_trasforma_dati.R")# dati pronti in data/processed/ (circa 20 secondi)
 source("R/fase1_dati/02_verifica_dati.R") # verifica dei dati e rumore delle serie croate (usa data/processed/)
+source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori (circa 1 minuto)
 ```
 
 ## Piano di lavoro
