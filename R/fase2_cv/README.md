@@ -6,4 +6,4 @@ dei tre metodi (Bai e Wang, FarmTreat, benchmark).
 
 Input: i file `*_inflazione_grezza` in `data/processed/croazia/` e `data/processed/controlli_*/` (in ogni finestra si ricalcolano medie
 stagionali e standardizzazione) e `data/processed/supporto/calendario`.
-Output: `output/fase2_cv/`. Numerazione: da `06_` in poi.
+Output: `output/fase2_cv/`. Numerazione: da `07_` in poi.
