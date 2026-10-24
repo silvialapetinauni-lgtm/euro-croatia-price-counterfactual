@@ -7,7 +7,7 @@ Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 Il memorandum del progetto (v2.13, 24 ottobre 2026) è in
 [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) (sorgente LaTeX
 accanto). La scaletta passo per passo, con lo stato di ogni step, è in
-[`docs/memorandum/scaletta_progetto.md`](docs/memorandum/scaletta_progetto.md) (anche in PDF).
+[`docs/memorandum/scaletta_progetto.pdf`](docs/memorandum/scaletta_progetto.pdf) (sorgente HTML accanto).
 
 **Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; prossimo passo la cross-validation
 (Fase 2).
@@ -83,7 +83,7 @@ spazio; robustezze come da Sezione 11 del memorandum.
 | Mi serve… | Dove |
 |---|---|
 | il memorandum (riferimento per tutte le scelte) | [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf), sorgente [`memorandum_progetto.tex`](docs/memorandum/memorandum_progetto.tex) |
-| a che punto siamo, step per step | [`docs/memorandum/scaletta_progetto.md`](docs/memorandum/scaletta_progetto.md) |
+| a che punto siamo, step per step | [`docs/memorandum/scaletta_progetto.pdf`](docs/memorandum/scaletta_progetto.pdf) |
 | cambiare un parametro (paesi, date, `kmax`, CV) | [`R/config.R`](R/config.R) |
 | riscaricare i dati da Eurostat | [`R/fase1_dati/01_download_hicp.R`](R/fase1_dati/01_download_hicp.R) → `data/raw/` |
 | sapere se i dati vanno bene (e quanto i fattori spiegano la Croazia) | [`docs/fase1_dati/verifica_dati.md`](docs/fase1_dati/verifica_dati.md) |
