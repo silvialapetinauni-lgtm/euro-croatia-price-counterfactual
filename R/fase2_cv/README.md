@@ -26,3 +26,75 @@ Punto di partenza: `R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.
 sulle 61 origini, le due versioni, PCR e FarmTreat. Attenzione: la sua `lasso_bic` chiama `glmnet`
 senza `standardize = FALSE`, quindi nella versione non standardizzata il lasso viene standardizzato
 lo stesso. Va corretto.
+
+## Script
+
+| Script | Cosa fa | Output |
+|---|---|---|
+| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non. Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+
+```r
+source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
+```
+
+Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (20),
+`k_bai_wang` (2), `donor_countries`, `last_pre`.
+
+### Cosa fa `07_cv_previsioni.R`
+
+Per ognuna delle 61 origini o (ultimo mese di stima, da dic 2014 a dic 2019) e per ognuna delle due
+versioni, tutto si ricalcola da capo:
+
+1. **Croazia** (`HR_TOTAL`, `HR_CP111`, mai standardizzate): medie stagionali a due blocchi
+   (2005–2012 e dal 2013) calcolate sui soli mesi fino a o; per `CP111` gennaio 2017 è escluso dalla
+   media dei gennaio e, se cade nella finestra di stima, entra un impulso nella regressione (nella
+   previsione vale 0). Nelle prime origini il secondo blocco ha solo 2 anni.
+2. **Controlli** (gruppi e divisioni): un set di 12 medie stagionali e standardizzazione (o solo
+   centratura) sui mesi fino a o + 36; PCA sugli stessi mesi. **Benchmark**: stesse medie
+   stagionali, mai standardizzato.
+3. **Regressioni** sui mesi 1..o, previsione dei mesi o+1..o+36:
+   - `OLS_benchmark`: y croata su costante + la stessa voce nei 25 paesi (`TOTAL` da
+     `benchmark_TOTAL_inflazione_grezza`, `CP111` dalle colonne `*_CP111` dei gruppi);
+   - `BaiWang_pre`: y su costante + 2 fattori delle divisioni (k fisso, il criterio di Bai e Ng
+     non si ricalcola);
+   - `PCR`: y su costante + k fattori dei gruppi, k = 1..20;
+   - `FarmTreat`: PCR + lasso del residuo croato sui residui idiosincratici dei controlli
+     (`Z − F Λ'` con gli stessi k fattori), penalità scelta con il BIC (al massimo n/4 serie);
+     `glmnet(..., standardize = standardizza)`.
+   Per `CP111` l'impulso di gennaio 2017 entra in tutti i metodi (stessa y per tutti).
+4. **Bai e Ng** (step di Silvia) non c'è ancora: nel ciclo sulle origini c'è un segnaposto che dice
+   quali oggetti usare e come salvare le righe (`metodo = "BaiNg"` e `"BaiNg_ristima"`).
+
+### Formato di `output/fase2_cv/previsioni_cv.csv`
+
+Una riga per origine × serie × metodo × k × versione × mese previsto
+(61 × 2 × 42 × 2 × 36 = 368.928 righe). Il `.rds` ha lo stesso contenuto a precisione piena
+(nel `.csv` previsto e vero sono arrotondati a 6 decimali).
+
+| Colonna | Contenuto |
+|---|---|
+| `origine` | 1..61 |
+| `data_origine` | ultimo mese della finestra di stima (2014-12-01 … 2019-12-01) |
+| `serie` | `TOTAL` o `CP111` |
+| `metodo` | `OLS_benchmark`, `BaiWang_pre`, `PCR`, `FarmTreat` |
+| `pannello` | `benchmark`, `divisioni`, `gruppi` |
+| `k` | numero di fattori (vuoto per l'OLS; 2 per Bai e Wang; 1..20 per PCR e FarmTreat) |
+| `versione` | `std` (controlli standardizzati, principale) o `nostd` (solo centrati) |
+| `h` | orizzonte, 1..36 |
+| `mese` | mese previsto (`data_origine` + h mesi) |
+| `previsto` | variazione mensile destagionalizzata prevista, punti percentuali |
+| `vero` | variazione mensile destagionalizzata osservata (con le medie stagionali di quella origine) |
+
+**Errore sul livello dei prezzi** (memorandum Sez. 10): `e_h = cumsum(vero − previsto)` lungo h,
+dentro ogni origine × serie × metodo × k × versione (le medie stagionali si cancellano). L'RMSE a
+h = 1, 12, 36 è la radice della media su 61 origini di `e_h²`.
+
+Per `CP111` le origini prima di gennaio 2017 hanno gennaio 2017 (IVA) tra i mesi previsti, con
+`vero` che contiene il salto: per escluderle basta filtrare le combinazioni origine × h con
+`mese == 2017-01-01` dentro i primi h mesi (nella v2.8 si riportavano le finestre senza gennaio 2017).
+
+### Formato di `output/fase2_cv/lasso_selezione_cv.csv`
+
+Una riga per origine × serie × k × versione (FarmTreat): `origine`, `data_origine`, `serie`, `k`,
+`versione`, `lambda` (penalità scelta dal BIC), `n_selezionate`, `serie_selezionate` (id
+`PAESE_VOCE` separati da `;`, vuoto se il lasso non seleziona nulla).

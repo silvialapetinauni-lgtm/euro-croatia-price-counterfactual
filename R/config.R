@@ -36,6 +36,8 @@ bai_ng_kmax <- 15
 # Cross-validation rolling-origin (solo pre-trattamento)
 cv_initial_window <- 120  # mesi
 cv_horizon        <- 36   # mesi, = T1
+cv_k_max          <- 20   # PCR e FarmTreat ai gruppi: k = 1..cv_k_max (k si sceglie con la CV)
+k_bai_wang        <- 2    # Bai e Wang e Bai e Ng alle divisioni: k fisso (Bai e Ng, IC_p2)
 
 # Placebo nel tempo
 placebo_dates <- as.Date(c("2018-01-01", "2021-01-01"))

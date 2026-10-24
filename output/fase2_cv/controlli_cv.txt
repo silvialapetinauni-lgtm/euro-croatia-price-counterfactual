@@ -1,0 +1,46 @@
+=== Controlli di 07_cv_previsioni.R (2026-10-24 11:04) ===
+
+Righe: 368928 - attese: 368928 
+Metodi: BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (175680) 
+
+2. Date delle origini
+   prima origine: stima 2005-01-01 - 2014-12-01, previsione 2015-01-01 - 2017-12-01
+   ultima origine: stima 2005-01-01 - 2019-12-01, previsione 2020-01-01 - 2022-12-01
+   esito: OK 
+
+3. OLS benchmark: differenza massima tra le previsioni std e nostd
+ serie max_diff_abs
+ CP111            0
+ TOTAL            0
+   esito: OK (identiche) 
+
+4. PCR, FarmTreat e Bai e Wang pre: differenza massima tra std e nostd
+ serie max_diff_abs      metodo
+ CP111    1.3356009         PCR
+ TOTAL    1.7046490         PCR
+ CP111    1.3356009   FarmTreat
+ TOTAL    1.7446515   FarmTreat
+ CP111    0.8114435 BaiWang_pre
+ TOTAL    1.0553490 BaiWang_pre
+   esito: OK (diverse) 
+   Contributo del lasso (FarmTreat - PCR), media del valore assoluto:
+ serie   nostd     std
+ CP111 0.00183 0.00652
+ TOTAL 0.01163 0.01026
+   Origini con almeno una serie selezionata dal lasso (k = 14):
+ serie  nostd   std
+ CP111 0.0164 0.328
+ TOTAL 0.0000 0.328
+
+5. RMSE sul livello (somma degli errori mensili), TOTAL, k = 14, std
+   riferimento v2.8: PCR = FarmTreat 0,24 / 0,41 / 0,90 a h = 1 / 12 / 36
+        metodo  k    h1   h12   h36
+   BaiWang_pre  2 0.232 1.063 4.072
+     FarmTreat 14 0.239 0.411 0.893
+ OLS_benchmark NA 0.263 0.918 3.931
+           PCR 14 0.238 0.414 0.900
+   esito: OK (vicini alla v2.8) 
+
+Regola d'oro: ultimo mese (controlli o vero croato) toccato dalla CV = 2022-12-01 (<= dicembre 2022)
+
+Sintesi: 2 = TRUE | 3 = TRUE | 4 = TRUE | 5 = TRUE 
