@@ -4,25 +4,31 @@ Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, U
 
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Il memorandum completo del progetto è in [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf).
+Il memorandum del progetto (v2.13, 24 ottobre 2026) è in
+[`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) (sorgente LaTeX
+accanto). La scaletta passo per passo, con lo stato di ogni step, è in
+[`docs/memorandum/scaletta_progetto.md`](docs/memorandum/scaletta_progetto.md) (anche in PDF).
+
+**Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; prossimo passo la cross-validation
+(Fase 2).
 
 ## Domanda di ricerca
 
-> Did euro adoption in Croatia (January 2023) raise consumer prices relative to a no-euro
-> counterfactual, and which consumption categories drove the effect?
+> Did euro adoption in Croatia (January 2023) raise the general level of consumer prices relative to
+> a no-euro counterfactual?
 
-Sotto-domande:
-
-1. **Effetto aggregato** sul livello dell'HICP totale croato (CP00).
-2. **Eterogeneità** tra voci di spesa (servizi a prezzo basso e arrotondabile vs beni e prezzi regolati).
-3. **Persistenza**: salto una tantum nel 2023 o inflazione più alta che persiste nel 2024–2025.
+1. **Domanda principale:** effetto sul livello dell'HICP totale croato (`TOTAL`). Tutte le scelte
+   (CV, numero di fattori, test principali) si fanno su `TOTAL`.
+2. **Persistenza:** salto una tantum a gennaio 2023 ("gradino") o inflazione più alta che persiste
+   nel 2024–2025 ("rampa").
+3. **Domanda secondaria "leggera":** ristoranti e bar (`CP111`), dove l'arrotondamento dei prezzi è
+   più probabile. Stessi metodi e stessa CV, nessuna analisi in più.
 
 ## Perché è un problema ad alta dimensione
 
-Il controfattuale si stima da un pannello di sottoindici HICP degli altri paesi UE.
-Con circa 40 gruppi ECOICOP per 25 paesi si ottengono N ≈ 1.000 serie di controllo
-contro T0 ≈ 216 mesi pre-trattamento: N ≫ T0, quindi OLS sul pannello completo non esiste
-e serve una riduzione di dimensione (fattori via PCA, lasso).
+Il controfattuale si stima da un pannello di sottoindici HICP degli altri 25 paesi UE: 1.113 serie
+ai gruppi ECOICOP e 325 alle divisioni, contro T0 = 216 mesi pre-trattamento. Con N > T0 OLS sul
+pannello completo non esiste e serve una riduzione di dimensione (fattori via PCA, lasso).
 
 ## Notazione (unica in tutto il progetto)
 
@@ -38,11 +44,13 @@ e serve una riduzione di dimensione (fattori via PCA, lasso).
 
 - **Fonte**: Eurostat `prc_hicp_minr` — HICP, ECOICOP ver. 2, indici mensili, base 2025 = 100 (`I25`).
 - **Non** mescolare con il vecchio `prc_hicp_midx` (ECOICOP v1, base 2015).
-- **Pesi**: Eurostat `prc_hicp_iw` (per mille, annuali, ECOICOP v2).
-- **Trattate**: Croazia (HR), CP00 + tutte le voci allo stesso livello ECOICOP dei controlli.
-- **Controlli**: altri paesi UE allo stesso livello ECOICOP. Esclusi: Croazia, Bulgaria
-  (euro dal 2026, possibili anticipazioni), aggregati (EU, EA, EEA).
-  Robustezza: aggiunta di NO, IS, CH.
+- **Trattate**: Croazia (HR), `TOTAL` e `CP111`.
+- **Controlli**: altri 25 paesi UE; gruppi ECOICOP (1.113 serie) per PCR e FarmTreat, divisioni
+  (325 serie) per Bai e Wang e Bai e Ng. Esclusi: Croazia, Bulgaria (euro dal 2026, possibili
+  anticipazioni), aggregati (EU, EA, EEA). Norvegia e Svizzera: solo un limite citato nel testo.
+- **Trasformazioni**: variazioni log mensili; stagionalità croata tolta con due blocchi di medie
+  (2005–2012, 2013–2022, calcolate solo sul pre); controlli standardizzati (principale) e non
+  standardizzati (confronto chiesto dal professore).
 
 Dettagli su dove mettere i file in [`data/README.md`](data/README.md).
 
@@ -50,42 +58,49 @@ Dettagli su dove mettere i file in [`data/README.md`](data/README.md).
 
 | Periodo | Date | Mesi |
 |---|---|---|
-| Pre-trattamento (stima) | gen 2005 – dic 2022 | T0 ≈ 216 |
+| Pre-trattamento (stima) | gen 2005 – dic 2022 | T0 = 216 |
 | Post-trattamento | gen 2023 – dic 2025 | T1 = 36 |
+
+Il post non si estende a settembre 2026 (decisione del gruppo, 24 ottobre 2026).
 
 ## Metodi
 
-1. **Bai e Wang (2026)** — metodo principale: fattori via PCA dai soli controlli, numero di fattori
-   con Bai e Ng (2002, `kmax = 15`), caricamenti pre/post per ogni serie croata, effetto
-   `τ̂_it = [λ̂_i(1) − λ̂_i(0)]' f̂_t`, intervalli di confidenza al 95%.
-2. **FarmTreat (Fan, Masini e Medeiros, 2022)** — confronto: fattori + lasso sulle componenti
-   idiosincratiche, `λ` scelto con cross-validation rolling.
-3. **Benchmark a bassa dimensione** — OLS sulla stessa voce negli altri paesi (≈ 25 predittori).
+1. **Bai e Wang (2026)** — metodo principale: fattori via PCA dalle divisioni dei controlli, k = 2;
+   regressione della serie croata sui fattori prima e dopo l'euro; effetto sistematico
+   `τ*_t = [a(1) − a(0)] + [λ(1) − λ(0)]' f_t` con intervalli analitici (errori HAC).
+2. **FarmTreat (Fan, Masini e Medeiros, 2022)** — fattori dai gruppi (k = 14 dalla CV) + lasso sulle
+   componenti idiosincratiche (penalità con il BIC); percorso dell'effetto mese per mese.
+3. **Imputazione fattoriale di Bai e Ng (2021)** — divisioni, k = 2, versione tall-wide con e senza
+   ristima; effetto medio con intervallo analitico.
+4. **Benchmark a bassa dimensione** — OLS sulla stessa voce negli altri 25 paesi.
 
 Validazione: cross-validation rolling-origin solo sul pre-trattamento (finestra iniziale 120 mesi,
-orizzonte 36, 61 origini). Placebo nel tempo e nello spazio, robustezze come da Sezione 8 del memorandum.
+orizzonte 36, 61 origini), errore sul livello dei prezzi a h = 1, 12, 36. Placebo nel tempo e nello
+spazio; robustezze come da Sezione 11 del memorandum.
 
 ## Dove trovo cosa (guida rapida)
 
 | Mi serve… | Dove |
 |---|---|
-| il memorandum (riferimento per tutte le scelte) | [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) |
+| il memorandum (riferimento per tutte le scelte) | [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf), sorgente [`memorandum_progetto.tex`](docs/memorandum/memorandum_progetto.tex) |
+| a che punto siamo, step per step | [`docs/memorandum/scaletta_progetto.md`](docs/memorandum/scaletta_progetto.md) |
 | cambiare un parametro (paesi, date, `kmax`, CV) | [`R/config.R`](R/config.R) |
 | riscaricare i dati da Eurostat | [`R/fase1_dati/01_download_hicp.R`](R/fase1_dati/01_download_hicp.R) → `data/raw/` |
-| sapere se i dati vanno bene | [`docs/fase1_dati/verifica_dati.md`](docs/fase1_dati/verifica_dati.md) |
+| sapere se i dati vanno bene (e quanto i fattori spiegano la Croazia) | [`docs/fase1_dati/verifica_dati.md`](docs/fase1_dati/verifica_dati.md) |
 | diagnostiche sui fattori (forza, residui, stabilità, cambio di regime) | [`docs/fase1_dati/diagnostiche_fattori.md`](docs/fase1_dati/diagnostiche_fattori.md) |
 | **i dati pronti per l'analisi** (variazioni, destagionalizzati, standardizzati) | [`data/processed/`](data/processed/) — elenco file in [`data/processed/README.md`](data/processed/README.md) |
 | rigenerare i dati pronti | [`R/fase1_dati/03_trasforma_dati.R`](R/fase1_dati/03_trasforma_dati.R) |
 | perché due blocchi croati, gennaio 2017, standardizzazione, gruppi vs divisioni | [`docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md`](docs/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.md) e [`R/fase1_scelte_trasformazioni/`](R/fase1_scelte_trasformazioni/) |
 | cosa c'è in ogni file di dati e in quale fase si usa | [`data/README.md`](data/README.md), [`data/raw/README.md`](data/raw/README.md), [`data/processed/README.md`](data/processed/README.md) e i README delle sottocartelle |
 | tabelle e grafici prodotti | [`output/`](output/), una sottocartella per fase |
-| tabella delle misure di politica croate | [`docs/fase1_dati/misure_politica_croate.md`](docs/fase1_dati/misure_politica_croate.md) |
+| tabella delle misure di politica croate (si compila nella Fase 5) | [`docs/fase1_dati/misure_politica_croate.md`](docs/fase1_dati/misure_politica_croate.md) |
 | cosa è stato fatto nelle sessioni | [`docs/sessioni/`](docs/sessioni/) |
 | il paper | [`paper/`](paper/) |
 
-Nella CV (Fase 2) si parte dai file `*_inflazione_grezza` (in `data/processed/croazia/` e `controlli_*/`) e si ricalcolano
-medie stagionali e standardizzazione in ogni finestra; nelle stime (Fase 3) si usano i file
-`*_destag_*`, `hr_destag_2blocchi` e `benchmark_*_destag`.
+Nella CV (Fase 2) si parte dai file `*_inflazione_grezza` (in `data/processed/croazia/`,
+`controlli_*/` e `benchmark/`) e si ricalcolano medie stagionali e standardizzazione in ogni
+finestra; nelle stime (Fase 3) si usano i file `*_destag_*`, `hr_destag_2blocchi` e
+`benchmark_*_destag`.
 
 ## Struttura del repository
 
@@ -102,13 +117,13 @@ cosa fa ciascun file.
 │   ├── fase1_dati/                    # FASE 1: dati
 │   │   ├── 01_download_hicp.R         #   download Eurostat + conteggi N, n0, T0
 │   │   ├── 02_verifica_dati.R         #   controlli dei dati + rumore serie croate (dopo 03)
-│   │   ├── 03_trasforma_dati.R        #   trasformazioni v2.11 -> data/processed/
+│   │   ├── 03_trasforma_dati.R        #   trasformazioni -> data/processed/
 │   │   └── 06_diagnostiche_fattori.R  #   diagnostiche sui fattori dei controlli (Sez. 8.7)
 │   ├── fase1_scelte_trasformazioni/   # FASE 1: verifiche che hanno deciso le trasformazioni
 │   │   ├── 04_confronto_livelli.R     #   gruppi vs divisioni ECOICOP
-│   │   └── 05_cv_dummy_standardizzazione.R  # dummy croate e standardizzazione (CV)
-│   ├── fase2_cv/                      # FASE 2: cross-validation rolling (da fare)
-│   ├── fase3_stime/                   # FASE 3: Bai e Wang, FarmTreat, benchmark (da fare)
+│   │   └── 05_cv_dummy_standardizzazione.R  # dummy croate e standardizzazione (CV, base per la Fase 2)
+│   ├── fase2_cv/                      # FASE 2: cross-validation rolling (prossimo passo)
+│   ├── fase3_stime/                   # FASE 3: Bai e Wang, FarmTreat, Bai e Ng, benchmark (da fare)
 │   └── fase4_robustezza/              # FASE 4: placebo e robustezza (da fare)
 ├── python/
 │   └── fase1_scelte_trasformazioni/   # Canova-Hansen, shock, grafici standardizzazione
@@ -121,14 +136,13 @@ cosa fa ciascun file.
 │       ├── benchmark/                 #   TOTAL e CP111 dei 25 paesi (TOTAL anche grezzo)
 │       └── supporto/                  #   calendario, deviazioni standard, elenchi serie
 ├── docs/
-│   ├── memorandum/                    # memorandum del progetto
-│   ├── fase1_dati/                    # report verifica dati, misure di politica croate
+│   ├── memorandum/                    # memorandum (PDF + LaTeX) e scaletta del progetto
+│   ├── fase1_dati/                    # verifica dati, diagnostiche sui fattori, misure croate
 │   ├── fase1_scelte_trasformazioni/   # sintesi delle decisioni su stagionalità e standardizzazione
 │   └── sessioni/                      # resoconti delle sessioni di lavoro
 ├── output/
-│   ├── fase1_dati/                    # verifica_dati.csv
+│   ├── fase1_dati/                    # verifica dati, rumore, numero di fattori, diagnostiche
 │   └── fase1_scelte_trasformazioni/
-│       ├── livelli/                   # confronto gruppi vs divisioni
 │       └── stagionalita_standardizzazione/  # tabelle CV, Canova-Hansen; figure/ con i grafici
 └── paper/                             # paper finale (in inglese)
 ```
@@ -153,15 +167,16 @@ source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori (cir
 
 | Fase | Cosa | Script | Stato |
 |---|---|---|---|
-| 0 | Approvazione del memorandum, mail al Prof. Barigozzi | — | da fare |
+| 0 | Approvazione del memorandum v2.12, mail al Prof. Barigozzi, decisione sul post esteso | — | fatto |
 | 1 | Download, verifica dati, conteggi N e T0 | `R/fase1_dati/01`–`02` | fatto |
 | 1 | Scelte su livello, stagionalità, dummy, standardizzazione | `R/fase1_scelte_trasformazioni/` | fatto |
-| 1 | Trasformazioni (MEMORANDUM v2.11) | `R/fase1_dati/03` | fatto |
-| 1 | Tabella delle misure di politica croate | `docs/fase1_dati/misure_politica_croate.md` | da fare |
-| 2 | Cross-validation rolling e confronto fuori campione dei tre metodi | `R/fase2_cv/` | da fare |
-| 3 | Stime principali (Bai e Wang, FarmTreat, effetti cumulati) | `R/fase3_stime/` | da fare |
+| 1 | Trasformazioni e benchmark grezzo per i placebo | `R/fase1_dati/03` | fatto |
+| 1 | Rumore delle serie croate, fonte e test sul 2013 | `R/fase1_dati/02` | fatto |
+| 1 | Diagnostiche sui fattori | `R/fase1_dati/06` | fatto |
+| 2 | Cross-validation rolling e confronto fuori campione dei metodi (Silvia e Giulia) | `R/fase2_cv/` | **prossimo passo** |
+| 3 | Stime principali (Bai e Wang, FarmTreat, Bai e Ng, benchmark) | `R/fase3_stime/` | da fare |
 | 4 | Placebo e robustezza | `R/fase4_robustezza/` | da fare |
-| 5 | Scrittura del paper | `paper/` | da fare |
+| 5 | Scrittura del paper (con la tabella delle misure croate) | `paper/` | da fare |
 
 ## Regole di lavoro
 
@@ -169,3 +184,4 @@ source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori (cir
   medie stagionali, standardizzazione e fattori si calcolano solo sulla finestra di stima.
 - I file in `data/raw/` non si modificano: ogni trasformazione passa da uno script.
 - Un branch per attività, merge su `main` tramite pull request.
+- Ogni modifica al piano va riportata nel memorandum e nella scaletta (`docs/memorandum/`).
