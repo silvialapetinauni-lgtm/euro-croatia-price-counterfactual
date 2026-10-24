@@ -19,11 +19,18 @@
 
 \title{MEMORANDUM DI PROGETTO}
 \author{}
-\date{Versione 2.13 --- 24 ottobre 2026}
+\date{Versione 2.14 --- 24 ottobre 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.5cm}
+
+\nota{\textbf{Cosa cambia nella v2.14} (24 ottobre, sera). Nessuna scelta di metodo nuova: si registra il lavoro della Fase 2 fatto da Giulia (step 2.1--2.3) e tre evidenze che servono agli step successivi.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Step 2.1--2.3 fatti} (PR \#13): \texttt{R/fase2\_cv/07\_cv\_previsioni.R} salva le previsioni della CV di benchmark OLS, Bai e Wang pre (divisioni, $k = 2$), PCR e FarmTreat (gruppi, $k = 1, \dots, 20$), versione standardizzata e non, in \texttt{output/fase2\_cv/previsioni\_cv.csv}. Per \texttt{TOTAL} riproduce i numeri della v2.8 (PCR, $k = 14$: 0,24 / 0,41 / 0,90). Restano Bai e Ng e gli step 2.4--2.7 (Silvia). Dettagli nella Sezione~\ref{sec:cvris}.
+  \item \textbf{\texttt{CP111} con i due blocchi peggiora la CV} rispetto alla stagionalità della v2.8 (un set di medie più il gradino): la PCR non batte più il benchmark a 12 e 36 mesi. Da decidere nello step 2.7 (Sezioni~\ref{sec:trasf} e~\ref{sec:cvris}).
+  \item \textbf{Correzioni:} per \texttt{TOTAL} il lasso di FarmTreat non è sempre vuoto (Sezione~\ref{sec:farmtreat}); nella versione non standardizzata il $k$ migliore della PCR è 20, il massimo della griglia.
+\end{enumerate}}
 
 \nota{\textbf{Cosa cambia nella v2.13} (24 ottobre). Nessuna scelta di metodo nuova: si registrano le decisioni del gruppo e il lavoro fatto dopo il 16 ottobre.
 \begin{enumerate}[leftmargin=*]
@@ -572,7 +579,7 @@ Per ogni serie si sottrae a ogni mese la media del suo mese di calendario:
 
 \flag{tutto il gruppo}{\textbf{Onestà sulla data.} Il 2013 è stato trovato \emph{prima} nei dati (test $F$ cercando la data) e solo \emph{dopo} lo abbiamo collegato all'ingresso nell'UE. Nel paper va scritto così: ``la data è suggerita dai dati e ha una spiegazione istituzionale'', non ``scelta a priori per l'adesione''. All'orale è la risposta giusta a ``non l'avete cercata nei dati?''. Il valore critico del test resta quello con la data cercata (circa 2,5--2,7).}
 
-\paragraph{Conseguenza per \texttt{CP111}: il gradino del 2013 si toglie.} Le medie del secondo blocco hanno per costruzione la media del 2013--2022, quindi tolgono già lo spostamento dell'inflazione media dei ristoranti: il gradino della v2.8 diventerebbe (quasi) collineare e si elimina. Ora \texttt{CP111} e \texttt{TOTAL} hanno lo stesso trattamento, più semplice da spiegare. Differenza sottile da sapere: il gradino toglieva solo lo spostamento \emph{non spiegato dai fattori}, le medie a blocchi tolgono tutto lo spostamento croato. Per \texttt{CP111} il test $F$ sul cambio di \emph{forma} della stagionalità non è significativo ($F = 1{,}53$ al netto dei fattori): i due blocchi costano 12 parametri in più ma la CV dirà se l'errore peggiora. \textbf{Da rifare in CV} (Sezione~\ref{sec:cvris}).
+\paragraph{Conseguenza per \texttt{CP111}: il gradino del 2013 si toglie.} Le medie del secondo blocco hanno per costruzione la media del 2013--2022, quindi tolgono già lo spostamento dell'inflazione media dei ristoranti: il gradino della v2.8 diventerebbe (quasi) collineare e si elimina. Ora \texttt{CP111} e \texttt{TOTAL} hanno lo stesso trattamento, più semplice da spiegare. Differenza sottile da sapere: il gradino toglieva solo lo spostamento \emph{non spiegato dai fattori}, le medie a blocchi tolgono tutto lo spostamento croato. Per \texttt{CP111} il test $F$ sul cambio di \emph{forma} della stagionalità non è significativo ($F = 1{,}53$ al netto dei fattori): i due blocchi costano 12 parametri in più ma la CV dirà se l'errore peggiora. \textbf{Da rifare in CV} (Sezione~\ref{sec:cvris}). \textbf{v2.14:} la CV della Fase 2 dice che l'errore peggiora (Tabella~\ref{tab:cv-cp111}); la scelta si rivede nello step 2.7.
 
 \paragraph{Procedura, passo per passo.}
 \begin{enumerate}
@@ -1061,7 +1068,7 @@ Meccanicamente è una \textbf{PCR fatta due volte} (Libro §8.4; ISLR 6.3.1): la
 
 \paragraph{Le componenti idiosincratiche servono?} Si riportano quante e quali serie seleziona il lasso e l'RMSE di FarmTreat contro PCR nella CV.
 
-\paragraph{Esito nella CV (v2.8).} Con $k = 14$ il lasso non seleziona nulla per \texttt{TOTAL} e 1--4 serie senza legame economico per \texttt{CP111} nel 34\% delle origini; RMSE di FarmTreat e PCR quasi uguali. Nel paper va detto che il controfattuale di FarmTreat è di fatto quello della PCR.
+\paragraph{Esito nella CV (v2.8).} Con $k = 14$ il lasso non seleziona nulla per \texttt{TOTAL} e 1--4 serie senza legame economico per \texttt{CP111} nel 34\% delle origini; RMSE di FarmTreat e PCR quasi uguali. Nel paper va detto che il controfattuale di FarmTreat è di fatto quello della PCR. \textbf{Correzione (v2.14, CV della Fase 2):} per \texttt{TOTAL}, versione standardizzata, il lasso seleziona almeno una serie in 20 origini su 61 (quasi sempre \texttt{ES\_CP073}, servizi di trasporto in Spagna), ma la previsione si sposta in media di meno di 0,01 punti al mese e l'RMSE resta quello della PCR (0,41 a $h = 12$): la conclusione non cambia. Per \texttt{CP111} seleziona 1--7 serie nel 33\% delle origini.
 
 \paragraph{Ipotesi.} Controlli non trattati (Assunzione~1); stazionarietà e dipendenza debole nel tempo (Assunzione~3).
 
@@ -1334,6 +1341,32 @@ Bai e Ng con ristima & rel. & rel. & rel. & rel. & rel. & rel. \\
 
 \flag{chi lancia la CV}{\textbf{Da rifare con le scelte della v2.11} (Fase 2, script in \texttt{R/fase2\_cv/}, numerazione da \texttt{07\_}): (1) \texttt{CP111} con i due blocchi stagionali e senza gradino; (2) Bai e Wang alle divisioni con $k = 2$ (i numeri sotto per le divisioni vengono dal confronto del 15 ottobre); (3) Bai e Ng; (4) tutto anche senza standardizzazione. I numeri di \texttt{TOTAL} ai gruppi non cambiano (aveva già i due blocchi). Il motore della CV esiste già in \texttt{R/fase1\_scelte\_trasformazioni/05\_cv\_dummy\_standardizzazione.R} (61 origini, due versioni, PCR e FarmTreat): va portato nella Fase 2 leggendo i file \texttt{\_inflazione\_grezza}, aggiungendo benchmark, Bai e Wang pre e Bai e Ng, e correggendo \texttt{standardize = FALSE} in \texttt{glmnet} (Sezione~\ref{sec:standard}).}
 
+\nota{\textbf{Fase 2, step 2.1--2.3 (v2.14, Giulia, PR \#13).} Fatto quanto sopra tranne Bai e Ng: \texttt{R/fase2\_cv/07\_cv\_previsioni.R} legge i file \texttt{\_inflazione\_grezza}, ricalcola a ogni origine medie stagionali (croate fino all'origine, controlli e benchmark fino a origine + 36) e standardizzazione, e salva le previsioni mese per mese di benchmark, Bai e Wang pre, PCR e FarmTreat ($k = 1, \dots, 20$), nelle due versioni, con \texttt{glmnet(\dots, standardize = standardizza)}. Controlli superati: date delle origini, benchmark identico nelle due versioni, PCR e FarmTreat diversi, dati croati dopo l'origine sostituiti con numeri casuali senza effetto sulle previsioni. Per \texttt{TOTAL} i numeri della tabella sotto si ritrovano esattamente; con la stagionalità della v2.8 si ritrovano anche quelli di \texttt{CP111}. Report: \texttt{docs/fase2\_cv/controlli\_07\_cv\_previsioni.md}. Da fare (Silvia): Bai e Ng nello stesso ciclo e gli step 2.4--2.7.}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Stagionalità di \texttt{CP111} & Metodo & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+due blocchi (v2.11, attuale) & benchmark OLS & 0,37 & 1,19 & 2,15 \\
+ & Bai e Wang pre, divisioni, $k=2$ & 0,34 & 1,15 & 3,91 \\
+ & PCR, gruppi, $k=14$ & 0,33 & 1,24 & 2,71 \\
+\midrule
+un set di medie & benchmark OLS & 0,37 & 1,21 & 2,07 \\
+ & Bai e Wang pre & 0,33 & 1,01 & 2,89 \\
+ & PCR, $k=14$ & 0,32 & 1,12 & 2,30 \\
+\midrule
+un set + gradino 2013 (v2.8) & benchmark OLS & 0,37 & 1,31 & 2,19 \\
+ & Bai e Wang pre & 0,33 & 1,09 & 2,27 \\
+ & PCR, $k=14$ & 0,32 & 1,02 & 2,02 \\
+\bottomrule
+\end{tabular}
+\caption{v2.14: RMSE sul livello di \texttt{CP111} nella CV della Fase 2 con tre stagionalità, versione standardizzata, senza le finestre che contengono gennaio 2017 (60, 49 e 36 origini). Con i due blocchi nessun metodo batte il benchmark a 12 e 36 mesi; con la stagionalità della v2.8 la PCR lo batte. Provvisorio: la scelta si fa nello step 2.7.}
+\label{tab:cv-cp111}
+\end{table}
+
 \begin{table}[H]
 \centering
 \small
@@ -1390,7 +1423,7 @@ Serie & Specificazione & Impatto ($h=1$) & Dic.~2023 ($h=12$) & Dic.~2025 ($h=36
 Scelta & Motivo & Effetto sulla stima \\
 \midrule
 Stagionalità croata a due blocchi (2005--12, 2013--22), \texttt{TOTAL} e \texttt{CP111} (v2.11) & test $F$ e CV nel pre; ingresso nell'UE nel 2013 & incerto \\
-Niente gradino per \texttt{CP111} (v2.11) & assorbito dalle medie a blocchi & da verificare in CV \\
+Niente gradino per \texttt{CP111} (v2.11) & assorbito dalle medie a blocchi & la CV lo sfavorisce (v2.14, Tabella~\ref{tab:cv-cp111}): da rivedere nello step 2.7 \\
 Gennaio 2017 escluso, \texttt{CP111} & aumento IVA documentato & impatto $+0{,}1$ circa \\
 Standardizzato come principale; non standardizzato come confronto (v2.11) & varianze molto diverse (abbigliamento); richiesta del prof & --- \\
 Opzione B: gruppi per PCR/FarmTreat, divisioni per Bai e Wang e Bai e Ng (v2.11) & ipotesi dei paper; CV & --- \\
@@ -1547,7 +1580,7 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio & conf
 \begin{enumerate}
   \item \textbf{In gruppo:} approvare la v2.12. \textbf{Fatto.}
   \item \textbf{Codice:} aggiungere \texttt{benchmark\_TOTAL\_inflazione\_grezza} allo script dei dati. \textbf{Fatto} (PR \#9).
-  \item \textbf{Rifare la CV} con tutte le scelte nuove: è il passo che dice se le scelte reggono. Fino ad allora i numeri delle tabelle sono provvisori (v2.8). \textbf{Prossimo passo.}
+  \item \textbf{Rifare la CV} con tutte le scelte nuove: è il passo che dice se le scelte reggono. Fino ad allora i numeri delle tabelle sono provvisori (v2.8). \textbf{In corso:} step 2.1--2.3 fatti (PR \#13); restano Bai e Ng e gli step 2.4--2.7.
   \item \textbf{Fissare le scelte} in \texttt{docs/scelte\_cv.md}, con la data.
   \item \textbf{Solo dopo:} stime finali, placebo e robustezze, scrittura.
 \end{enumerate}
@@ -1559,8 +1592,8 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio & conf
   \texttt{R/fase1\_dati/01\_download\_hicp.R}, \texttt{R/fase1\_dati/02\_verifica\_dati.R}; 27 controlli su 27 (\texttt{docs/fase1\_dati/verifica\_dati.md}).
   \item[Fase 1b --- Dati: preparazione e diagnostiche (fatta)]
   \texttt{R/fase1\_dati/03\_trasforma\_dati.R} con i file in \texttt{data/processed/} (serie croate a due blocchi, pannelli gruppi e divisioni standardizzati e non, file grezzi per la CV, calendario), più \texttt{benchmark\_TOTAL\_inflazione\_grezza} (PR \#9, 17 controlli su 17); verifica sul rumore delle serie croate e numero di fattori (PR \#10); fonte e test sull'ingresso nell'UE (PR \#10); diagnostiche sui fattori con \texttt{R/fase1\_dati/06\_diagnostiche\_fattori.R} (PR \#11). La verifica della stagionalità con Macroeconometria è stata tolta; la tabella delle misure croate è rimandata alla Fase 5.
-  \item[Fase 2 --- Cross-validation e scelte (prossimo passo)]
-  Rifare la CV in R in \texttt{R/fase2\_cv/} (numerazione da \texttt{07\_}), partendo dai file grezzi e ricalcolando medie e standardizzazione a ogni origine: benchmark OLS; Bai e Wang pre alle divisioni ($k = 2$); PCR e FarmTreat ai gruppi ($k$ scelto sul solo \texttt{TOTAL}); Bai e Ng tall-wide con e senza ristima; tutto anche non standardizzato, con $k$ scelto con la stessa regola; \texttt{CP111} con lo stesso $k$. Errori salvati origine per origine. Ricalcolare la tabella dell'effetto minimo rilevabile. Fissare le scelte in \texttt{docs/scelte\_cv.md}.
+  \item[Fase 2 --- Cross-validation e scelte (in corso)]
+  \textbf{Fatto (Giulia, step 2.1--2.3, PR \#13):} \texttt{R/fase2\_cv/07\_cv\_previsioni.R}, previsioni di benchmark, Bai e Wang pre, PCR e FarmTreat nelle due versioni in \texttt{output/fase2\_cv/}. \textbf{Da fare (Silvia):} Bai e Ng nello stesso ciclo e gli step 2.4--2.7. Programma completo: rifare la CV in R in \texttt{R/fase2\_cv/} (numerazione da \texttt{07\_}), partendo dai file grezzi e ricalcolando medie e standardizzazione a ogni origine: benchmark OLS; Bai e Wang pre alle divisioni ($k = 2$); PCR e FarmTreat ai gruppi ($k$ scelto sul solo \texttt{TOTAL}); Bai e Ng tall-wide con e senza ristima; tutto anche non standardizzato, con $k$ scelto con la stessa regola; \texttt{CP111} con lo stesso $k$. Errori salvati origine per origine. Ricalcolare la tabella dell'effetto minimo rilevabile. Fissare le scelte in \texttt{docs/scelte\_cv.md}.
   \item[Fase 3 --- Stime principali]
   Prima \texttt{TOTAL}, poi \texttt{CP111} con gli stessi script, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi; la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}).
   \item[Fase 4 --- Placebo e robustezza]
@@ -1569,7 +1602,7 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio & conf
   Paper in inglese da \texttt{claude/paper\_croazia.tex}, con la divisione testo/appendice della Sezione~\ref{sec:paper}. Da aggiungere: Bai e Ng nei metodi, tabella dei tre metodi, sezione sulla standardizzazione, motivazione dei pannelli con le ipotesi dei paper, Ahn e Luciani nella letteratura, sezione sulla persistenza, e la sezione sulle minacce all'identificazione con la tabella delle misure croate (Sezione~\ref{sec:minacce}).
 \end{description}
 
-\nota{\textbf{Divisione dei compiti.} Memi: Bai e Wang e la difesa del modello statico. Sara: diagnostiche sui fattori (fatte). Silvia e Giulia: Fase 2, in sequenza, con un solo passaggio di consegne tra le due; chi scrive la CV si occupa anche di Bai e Ng e del confronto standardizzato/non standardizzato, perché sono soprattutto codice in più sullo stesso schema. Il resto da decidere insieme.}
+\nota{\textbf{Divisione dei compiti.} Memi: Bai e Wang e la difesa del modello statico. Sara: diagnostiche sui fattori (fatte). Silvia e Giulia: Fase 2, in sequenza, con un solo passaggio di consegne tra le due. Giulia: step 2.1--2.3 (schema rolling, metodi senza Bai e Ng, due versioni), fatti. Silvia: Bai e Ng e step 2.4--2.7 (errori, scelta di $k$, effetto minimo rilevabile, \texttt{docs/scelte\_cv.md}). Il resto da decidere insieme.}
 
 \subsection*{Cosa riusiamo dal memorandum sull'eccezione iberica}
 Schema di cross-validation rolling-origin; logica dei placebo tra unità; sezione su Bai e Wang; struttura del paper.

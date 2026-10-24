@@ -4,13 +4,13 @@ Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, U
 
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Il memorandum del progetto (v2.13, 24 ottobre 2026) è in
+Il memorandum del progetto (v2.14, 24 ottobre 2026) è in
 [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) (sorgente LaTeX
 accanto). La scaletta passo per passo, con lo stato di ogni step, è in
 [`docs/memorandum/scaletta_progetto.pdf`](docs/memorandum/scaletta_progetto.pdf) (sorgente HTML accanto).
 
-**Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; prossimo passo la cross-validation
-(Fase 2).
+**Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; Fase 2 in corso: step 2.1–2.3 fatti
+(`R/fase2_cv/07_cv_previsioni.R`), restano Bai e Ng e gli step 2.4–2.7.
 
 ## Domanda di ricerca
 
@@ -122,7 +122,8 @@ cosa fa ciascun file.
 │   ├── fase1_scelte_trasformazioni/   # FASE 1: verifiche che hanno deciso le trasformazioni
 │   │   ├── 04_confronto_livelli.R     #   gruppi vs divisioni ECOICOP
 │   │   └── 05_cv_dummy_standardizzazione.R  # dummy croate e standardizzazione (CV, base per la Fase 2)
-│   ├── fase2_cv/                      # FASE 2: cross-validation rolling (prossimo passo)
+│   ├── fase2_cv/                      # FASE 2: cross-validation rolling (in corso)
+│   │   └── 07_cv_previsioni.R         #   previsioni CV: benchmark, Bai e Wang pre, PCR, FarmTreat (2.1-2.3)
 │   ├── fase3_stime/                   # FASE 3: Bai e Wang, FarmTreat, Bai e Ng, benchmark (da fare)
 │   └── fase4_robustezza/              # FASE 4: placebo e robustezza (da fare)
 ├── python/
@@ -139,16 +140,18 @@ cosa fa ciascun file.
 │   ├── memorandum/                    # memorandum (PDF + LaTeX) e scaletta del progetto
 │   ├── fase1_dati/                    # verifica dati, diagnostiche sui fattori, misure croate
 │   ├── fase1_scelte_trasformazioni/   # sintesi delle decisioni su stagionalità e standardizzazione
+│   ├── fase2_cv/                      # controlli delle previsioni della CV
 │   └── sessioni/                      # resoconti delle sessioni di lavoro
 ├── output/
 │   ├── fase1_dati/                    # verifica dati, rumore, numero di fattori, diagnostiche
-│   └── fase1_scelte_trasformazioni/
-│       └── stagionalita_standardizzazione/  # tabelle CV, Canova-Hansen; figure/ con i grafici
+│   ├── fase1_scelte_trasformazioni/
+│   │   └── stagionalita_standardizzazione/  # tabelle CV, Canova-Hansen; figure/ con i grafici
+│   └── fase2_cv/                      # previsioni della CV (previsioni_cv, lasso_selezione_cv)
 └── paper/                             # paper finale (in inglese)
 ```
 
 Convenzioni: tutti gli script si lanciano dalla cartella principale del repository; gli script
-sono numerati in ordine di esecuzione su tutto il progetto (il prossimo è `07_`); ogni script
+sono numerati in ordine di esecuzione su tutto il progetto (il prossimo è `08_`); ogni script
 nuovo va nella cartella della sua fase e salva in `output/<fase>/`.
 
 ## Come iniziare
@@ -161,6 +164,7 @@ source("R/fase1_dati/01_download_hicp.R") # indici, pesi e conteggi in data/raw/
 source("R/fase1_dati/03_trasforma_dati.R")# dati pronti in data/processed/ (circa 20 secondi)
 source("R/fase1_dati/02_verifica_dati.R") # verifica dei dati e rumore delle serie croate (usa data/processed/)
 source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori (circa 1 minuto)
+source("R/fase2_cv/07_cv_previsioni.R")     # previsioni della CV rolling, 61 origini (circa 3 minuti)
 ```
 
 ## Piano di lavoro
@@ -173,7 +177,7 @@ source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori (cir
 | 1 | Trasformazioni e benchmark grezzo per i placebo | `R/fase1_dati/03` | fatto |
 | 1 | Rumore delle serie croate, fonte e test sul 2013 | `R/fase1_dati/02` | fatto |
 | 1 | Diagnostiche sui fattori | `R/fase1_dati/06` | fatto |
-| 2 | Cross-validation rolling e confronto fuori campione dei metodi (Silvia e Giulia) | `R/fase2_cv/` | **prossimo passo** |
+| 2 | Cross-validation rolling e confronto fuori campione dei metodi (Silvia e Giulia) | `R/fase2_cv/` | **in corso**: 2.1–2.3 fatti (`07`), poi Bai e Ng e 2.4–2.7 |
 | 3 | Stime principali (Bai e Wang, FarmTreat, Bai e Ng, benchmark) | `R/fase3_stime/` | da fare |
 | 4 | Placebo e robustezza | `R/fase4_robustezza/` | da fare |
 | 5 | Scrittura del paper (con la tabella delle misure croate) | `paper/` | da fare |
