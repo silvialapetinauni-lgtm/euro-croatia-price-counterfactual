@@ -68,8 +68,14 @@ i mesi fino all'origine.
    mesi previsti e il `vero` contiene il salto dell'IVA (impulso a 0 nella previsione). Il filtro
    delle finestre "senza gennaio 2017" (come nella v2.8) si fa sul file, con la colonna `mese`.
 3. **Bai e Wang pre** è già nel file (`metodo = "BaiWang_pre"`, divisioni, k = 2, entrambe le
-   versioni). Se con Memi si decide che lo scrive qualcun altro, basta togliere le due righe dello
-   script; il resto non cambia.
+   versioni).
 4. **Bai e Ng**: segnaposto nel ciclo sulle origini di `07_cv_previsioni.R`, con gli oggetti da usare
    e i nomi dei metodi (`BaiNg`, `BaiNg_ristima`); l'output ha già le colonne giuste.
 5. k non è ancora scelto: il file ha k = 1..20 per PCR e FarmTreat in tutte e due le versioni.
+6. **Stagionalità di `CP111` (da decidere nello step 2.7).** Con i due blocchi, versione std, senza
+   le finestre con gennaio 2017, nessun metodo batte il benchmark a 12 e 36 mesi (PCR k = 14:
+   0,33 / 1,24 / 2,71; benchmark 0,37 / 1,19 / 2,15). Con la stagionalità della v2.8 (un set di
+   medie + gradino 2013) lo stesso codice ritrova esattamente i numeri del memorandum (PCR 0,32 /
+   1,02 / 2,02; benchmark 0,37 / 1,31 / 2,19). Tabella completa nel memorandum v2.14 (Tabella 25).
+7. **Versione non standardizzata:** il k migliore della PCR per `TOTAL` a h = 12 è 20, il massimo
+   della griglia (`cv_k_max` in `R/config.R`): valutare se allargarla.

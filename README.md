@@ -4,13 +4,13 @@ Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, U
 
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Il memorandum del progetto (v2.13, 24 ottobre 2026) è in
+Il memorandum del progetto (v2.14, 24 ottobre 2026) è in
 [`docs/memorandum/memorandum_progetto.pdf`](docs/memorandum/memorandum_progetto.pdf) (sorgente LaTeX
 accanto). La scaletta passo per passo, con lo stato di ogni step, è in
 [`docs/memorandum/scaletta_progetto.pdf`](docs/memorandum/scaletta_progetto.pdf) (sorgente HTML accanto).
 
-**Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; prossimo passo la cross-validation
-(Fase 2).
+**Dove siamo (24 ottobre 2026):** Fase 0 e Fase 1 chiuse; Fase 2 in corso: step 2.1–2.3 fatti
+(`R/fase2_cv/07_cv_previsioni.R`), restano Bai e Ng e gli step 2.4–2.7.
 
 ## Domanda di ricerca
 
