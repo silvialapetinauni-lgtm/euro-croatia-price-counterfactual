@@ -34,9 +34,12 @@ lo stesso. Va corretto.
 | `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
 | `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
+| `09_tabella_cv.R` | step 2.4, seconda parte (Silvia): tabella finale della CV nel formato della Tabella 24 del memorandum (RMSE del benchmark, RMSE relativo ed errore medio per gli altri metodi; std e nostd; h = 1, 12, 36; PCR e FarmTreat con k = 14 provvisorio), su tutte le origini e su quelle fino a giugno 2018. Pochi secondi | `output/fase2_cv/tabelle/tabella_cv.csv`, `tabella_cv_numeri.csv`, `tabella_cv_<serie>[_fino_giu2018].tex`; report in `docs/fase2_cv/controlli_09_tabella_cv.md` |
+
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
 source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv
+source("R/fase2_cv/09_tabella_cv.R")      # dopo l'08: legge errori_cv.csv
 ```
 
 Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (20),
@@ -141,3 +144,14 @@ Una riga per serie × metodo × k × versione × h (528 righe): `serie`, `metodo
 `versione`, `h`, `n_origini` (61 per `TOTAL`; 60 / 49 / 36 per `CP111`), `rmse` (radice della media
 di `err_liv²` sulle origini usate), `rmse_rel` (`rmse` diviso l'RMSE del benchmark OLS con la stessa
 serie, versione e h; sotto 1 il metodo batte il benchmark).
+
+### Formato di `output/fase2_cv/tabelle/` (script 09)
+
+- `tabella_cv_numeri.csv`: una riga per campione (`tutte`, `fino_giu2018`) × serie × metodo × versione
+  × h, con `n_origini`, `rmse`, `errore_medio` (media di `err_liv`, vero − previsto) e `rmse_rel`. Solo
+  k = 14 per PCR e FarmTreat.
+- `tabella_cv.csv`: le stesse celle della tabella LaTeX (`"0,45 (-0,05)"`: RMSE per il benchmark, RMSE
+  relativo per gli altri metodi, errore medio tra parentesi), una riga per campione × serie × metodo,
+  colonne `std_h1` … `nostd_h36`.
+- `tabella_cv_TOTAL.tex`, `tabella_cv_CP111.tex` e le versioni `_fino_giu2018`: tabelle `booktabs`
+  pronte per Overleaf (servono `booktabs` e `float`, già nel preambolo del memorandum).
