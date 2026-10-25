@@ -90,7 +90,7 @@ lette come vittorie.
    1 mese (0,88–0,91), ma Bai e Wang e Bai e Ng lo perdono a 12 e 36 mesi (1,04–1,16). Per `CP111` a
    36 mesi nessun metodo batte il benchmark (PCR 1,26; Bai e Wang 1,82); a 12 mesi Bai e Wang e Bai e Ng
    sono a 0,96–0,97, cioè alla pari. Il benchmark di `CP111` è l'unico metodo quasi senza distorsione
-   (+0,18); gli altri sottostimano il prezzo del pane di 1,6–4,3 punti a 36 mesi.
+   (+0,18); gli altri sottostimano i prezzi di ristoranti e bar di 1,6–4,3 punti a 36 mesi.
 2. **Bai e Ng è vicino a Bai e Wang?** Sì, nelle origini fino a giugno 2018 coincidono (a 36 mesi, std:
    `TOTAL` 1,20 e 1,20; `CP111` 1,70 e 1,71). Su tutte le origini Bai e Ng si stacca a 36 mesi nella
    versione std (`TOTAL` 1,11 contro 1,04; `CP111` 2,72 contro 1,82), per il secondo fattore del 2021–2022
