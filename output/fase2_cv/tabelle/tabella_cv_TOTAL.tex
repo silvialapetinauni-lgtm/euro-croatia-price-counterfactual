@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Standardizzato (principale)} & \multicolumn{3}{c}{Non standardizzato} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metodo & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+Benchmark OLS & 0,26 (+0,06) & 0,92 (+0,70) & 3,93 (+3,43) & \multicolumn{3}{c}{(uguale)} \\
+Bai e Wang pre & 0,88 (+0,08) & 1,16 (+0,87) & 1,04 (+3,81) & 0,99 (+0,07) & 1,21 (+0,53) & 1,49 (+4,55) \\
+PCR, $k=14$ & 0,91 (+0,00) & 0,45 ($-$0,05) & 0,23 (+0,23) & 0,88 (+0,06) & 0,94 (+0,68) & 1,09 (+3,67) \\
+FarmTreat, $k=14$ & 0,91 (+0,00) & 0,45 ($-$0,05) & 0,23 (+0,24) & 0,88 (+0,06) & 0,94 (+0,68) & 1,09 (+3,67) \\
+Bai e Ng tall-wide & 0,88 (+0,08) & 1,15 (+0,84) & 1,11 (+3,98) & 1,03 (+0,06) & 1,21 (+0,51) & 1,48 (+4,47) \\
+Bai e Ng con ristima & 0,88 (+0,08) & 1,16 (+0,87) & 1,08 (+3,93) & 1,00 (+0,07) & 1,21 (+0,53) & 1,49 (+4,53) \\
+\bottomrule
+\end{tabular}
+\caption{CV della Fase 2, \texttt{TOTAL}, tutte le origini (61, 61, 61 origini a $h = 1, 12, 36$). Bai e Wang pre e Bai e Ng alle divisioni con $k = 2$, PCR e FarmTreat ai gruppi. Benchmark: RMSE sul livello dei prezzi (punti percentuali); altri metodi: RMSE relativo al benchmark (sotto 1 il metodo lo batte). Tra parentesi l'errore medio sul livello, osservato meno previsto (positivo: il metodo sottostima i prezzi). $k = 14$ per PCR e FarmTreat è provvisorio.}
+\label{tab:cv-total}
+\end{table}

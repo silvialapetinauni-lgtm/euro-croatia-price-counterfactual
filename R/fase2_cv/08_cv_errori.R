@@ -9,8 +9,9 @@
 #   1. Errore sul livello dopo h mesi = somma dei primi h errori mensili
 #      (vero - previsto), dentro ogni origine x serie x metodo x k x versione.
 #      Si tengono h = 1, 12, 36.
-#   2. CP111: per ogni h si escludono le origini in cui gennaio 2017 (IVA sul
-#      pane) cade tra i primi h mesi previsti (filtro sulla colonna mese).
+#   2. CP111 (ristoranti e bar): per ogni h si escludono le origini in cui
+#      gennaio 2017 (IVA sulla ristorazione dal 13% al 25%) cade tra i primi h
+#      mesi previsti (filtro sulla colonna mese).
 #      Restano 60 / 49 / 36 origini a h = 1 / 12 / 36. TOTAL: sempre 61.
 #   3. RMSE = radice della media sulle origini dell'errore al quadrato, e RMSE
 #      relativo al benchmark OLS (stessa serie, versione e h): sotto 1 il

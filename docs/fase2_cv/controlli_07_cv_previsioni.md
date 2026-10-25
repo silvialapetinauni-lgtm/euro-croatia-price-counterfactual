@@ -144,6 +144,12 @@ se le due PCA vedono lo stesso spazio, qualunque sia l'ordine o il segno dei fat
 - Il secondo no: tra novembre 2018 e dicembre 2019 la seconda correlazione canonica scende a
   0,05–0,30 (figura `output/fase2_cv/figure/bai_ng_correlazione_canonica.png`). Più è bassa, più
   Bai e Ng si allontana da Bai e Wang (correlazione −0,73 tra le origini per `TOTAL` e −0,66 per `CP111`, std).
+- La seconda correlazione canonica scende anche prima del 2018: tra ottobre 2016 e febbraio 2017
+  (fino a 0,58 per `CP111` e 0,60 per `TOTAL`) e a novembre–dicembre 2017 (fino a 0,18 per `TOTAL` e
+  0,36 per `CP111`), contro una mediana di 0,89–0,91 nelle origini fino a giugno 2018. Il secondo
+  fattore alle divisioni non è quindi molto forte nemmeno lontano dal 2021–2022; lì però i cali durano
+  pochi mesi e spostano poco le previsioni (a 36 mesi Bai e Ng resta entro 0,2 punti di livello da
+  Bai e Wang, di solito entro 0,06).
 - **Non è uno scambio tra i due fattori**, che la rotazione correggerebbe: è il secondo fattore tall che
   manca nel blocco wide. L'**Assunzione C di Bai e Ng (fattori forti in ogni blocco) non regge** in queste
   origini. Il caricamento croato su quel fattore è stimato male e Bai e Ng sottostima l'inflazione del
