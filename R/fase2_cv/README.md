@@ -32,9 +32,11 @@ lo stesso. Va corretto.
 | Script | Cosa fa | Output |
 |---|---|---|
 | `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non. Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+| `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
+source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv
 ```
 
 Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (20),
@@ -98,3 +100,24 @@ Per `CP111` le origini prima di gennaio 2017 hanno gennaio 2017 (IVA) tra i mesi
 Una riga per origine × serie × k × versione (FarmTreat): `origine`, `data_origine`, `serie`, `k`,
 `versione`, `lambda` (penalità scelta dal BIC), `n_selezionate`, `serie_selezionate` (id
 `PAESE_VOCE` separati da `;`, vuoto se il lasso non seleziona nulla).
+
+### Formato di `output/fase2_cv/errori_cv.csv` (script 08)
+
+Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
+(61 × 2 × 42 × 2 × 3 = 30.744 righe).
+
+| Colonna | Contenuto |
+|---|---|
+| `origine` … `versione` | come in `previsioni_cv.csv` |
+| `h` | 1, 12 o 36 |
+| `mese_h` | ultimo mese previsto (`data_origine` + h mesi) |
+| `err_liv` | errore sul livello dopo h mesi: somma dei primi h `vero − previsto`, punti percentuali (positivo = prezzi saliti più del previsto) |
+| `iva_2017` | `TRUE` se gennaio 2017 è tra i primi h mesi previsti |
+| `usata` | `TRUE` se l'errore entra nell'RMSE: sempre per `TOTAL`, solo con `iva_2017 = FALSE` per `CP111` |
+
+### Formato di `output/fase2_cv/rmse_cv.csv` (script 08)
+
+Una riga per serie × metodo × k × versione × h (504 righe): `serie`, `metodo`, `pannello`, `k`,
+`versione`, `h`, `n_origini` (61 per `TOTAL`; 60 / 49 / 36 per `CP111`), `rmse` (radice della media
+di `err_liv²` sulle origini usate), `rmse_rel` (`rmse` diviso l'RMSE del benchmark OLS con la stessa
+serie, versione e h; sotto 1 il metodo batte il benchmark).
