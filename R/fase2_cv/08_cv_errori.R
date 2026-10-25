@@ -30,7 +30,8 @@
 # ma sempre dello stesso segno pesa molto sul livello, ed e' quello che conta
 # per l'effetto dell'euro sui prezzi.
 #
-# Input:  output/fase2_cv/previsioni_cv.csv  (script 07, formato in R/fase2_cv/README.md)
+# Input:  output/fase2_cv/previsioni_cv.csv.gz (script 07, formato in R/fase2_cv/README.md;
+#         fread legge il .gz se e' installato R.utils)
 # Output: output/fase2_cv/errori_cv.csv      (errori origine per origine)
 #         output/fase2_cv/rmse_cv.csv        (RMSE e RMSE relativo)
 #         output/fase2_cv/figure/errore_h12_per_origine.png
@@ -48,9 +49,12 @@ dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 orizzonti <- c(1, 12, 36)
 mese_iva  <- as.IDate("2017-01-01")
 
-prev <- fread(file.path(out_dir, "previsioni_cv.csv"))
+prev <- fread(file.path(out_dir, "previsioni_cv.csv.gz"))
 prev[, `:=`(data_origine = as.IDate(data_origine), mese = as.IDate(mese))]
-stopifnot(nrow(prev) == 386496, !anyNA(prev$previsto), !anyNA(prev$vero))
+# Righe attese: 61 origini x 2 serie x 2 versioni x 36 mesi x (OLS, Bai e Wang,
+# 2 Bai e Ng, PCR e FarmTreat per k = 1..cv_k_max)
+righe_attese <- 61 * 2 * 2 * cv_horizon * (4 + 2 * cv_k_max)
+stopifnot(nrow(prev) == righe_attese, !anyNA(prev$previsto), !anyNA(prev$vero))
 
 # --- 1-2. Errore sul livello e filtro di gennaio 2017 ------------------------
 chiave <- c("origine", "data_origine", "serie", "metodo", "pannello", "k", "versione")

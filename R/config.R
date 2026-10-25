@@ -36,7 +36,10 @@ bai_ng_kmax <- 15
 # Cross-validation rolling-origin (solo pre-trattamento)
 cv_initial_window <- 120  # mesi
 cv_horizon        <- 36   # mesi, = T1
-cv_k_max          <- 20   # PCR e FarmTreat ai gruppi: k = 1..cv_k_max (k si sceglie con la CV)
+cv_k_max          <- 40   # PCR e FarmTreat ai gruppi: k = 1..cv_k_max (k si sceglie con la CV).
+                          # Era 20; portato a 40 nello step 2.5 perche' nella versione nostd il
+                          # minimo era sul bordo. 40 = 120 / 3: nella finestra di stima piu' corta
+                          # (120 mesi) restano circa 3 mesi per parametro della regressione croata.
 k_bai_wang        <- 2    # Bai e Wang e Bai e Ng alle divisioni: k fisso (Bai e Ng, IC_p2)
 
 # Placebo nel tempo

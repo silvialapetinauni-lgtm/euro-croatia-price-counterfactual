@@ -6,10 +6,10 @@ vengono da `output/fase2_cv/controlli_cv.txt`, che lo script riscrive a ogni ese
 
 | # | Controllo | Esito |
 |---|---|---|
-| 1 | Lo script gira da capo a fondo senza interventi a mano | **OK** — `Rscript R/fase2_cv/07_cv_previsioni.R`, 3 minuti, 386.496 righe (quelle attese; erano 368.928 prima di Bai e Ng) |
+| 1 | Lo script gira da capo a fondo senza interventi a mano | **OK** — `Rscript R/fase2_cv/07_cv_previsioni.R`, 5 minuti, 737.856 righe (quelle attese con `cv_k_max` = 40 dallo step 2.5; erano 368.928 prima di Bai e Ng e 386.496 con k fino a 20) |
 | 2 | Date della prima e dell'ultima origine | **OK** — vedi sotto |
 | 3 | OLS benchmark identico nelle due versioni | **OK** — differenza massima 0 per `TOTAL` e `CP111` |
-| 4 | PCR e FarmTreat diversi nelle due versioni | **OK** — differenza massima 1,3–1,7 punti (Bai e Wang pre: 0,8–1,1; Bai e Ng: 0,2–1,0) |
+| 4 | PCR e FarmTreat diversi nelle due versioni | **OK** — differenza massima 1,8 punti con k = 1..40 (1,3–1,7 con k ≤ 20; Bai e Wang pre: 0,8–1,1; Bai e Ng: 0,2–1,0) |
 | 5 | k = 14, std, RMSE di `TOTAL` sul livello vicini alla v2.8 (0,41 e 0,90) | **OK** — PCR 0,414 e 0,900; FarmTreat 0,411 e 0,893 |
 | + | Regola d'oro: dati croati dopo l'origine non entrano nelle stime | **OK** — vedi sotto |
 | 6 | Con Bai e Ng aggiunto, le previsioni degli altri metodi restano quelle della PR #13 | **OK** — differenza massima 0 su tutte le 368.928 righe (`previsto` e `vero`); lasso identico. Lo script confronta con il file presente prima del lancio: al primo lancio era quello della PR #13, verificato anche sul `.csv` |
@@ -29,8 +29,8 @@ Differenza massima, su tutte le origini, k e orizzonti, tra la previsione `std` 
 | Metodo | `TOTAL` | `CP111` |
 |---|---|---|
 | OLS benchmark | 0 | 0 |
-| PCR (gruppi, k = 1..20) | 1,70 | 1,34 |
-| FarmTreat (gruppi, k = 1..20) | 1,74 | 1,34 |
+| PCR (gruppi, k = 1..40) | 1,82 | 1,76 |
+| FarmTreat (gruppi, k = 1..40) | 1,82 | 1,76 |
 | Bai e Wang pre (divisioni, k = 2) | 1,06 | 0,81 |
 | Bai e Ng tall-wide (divisioni, k = 2) | 0,92 | 0,20 |
 | Bai e Ng con ristima (divisioni, k = 2) | 1,00 | 0,46 |
@@ -75,7 +75,8 @@ i mesi fino all'origine.
 3. **Bai e Wang pre** è già nel file (`metodo = "BaiWang_pre"`, divisioni, k = 2, entrambe le
    versioni).
 4. **Bai e Ng** è nel file dal 25 ottobre (`BaiNg_tw`, `BaiNg_ristima`): vedi la sezione qui sotto.
-5. k non è ancora scelto: il file ha k = 1..20 per PCR e FarmTreat in tutte e due le versioni.
+5. k è scelto nello step 2.5 (script 10): k = 14 nella versione std, k = 21 nella nostd. Il file ha ora
+   k = 1..40 per PCR e FarmTreat (griglia allargata); le righe con k ≤ 20 non sono cambiate (controllo 6).
 6. **Stagionalità di `CP111` (da decidere nello step 2.7).** Con i due blocchi, versione std, senza
    le finestre con gennaio 2017, nessun metodo batte il benchmark a 12 e 36 mesi (PCR k = 14:
    0,33 / 1,24 / 2,71; benchmark 0,37 / 1,19 / 2,15). Con la stagionalità della v2.8 (un set di

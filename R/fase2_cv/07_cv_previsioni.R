@@ -39,7 +39,8 @@
 #         data/processed/benchmark/benchmark_TOTAL_inflazione_grezza.rds
 #         (benchmark di CP111: colonne *_CP111 dei gruppi)
 #         data/processed/supporto/calendario.rds
-# Output: output/fase2_cv/previsioni_cv.csv e .rds   (formato in R/fase2_cv/README.md)
+# Output: output/fase2_cv/previsioni_cv.csv.gz e .rds (formato in R/fase2_cv/README.md;
+#         csv compresso con gzip: con k fino a 40 il csv sarebbe di 55 MB)
 #         output/fase2_cv/lasso_selezione_cv.csv e .rds
 #         output/fase2_cv/diagnostica_bai_ng.csv       (rotazione di Bai e Ng per origine)
 #         output/fase2_cv/figure/bai_ng_correlazione_canonica.png
@@ -295,7 +296,7 @@ prev_vecchie <- if (file.exists(file_prev)) as.data.table(readRDS(file_prev)) el
 saveRDS(prev, file_prev)
 saveRDS(las,  file.path(out_dir, "lasso_selezione_cv.rds"))
 fwrite(copy(prev)[, `:=`(previsto = round(previsto, 6), vero = round(vero, 6))],
-       file.path(out_dir, "previsioni_cv.csv"))
+       file.path(out_dir, "previsioni_cv.csv.gz"))
 fwrite(las, file.path(out_dir, "lasso_selezione_cv.csv"))
 setorder(dbn, serie, versione, origine)
 fwrite(copy(dbn)[, diff_proiezione_bw := NULL], file.path(out_dir, "diagnostica_bai_ng.csv"))

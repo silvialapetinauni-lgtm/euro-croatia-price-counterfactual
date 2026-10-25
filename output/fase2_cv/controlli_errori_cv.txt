@@ -1,4 +1,4 @@
-=== Controlli di 08_cv_errori.R (2026-10-25 13:00) ===
+=== Controlli di 08_cv_errori.R (2026-10-25 14:50) ===
 
 1. Origini usate per serie e h (attese: TOTAL 61/61/61, CP111 60/49/36)
  serie h1 h12 h36
