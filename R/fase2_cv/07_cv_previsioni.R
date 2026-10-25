@@ -22,8 +22,8 @@
 #   2.2 Metodi: benchmark OLS (stessa voce nei 25 paesi); PCR e FarmTreat ai
 #       gruppi per k = 1..cv_k_max (lasso dei residui con penalita' scelta col
 #       BIC); Bai e Wang parte pre (PCR alle divisioni, k = k_bai_wang fisso).
-#       Bai e Ng: non qui (lo aggiunge Silvia, vedi il segnaposto in fondo al
-#       ciclo sulle origini).
+#       Bai e Ng (2021) tall-wide alle divisioni, k = k_bai_wang, senza e con
+#       ristima (Silvia, memorandum Sez. 9.4; vedi la funzione bai_ng).
 #   2.3 Due versioni, con l'opzione standardizza della stessa funzione:
 #       controlli standardizzati (std, principale) e solo centrati (nostd).
 #       Nel lasso glmnet usa standardize = standardizza (lo script 05 lasciava
@@ -41,7 +41,9 @@
 #         data/processed/supporto/calendario.rds
 # Output: output/fase2_cv/previsioni_cv.csv e .rds   (formato in R/fase2_cv/README.md)
 #         output/fase2_cv/lasso_selezione_cv.csv e .rds
-#         output/fase2_cv/controlli_cv.txt             (controlli 1-5 del report)
+#         output/fase2_cv/diagnostica_bai_ng.csv       (rotazione di Bai e Ng per origine)
+#         output/fase2_cv/figure/bai_ng_correlazione_canonica.png
+#         output/fase2_cv/controlli_cv.txt             (controlli 1-8 del report)
 # Prima volta: install.packages(c("data.table", "glmnet"))
 # Da eseguire dalla cartella principale del progetto. Tempo: circa 3 minuti.
 # =====================================================================
@@ -132,11 +134,71 @@ lasso_bic <- function(Xe, ye, Xf, standardize) {
        sel = names(b)[b != 0], lambda = fit$lambda[j])
 }
 
+# PCA con la normalizzazione di Bai e Ng: Z ~ F L', F'F / n = I
+pca_fl <- function(Z, k) {
+  sv <- svd(Z, nu = k, nv = k)
+  list(F = sv$u * sqrt(nrow(Z)), L = sv$v %*% diag(sv$d[1:k], k) / sqrt(nrow(Z)))
+}
+
+# Bai e Ng (2021), algoritmo tall-wide (memorandum Sez. 9.4). La Croazia sta
+# accanto ai controlli in un pannello; dopo l'origine la sua colonna manca e si
+# riempie con la parte comune del modello fattoriale.
+#   p: PCA del blocco alto (controlli delle divisioni, mesi 1..e), come per Bai e Wang
+#   y: serie croata destagionalizzata, SOLO mesi 1..o
+#   salta: mesi croati trattati come mancanti anche prima dell'origine (CP111:
+#     gennaio 2017, l'equivalente dell'impulso negli altri metodi)
+#   D: impulso sui mesi 1..e (come in ols_prev), usato solo per la variante a
+#     proiezione (controllo)
+# Scelte (Silvia, 25 ottobre): la Croazia e' trattata come i controlli
+# (standardizzata con media e sd fino all'origine nella versione std, solo
+# centrata nella nostd) e riportata in punti percentuali alla fine; la costante
+# rende nulla la media del residuo croato nel pre, come l'intercetta di Bai e Wang.
+bai_ng <- function(p, y, o, tf, standardizza, salta = integer(0), D = NULL) {
+  k  <- k_bai_wang
+  e  <- nrow(p$Z)
+  N  <- ncol(p$Z)
+  Ft <- p$u[, 1:k, drop = FALSE] * sqrt(e)                       # 1. fattori tall
+  Lt <- p$v[, 1:k, drop = FALSE] %*% diag(p$d[1:k], k) / sqrt(e)
+  oss <- setdiff(seq_len(o), salta)                              # celle croate osservate
+  mu  <- mean(y[oss])
+  sc  <- if (standardizza) sd(y[oss]) else 1
+  yc  <- (y - mu) / sc
+
+  w   <- pca_fl(cbind(p$Z[oss, , drop = FALSE], yc[oss]), k)     # 2. blocco wide
+  Lw  <- w$L[1:N, , drop = FALSE]
+  B   <- solve(crossprod(Lw), crossprod(Lw, Lt))                 # 3. Lt ~ Lw B, H = B'
+  comune <- drop(Ft %*% t(B) %*% w$L[N + 1, ])                   # parte comune croata, mesi 1..e
+  a   <- mean(yc[oss] - comune[oss])
+  tw  <- mu + sc * (a + comune[tf])                              # 4. controfattuale
+
+  # 5. ristima: celle mancanti riempite col tall-wide, una sola PCA sul pannello completo
+  y_pieno <- c(yc, a + comune[(o + 1):e])
+  y_pieno[salta] <- a + comune[salta]
+  f  <- pca_fl(cbind(p$Z, y_pieno - mean(y_pieno)), k)
+  comune2 <- drop(f$F %*% f$L[N + 1, ])
+  a2 <- mean(yc[oss] - comune2[oss])
+  ristima <- mu + sc * (a2 + comune2[tf])
+
+  # variante a proiezione (non salvata): Croazia pre sui fattori tall = Bai e Wang pre
+  X  <- cbind(1, Ft, D)
+  b  <- lm.fit(X[1:o, , drop = FALSE], y)$coefficients
+  b[is.na(b)] <- 0
+  proiezione <- drop(cbind(1, Ft[tf, , drop = FALSE]) %*% b[1:(k + 1)])
+
+  # diagnostica della rotazione: R2 (non centrato) dei caricamenti dei controlli
+  # per fattore e correlazioni canoniche tra fattori tall e wide nei mesi osservati
+  r2 <- 1 - colSums((Lt - Lw %*% B)^2) / colSums(Lt^2)
+  cc <- cancor(Ft[oss, , drop = FALSE], w$F)$cor
+  list(tw = tw, ristima = ristima, proiezione = proiezione,
+       diag = data.table(r2_f1 = r2[1], r2_f2 = r2[2], cc1 = cc[1], cc2 = cc[2]))
+}
+
 # --- Una versione della CV ----------------------------------------------------
 cv_versione <- function(standardizza) {
   versione <- if (standardizza) "std" else "nostd"
   prev  <- list()
   lasso <- list()
+  diag_bn <- list()
   t_ini <- Sys.time()
   for (i in seq_along(origini)) {
     o  <- origini[i]
@@ -183,8 +245,8 @@ cv_versione <- function(standardizza) {
 
       # Bai e Wang, parte pre: PCR alle divisioni con k fisso
       p <- pca$divisioni
-      salva("BaiWang_pre", "divisioni", k_bai_wang,
-            ols_prev(p$u[, 1:k_bai_wang, drop = FALSE] * sqrt(e))$pred)
+      bw <- ols_prev(p$u[, 1:k_bai_wang, drop = FALSE] * sqrt(e))$pred
+      salva("BaiWang_pre", "divisioni", k_bai_wang, bw)
 
       # PCR e FarmTreat ai gruppi, k = 1..cv_k_max
       p   <- pca$gruppi
@@ -202,34 +264,65 @@ cv_versione <- function(standardizza) {
           serie_selezionate = paste(la$sel, collapse = ";"))
       }
 
-      # Segnaposto per Silvia: Bai e Ng tall-wide (divisioni, k = k_bai_wang),
-      # con e senza ristima. Stessi y (righe 1..o), vero, D/Df e pca$divisioni;
-      # salvare con salva("BaiNg", "divisioni", k_bai_wang, previsto) e
-      # salva("BaiNg_ristima", "divisioni", k_bai_wang, previsto).
+      # Bai e Ng tall-wide (divisioni, k = k_bai_wang), senza e con ristima.
+      # Per CP111 gennaio 2017, se cade nella stima, e' una cella mancante.
+      bn <- bai_ng(pca$divisioni, y, o, tf, standardizza,
+                   salta = if (s == "CP111") which(imp17[1:o]) else integer(0),
+                   D = D)
+      salva("BaiNg_tw", "divisioni", k_bai_wang, bn$tw)
+      salva("BaiNg_ristima", "divisioni", k_bai_wang, bn$ristima)
+      diag_bn[[length(diag_bn) + 1]] <- data.table(
+        origine = i, data_origine = date[o], serie = s, versione = versione, bn$diag,
+        diff_proiezione_bw = max(abs(bn$proiezione - bw)))
     }
     if (i %% 10 == 0 || i == length(origini))
       cat(sprintf("  %s: origine %d/%d (%s) - %s\n", versione, i, length(origini),
                   format(date[o]), format(Sys.time() - t_ini, digits = 3)))
   }
-  list(previsioni = rbindlist(prev), lasso = rbindlist(lasso))
+  list(previsioni = rbindlist(prev), lasso = rbindlist(lasso), diag = rbindlist(diag_bn))
 }
 
 ris  <- lapply(c(TRUE, FALSE), cv_versione)
 prev <- rbindlist(lapply(ris, `[[`, "previsioni"))
 las  <- rbindlist(lapply(ris, `[[`, "lasso"))
+dbn  <- rbindlist(lapply(ris, `[[`, "diag"))
 setorder(prev, origine, serie, versione, metodo, k, h)
 
-saveRDS(prev, file.path(out_dir, "previsioni_cv.rds"))
+# Per il controllo 6: le previsioni gia' presenti nel file precedente (se c'e')
+file_prev <- file.path(out_dir, "previsioni_cv.rds")
+prev_vecchie <- if (file.exists(file_prev)) as.data.table(readRDS(file_prev)) else NULL
+
+saveRDS(prev, file_prev)
 saveRDS(las,  file.path(out_dir, "lasso_selezione_cv.rds"))
 fwrite(copy(prev)[, `:=`(previsto = round(previsto, 6), vero = round(vero, 6))],
        file.path(out_dir, "previsioni_cv.csv"))
 fwrite(las, file.path(out_dir, "lasso_selezione_cv.csv"))
+setorder(dbn, serie, versione, origine)
+fwrite(copy(dbn)[, diff_proiezione_bw := NULL], file.path(out_dir, "diagnostica_bai_ng.csv"))
+
+# Figura: 2a correlazione canonica tra fattori tall e wide, per origine
+dir.create(file.path(out_dir, "figure"), showWarnings = FALSE)
+png(file.path(out_dir, "figure", "bai_ng_correlazione_canonica.png"), width = 1600, height = 650, res = 160)
+par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+for (s in serie_hr) {
+  plot(range(dbn$data_origine), c(0, 1), type = "n", xlab = "forecast origin",
+       ylab = "2nd canonical correlation", main = paste0(s, ": tall vs wide factors, pre-origin"))
+  for (v in c("std", "nostd")) {
+    d <- dbn[serie == s & versione == v]
+    lines(d$data_origine, d$cc2, type = "o", pch = 16, cex = 0.5, lwd = 1.5,
+          col = if (v == "std") "#1f5fa8" else "#c0392b")
+  }
+  abline(v = as.Date("2018-07-01"), lty = 2, col = "grey40")
+  legend("bottomleft", c("standardised", "non-standardised"), col = c("#1f5fa8", "#c0392b"),
+         lwd = 1.5, pch = 16, bty = "n")
+}
+invisible(dev.off())
 
 # --- Controlli ------------------------------------------------------------------
 sink(file.path(out_dir, "controlli_cv.txt"), split = TRUE)
 cat("=== Controlli di 07_cv_previsioni.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
 cat("Righe:", nrow(prev), "- attese:",
-    length(origini) * 2 * 2 * cv_horizon * (2 + 2 * cv_k_max), "\n")
+    length(origini) * 2 * 2 * cv_horizon * (4 + 2 * cv_k_max), "\n")
 cat("Metodi:", paste(prev[, .N, by = metodo][, paste0(metodo, " (", N, ")")], collapse = ", "), "\n\n")
 
 cat("2. Date delle origini\n")
@@ -253,8 +346,8 @@ d3 <- confronta("OLS_benchmark"); print(d3, row.names = FALSE)
 ok3 <- all(d3$max_diff_abs < 1e-10)
 cat("   esito:", if (ok3) "OK (identiche)" else "NON SUPERATO", "\n\n")
 
-cat("4. PCR, FarmTreat e Bai e Wang pre: differenza massima tra std e nostd\n")
-d4 <- rbindlist(lapply(c("PCR", "FarmTreat", "BaiWang_pre"), function(m)
+cat("4. PCR, FarmTreat, Bai e Wang pre e Bai e Ng: differenza massima tra std e nostd\n")
+d4 <- rbindlist(lapply(c("PCR", "FarmTreat", "BaiWang_pre", "BaiNg_tw", "BaiNg_ristima"), function(m)
   confronta(m)[, metodo := m]))
 print(d4, row.names = FALSE)
 ok4 <- all(d4$max_diff_abs > 1e-6)
@@ -273,14 +366,83 @@ cat("5. RMSE sul livello (somma degli errori mensili), TOTAL, k = 14, std\n")
 cat("   riferimento v2.8: PCR = FarmTreat 0,24 / 0,41 / 0,90 a h = 1 / 12 / 36\n")
 prev[, err_liv := cumsum(vero - previsto), by = .(origine, serie, metodo, k, versione)]
 rm5 <- prev[serie == "TOTAL" & versione == "std" & h %in% c(1, 12, 36) &
-            (metodo %in% c("OLS_benchmark", "BaiWang_pre") | k == 14),
+            (metodo %in% c("OLS_benchmark", "BaiWang_pre", "BaiNg_tw", "BaiNg_ristima") | k == 14),
             .(rmse = sqrt(mean(err_liv^2))), by = .(metodo, k, h)]
 print(dcast(rm5, metodo + k ~ paste0("h", h), value.var = "rmse"), row.names = FALSE, digits = 3)
 r14 <- rm5[metodo == "PCR" & k == 14]
 ok5 <- abs(r14[h == 12, rmse] - 0.41) < 0.05 && abs(r14[h == 36, rmse] - 0.90) < 0.10
 cat("   esito:", if (ok5) "OK (vicini alla v2.8)" else "DA GUARDARE", "\n\n")
 
+cat("6. Metodi gia' presenti nel file precedente: differenza massima con le nuove previsioni\n")
+if (is.null(prev_vecchie)) {
+  ok6 <- NA
+  cat("   nessun file precedente\n\n")
+} else {
+  cv6 <- merge(prev_vecchie[, .(origine, serie, metodo, k, versione, h, previsto_vecchio = previsto, vero_vecchio = vero)],
+               prev[, .(origine, serie, metodo, k, versione, h, previsto, vero)],
+               by = c("origine", "serie", "metodo", "k", "versione", "h"))
+  d6 <- cv6[, .(righe = .N, max_diff_previsto = max(abs(previsto - previsto_vecchio)),
+                max_diff_vero = max(abs(vero - vero_vecchio))), by = metodo]
+  print(d6, row.names = FALSE)
+  ok6 <- nrow(cv6) == nrow(prev_vecchie) && all(d6$max_diff_previsto == 0) && all(d6$max_diff_vero == 0)
+  cat("   esito:", if (ok6) "OK (identiche)" else "NON SUPERATO", "\n\n")
+}
+
+cat("7. Bai e Ng, variante a proiezione (Croazia pre sui fattori tall) = Bai e Wang pre\n")
+d7 <- dbn[, .(max_diff_abs = max(diff_proiezione_bw)), by = .(serie, versione)]
+print(d7, row.names = FALSE, digits = 3)
+ok7 <- all(d7$max_diff_abs < 1e-10)
+cat("   esito:", if (ok7) "OK (coincide)" else "NON SUPERATO", "\n")
+cat("   Rotazione (media sulle origini; R2 non centrato, correlazioni canoniche tall-wide nel pre):\n")
+dbn[, periodo := fifelse(data_origine < as.Date("2018-07-01"), "fino a giu 2018", "da lug 2018")]
+print(dbn[, .(r2_f1 = mean(r2_f1), r2_f2 = mean(r2_f2), cc1 = mean(cc1), cc2 = mean(cc2), min_cc2 = min(cc2)),
+          by = .(serie, versione, periodo)], row.names = FALSE, digits = 3)
+cat("   Distanza Bai e Ng - Bai e Wang pre, media del valore assoluto (pp al mese):\n")
+bn7 <- merge(prev[metodo %in% c("BaiNg_tw", "BaiNg_ristima")],
+             prev[metodo == "BaiWang_pre", .(origine, serie, versione, h, bw = previsto)],
+             by = c("origine", "serie", "versione", "h"))
+bn7[, periodo := fifelse(data_origine < as.Date("2018-07-01"), "fino a giu 2018", "da lug 2018")]
+print(dcast(bn7[, .(d = mean(abs(previsto - bw))), by = .(serie, versione, metodo, periodo)],
+            serie + versione + metodo ~ periodo, value.var = "d"), row.names = FALSE, digits = 3)
+cat("\n")
+
+# Firewall: con i dati croati dopo l'origine sostituiti da numeri casuali, le
+# previsioni di Bai e Ng non cambiano (origini t = 130 e 160, come nel test a mano
+# fatto per gli altri metodi: gennaio 2017 nella previsione e nella stima)
+bai_ng_origine <- function(o, s, standardizza) {
+  e  <- o + cv_horizon
+  tf <- o + seq_len(cv_horizon)
+  Z  <- scale(destag_ctrl(X_ctrl$divisioni, e), center = TRUE, scale = standardizza)
+  sv <- svd(Z, nu = k_bai_wang, nv = k_bai_wang)
+  p  <- list(Z = Z, u = sv$u, d = sv$d[1:k_bai_wang], v = sv$v)
+  D  <- matrix(numeric(0), e, 0)
+  if (s == "CP111" && any(imp17[1:o])) D <- cbind(imp17 = as.numeric(imp17[1:e]))
+  bn <- bai_ng(p, hr_destag(s, o)[1:o], o, tf, standardizza,
+               salta = if (s == "CP111") which(imp17[1:o]) else integer(0), D = D)
+  c(bn$tw, bn$ristima)
+}
+cat("8. Firewall di Bai e Ng: dati croati dopo l'origine sostituiti da numeri casuali\n")
+Y_vero <- Y_hr
+set.seed(2023)
+d8 <- rbindlist(lapply(c(130, 160), function(o) rbindlist(lapply(serie_hr, function(s)
+  rbindlist(lapply(c(TRUE, FALSE), function(st) {
+    Y_hr <<- Y_vero
+    base <- bai_ng_origine(o, s, st)
+    salvate <- prev[origine == match(o, origini) & serie == s & versione == (if (st) "std" else "nostd") &
+                    metodo %in% c("BaiNg_tw", "BaiNg_ristima")][order(metodo == "BaiNg_ristima", h), previsto]
+    Y_hr[(o + 1):TT, ] <<- matrix(rnorm((TT - o) * ncol(Y_hr), sd = 5), TT - o)
+    casuale <- bai_ng_origine(o, s, st)
+    Y_hr <<- Y_vero
+    data.table(origine = format(date[o]), serie = s, versione = if (st) "std" else "nostd",
+               diff_con_salvate = max(abs(base - salvate)), diff_con_casuali = max(abs(base - casuale)))
+  }))))))
+Y_hr <- Y_vero
+print(d8, row.names = FALSE)
+ok8 <- all(d8$diff_con_salvate < 1e-12) && all(d8$diff_con_casuali == 0)
+cat("   esito:", if (ok8) "OK (identiche)" else "NON SUPERATO", "\n\n")
+
 cat("Regola d'oro: ultimo mese (controlli o vero croato) toccato dalla CV =", format(max(prev$mese)),
     "(<= dicembre 2022)\n")
-cat("\nSintesi: 2 =", ok2, "| 3 =", ok3, "| 4 =", ok4, "| 5 =", ok5, "\n")
+cat("\nSintesi: 2 =", ok2, "| 3 =", ok3, "| 4 =", ok4, "| 5 =", ok5, "| 6 =", ok6, "| 7 =", ok7,
+    "| 8 =", ok8, "\n")
 sink()

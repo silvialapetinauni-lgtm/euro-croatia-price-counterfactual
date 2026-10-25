@@ -1,7 +1,7 @@
-=== Controlli di 07_cv_previsioni.R (2026-10-24 11:04) ===
+=== Controlli di 07_cv_previsioni.R (2026-10-25 13:00) ===
 
-Righe: 368928 - attese: 368928 
-Metodi: BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (175680) 
+Righe: 386496 - attese: 386496 
+Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (175680) 
 
 2. Date delle origini
    prima origine: stima 2005-01-01 - 2014-12-01, previsione 2015-01-01 - 2017-12-01
@@ -14,14 +14,18 @@ Metodi: BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (17568
  TOTAL            0
    esito: OK (identiche) 
 
-4. PCR, FarmTreat e Bai e Wang pre: differenza massima tra std e nostd
- serie max_diff_abs      metodo
- CP111    1.3356009         PCR
- TOTAL    1.7046490         PCR
- CP111    1.3356009   FarmTreat
- TOTAL    1.7446515   FarmTreat
- CP111    0.8114435 BaiWang_pre
- TOTAL    1.0553490 BaiWang_pre
+4. PCR, FarmTreat, Bai e Wang pre e Bai e Ng: differenza massima tra std e nostd
+ serie max_diff_abs        metodo
+ CP111    1.3356009           PCR
+ TOTAL    1.7046490           PCR
+ CP111    1.3356009     FarmTreat
+ TOTAL    1.7446515     FarmTreat
+ CP111    0.8114435   BaiWang_pre
+ TOTAL    1.0553490   BaiWang_pre
+ CP111    0.1971984      BaiNg_tw
+ TOTAL    0.9154603      BaiNg_tw
+ CP111    0.4586200 BaiNg_ristima
+ TOTAL    1.0019855 BaiNg_ristima
    esito: OK (diverse) 
    Contributo del lasso (FarmTreat - PCR), media del valore assoluto:
  serie   nostd     std
@@ -35,12 +39,64 @@ Metodi: BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (17568
 5. RMSE sul livello (somma degli errori mensili), TOTAL, k = 14, std
    riferimento v2.8: PCR = FarmTreat 0,24 / 0,41 / 0,90 a h = 1 / 12 / 36
         metodo  k    h1   h12   h36
+ BaiNg_ristima  2 0.232 1.066 4.262
+      BaiNg_tw  2 0.232 1.058 4.360
    BaiWang_pre  2 0.232 1.063 4.072
      FarmTreat 14 0.239 0.411 0.893
  OLS_benchmark NA 0.263 0.918 3.931
            PCR 14 0.238 0.414 0.900
    esito: OK (vicini alla v2.8) 
 
+6. Metodi gia' presenti nel file precedente: differenza massima con le nuove previsioni
+        metodo  righe max_diff_previsto max_diff_vero
+ BaiNg_ristima   8784                 0             0
+      BaiNg_tw   8784                 0             0
+   BaiWang_pre   8784                 0             0
+     FarmTreat 175680                 0             0
+ OLS_benchmark   8784                 0             0
+           PCR 175680                 0             0
+   esito: OK (identiche) 
+
+7. Bai e Ng, variante a proiezione (Croazia pre sui fattori tall) = Bai e Wang pre
+ serie versione max_diff_abs
+ CP111    nostd            0
+ CP111      std            0
+ TOTAL    nostd            0
+ TOTAL      std            0
+   esito: OK (coincide) 
+   Rotazione (media sulle origini; R2 non centrato, correlazioni canoniche tall-wide nel pre):
+ serie versione         periodo r2_f1 r2_f2   cc1   cc2 min_cc2
+ CP111    nostd fino a giu 2018 0.979 0.700 0.999 0.841  0.4301
+ CP111    nostd     da lug 2018 0.979 0.179 0.999 0.578  0.4096
+ CP111      std fino a giu 2018 0.971 0.674 0.999 0.842  0.3632
+ CP111      std     da lug 2018 0.767 0.262 0.992 0.346  0.0423
+ TOTAL    nostd fino a giu 2018 0.980 0.704 0.999 0.855  0.5008
+ TOTAL    nostd     da lug 2018 0.982 0.211 0.999 0.629  0.4828
+ TOTAL      std fino a giu 2018 0.973 0.747 0.998 0.886  0.1842
+ TOTAL      std     da lug 2018 0.769 0.249 0.992 0.306  0.0482
+   Distanza Bai e Ng - Bai e Wang pre, media del valore assoluto (pp al mese):
+ serie versione        metodo da lug 2018 fino a giu 2018
+ CP111    nostd BaiNg_ristima      0.0081         0.00439
+ CP111    nostd      BaiNg_tw      0.0113         0.00756
+ CP111      std BaiNg_ristima      0.0603         0.00468
+ CP111      std      BaiNg_tw      0.0990         0.01152
+ TOTAL    nostd BaiNg_ristima      0.0331         0.00795
+ TOTAL    nostd      BaiNg_tw      0.0466         0.01650
+ TOTAL      std BaiNg_ristima      0.0132         0.00352
+ TOTAL      std      BaiNg_tw      0.0315         0.00422
+
+8. Firewall di Bai e Ng: dati croati dopo l'origine sostituiti da numeri casuali
+    origine serie versione diff_con_salvate diff_con_casuali
+ 2015-10-01 TOTAL      std                0                0
+ 2015-10-01 TOTAL    nostd                0                0
+ 2015-10-01 CP111      std                0                0
+ 2015-10-01 CP111    nostd                0                0
+ 2018-04-01 TOTAL      std                0                0
+ 2018-04-01 TOTAL    nostd                0                0
+ 2018-04-01 CP111      std                0                0
+ 2018-04-01 CP111    nostd                0                0
+   esito: OK (identiche) 
+
 Regola d'oro: ultimo mese (controlli o vero croato) toccato dalla CV = 2022-12-01 (<= dicembre 2022)
 
-Sintesi: 2 = TRUE | 3 = TRUE | 4 = TRUE | 5 = TRUE 
+Sintesi: 2 = TRUE | 3 = TRUE | 4 = TRUE | 5 = TRUE | 6 = TRUE | 7 = TRUE | 8 = TRUE 

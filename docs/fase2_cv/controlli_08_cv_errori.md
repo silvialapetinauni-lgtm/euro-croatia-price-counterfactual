@@ -75,5 +75,6 @@ origine (vero − previsto; positivo = prezzi saliti più del previsto).
    non a 36 (1,12). Resta la decisione dello step 2.7 sulla stagionalità.
 3. **Versione non standardizzata, `TOTAL`, k = 14:** la PCR batte il benchmark a 12 mesi (0,86 contro
    0,92) ma non a 36 (4,29 contro 3,93). La versione std è molto migliore a 12 e 36 mesi.
-4. **Bai e Ng** non c'è ancora (segnaposto nello script 07). Quando sarà nel file delle previsioni,
-   questo script lo prende senza modifiche: lavora su qualsiasi `metodo`.
+4. **Bai e Ng** (25 ottobre): ora è nel file delle previsioni (`BaiNg_tw`, `BaiNg_ristima`) e quindi anche
+   in `errori_cv.csv` e `rmse_cv.csv`. Nello script è cambiato solo il numero di righe atteso (386.496); i
+   controlli 1–4 restano tutti OK. Risultati nel report dello script 07, sezione "Bai e Ng".
