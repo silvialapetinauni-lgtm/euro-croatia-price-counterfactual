@@ -38,13 +38,16 @@ lo stesso. Va corretto.
 
 | `10_scelta_k.R` | step 2.5 (Silvia): scelta di k per PCR e FarmTreat (minimo dell'RMSE di `TOTAL` a h = 12, separatamente in std e nostd); grafico delle curve; robustezze k ± 1. Risultato: k = 14 (std), k = 21 (nostd). Pochi secondi | `output/fase2_cv/scelta_k.csv`, `figure/scelta_k_TOTAL.png`; report in `docs/fase2_cv/controlli_10_scelta_k.md` |
 
-Ordine di esecuzione: 07 → 08 → 10 → 09 (lo script 09 legge il k scelto dallo script 10).
+| `11_lasso_mde.R` | step 2.6 (Silvia): lasso di FarmTreat al k scelto (origini con selezione, serie selezionate con nome leggibile, differenza FarmTreat − PCR) ed effetto minimo rilevabile = 2,8 × RMSE (Tabella 27 del memorandum; Bai e Ng su tutte le origini e su quelle fino a giugno 2018). Pochi secondi | `output/fase2_cv/tabelle/lasso_sintesi.csv`, `lasso_serie.csv`, `mde.csv`, `mde_std.tex`, `mde_nostd.tex`, `lasso_serie_std.tex`; report in `docs/fase2_cv/controlli_11_lasso_mde.md` |
+
+Ordine di esecuzione: 07 → 08 → 10 → 09 → 11 (lo script 09 legge il k scelto dallo script 10; lo script 11 legge i file di 07, 08 e 10).
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
 source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv.gz
 source("R/fase2_cv/10_scelta_k.R")        # dopo l'08: legge rmse_cv.csv, sceglie k
 source("R/fase2_cv/09_tabella_cv.R")      # dopo il 10: legge errori_cv.csv e scelta_k.csv
+source("R/fase2_cv/11_lasso_mde.R")       # dopo il 10: lasso al k scelto ed effetto minimo rilevabile
 ```
 
 Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (40; era 20 fino allo step 2.5),
@@ -163,3 +166,15 @@ serie, versione e h; sotto 1 il metodo batte il benchmark).
   colonne `std_h1` … `nostd_h36`.
 - `tabella_cv_TOTAL.tex`, `tabella_cv_CP111.tex` e le versioni `_fino_giu2018`: tabelle `booktabs`
   pronte per Overleaf (servono `booktabs` e `float`, già nel preambolo del memorandum).
+
+### Formato dei file dello script 11 (`output/fase2_cv/tabelle/`)
+
+- `lasso_sintesi.csv`: una riga per serie × versione, al k scelto: `origini_con_selezione` e
+  `quota_origini` (su 61), `serie_per_origine_min/max` (quando il lasso seleziona qualcosa),
+  `diff_media_abs_mese` (media su origini e mesi di |FarmTreat − PCR|, punti al mese; anche
+  `_se_selezione`, solo nelle origini con selezione), `diff_liv_h12/h36_media_abs` e `_max_abs` (sul
+  livello, somma dei primi h mesi).
+- `lasso_serie.csv`: una riga per serie × versione × serie selezionata: `id` (`PAESE_VOCE`), `nome`
+  (paese + gruppo ECOICOP v2 in italiano, traduzione da verificare), `origini` e `quota_origini`.
+- `mde.csv`: una riga per versione × serie × metodo × campione (`tutte`, `fino_giu2018`) × h:
+  `n_origini`, `rmse`, `mde` (= 2,8 × `rmse`, punti sul livello), `mde_al_mese` (= `mde` / h).
