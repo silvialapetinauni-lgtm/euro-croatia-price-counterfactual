@@ -40,7 +40,9 @@ lo stesso. Va corretto.
 
 | `11_lasso_mde.R` | step 2.6 (Silvia): lasso di FarmTreat al k scelto (origini con selezione, serie selezionate con nome leggibile, differenza FarmTreat − PCR) ed effetto minimo rilevabile = 2,8 × RMSE (Tabella 27 del memorandum; Bai e Ng su tutte le origini e su quelle fino a giugno 2018). Pochi secondi | `output/fase2_cv/tabelle/lasso_sintesi.csv`, `lasso_serie.csv`, `mde.csv`, `mde_std.tex`, `mde_nostd.tex`, `lasso_serie_std.tex`; report in `docs/fase2_cv/controlli_11_lasso_mde.md` |
 
-Ordine di esecuzione: 07 → 08 → 10 → 09 → 11 (lo script 09 legge il k scelto dallo script 10; lo script 11 legge i file di 07, 08 e 10).
+| `12_stagionalita_cp111.R` | step 2.7 (Silvia): CV di `CP111` con tre stagionalità (due blocchi, un set di medie, un set + gradino 2013), tutti i metodi ai k scelti, per la decisione di gruppo in `docs/scelte_cv.md`. Legge dati e funzioni dallo script 07 senza rieseguirne il ciclo; con i due blocchi ritrova esattamente le previsioni dello script 07. Circa 1 minuto | `output/fase2_cv/tabelle/stagionalita_cp111.csv`, `stagionalita_cp111.tex` |
+
+Ordine di esecuzione: 07 → 08 → 10 → 09 → 11 → 12 (lo script 09 legge il k scelto dallo script 10; gli script 11 e 12 leggono i file di 07, 08 e 10). Le scelte (bozza) sono in `docs/scelte_cv.md`.
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
@@ -48,6 +50,7 @@ source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv.
 source("R/fase2_cv/10_scelta_k.R")        # dopo l'08: legge rmse_cv.csv, sceglie k
 source("R/fase2_cv/09_tabella_cv.R")      # dopo il 10: legge errori_cv.csv e scelta_k.csv
 source("R/fase2_cv/11_lasso_mde.R")       # dopo il 10: lasso al k scelto ed effetto minimo rilevabile
+source("R/fase2_cv/12_stagionalita_cp111.R") # dopo il 10: CP111 con tre stagionalita'
 ```
 
 Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (40; era 20 fino allo step 2.5),
@@ -178,3 +181,10 @@ serie, versione e h; sotto 1 il metodo batte il benchmark).
   (paese + gruppo ECOICOP v2 in italiano, traduzione da verificare), `origini` e `quota_origini`.
 - `mde.csv`: una riga per versione × serie × metodo × campione (`tutte`, `fino_giu2018`) × h:
   `n_origini`, `rmse`, `mde` (= 2,8 × `rmse`, punti sul livello), `mde_al_mese` (= `mde` / h).
+
+### Formato di `output/fase2_cv/tabelle/stagionalita_cp111.csv` (script 12)
+
+Una riga per versione × stagionalità (`due_blocchi`, `un_set`, `un_set_gradino`) × metodo × h (1, 12, 36),
+solo `CP111`, PCR e FarmTreat al k scelto: `k`, `n_origini` (60 / 49 / 36, senza le finestre con gennaio
+2017), `rmse`, `errore_medio` (vero − previsto, sul livello), `rmse_rel` (relativo al benchmark della stessa
+stagionalità).
