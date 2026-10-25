@@ -1,0 +1,5 @@
+serie,versione,k,origini_con_selezione,quota_origini,serie_per_origine_min,serie_per_origine_max,diff_media_abs_mese,diff_media_abs_mese_se_selezione,diff_liv_h12_media_abs,diff_liv_h12_max_abs,diff_liv_h36_media_abs,diff_liv_h36_max_abs
+CP111,std,14,20,0.3279,1,7,0.0081,0.0248,0.0314,0.2263,0.0484,0.2345
+CP111,nostd,21,9,0.1475,2,2,0.0016,0.0107,0.0123,0.1171,0.0319,0.2631
+TOTAL,std,14,20,0.3279,1,3,0.0078,0.0239,0.0117,0.1983,0.0359,0.3548
+TOTAL,nostd,21,0,0,0,0,0,0,0,0,0,0

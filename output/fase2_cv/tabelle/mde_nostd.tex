@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Serie & Specificazione & Impatto ($h=1$) & Dic.~2023 ($h=12$) & Dic.~2025 ($h=36$) \\
+\midrule
+\texttt{TOTAL} & benchmark OLS & 0,7 & 2,6 & 11,0 \\
+ & FarmTreat, gruppi, $k = 21$ & 0,7 & 2,3 & 11,2 \\
+ & PCR, gruppi, $k = 21$ & 0,7 & 2,3 & 11,2 \\
+ & Bai e Wang pre, divisioni, $k = 2$ & 0,7 & 3,1 & 16,4 \\
+ & Bai e Ng tall-wide (a) & 0,8 & 3,1 & 16,3 \\
+ & Bai e Ng tall-wide (b) & 0,8 & 3,5 & 8,8 \\
+ & Bai e Ng con ristima (a) & 0,7 & 3,1 & 16,4 \\
+ & Bai e Ng con ristima (b) & 0,7 & 3,4 & 9,0 \\
+\midrule
+\texttt{CP111} & benchmark OLS & 1,0 & 3,3 & 6,0 \\
+ & FarmTreat, gruppi, $k = 21$ & 0,9 & 3,3 & 12,4 \\
+ & PCR, gruppi, $k = 21$ & 0,9 & 3,3 & 12,4 \\
+ & Bai e Wang pre, divisioni, $k = 2$ & 0,9 & 3,3 & 17,8 \\
+ & Bai e Ng tall-wide (a) & 0,9 & 3,3 & 17,7 \\
+ & Bai e Ng tall-wide (b) & 1,0 & 3,5 & 8,3 \\
+ & Bai e Ng con ristima (a) & 0,9 & 3,3 & 17,8 \\
+ & Bai e Ng con ristima (b) & 1,0 & 3,5 & 8,4 \\
+\midrule
+\multicolumn{2}{l}{Riferimento: Eurostat, \texttt{TOTAL}} & 0,04--0,18 & \multicolumn{2}{c}{BCE: $\lesssim 0{,}4$ sull'inflazione annua} \\
+\bottomrule
+\end{tabular}
+\caption{Effetto minimo rilevabile, $2{,}8 \times$ RMSE della CV (punti percentuali sul livello; potenza 80\%, test al 5\%), versione non standardizzata (appendice). $k$ di PCR e FarmTreat scelto dalla CV; Bai e Ng alle divisioni con $k = 2$. \texttt{CP111} con la stagionalità a due blocchi e senza le finestre che contengono gennaio 2017. Bai e Ng: (a) RMSE su tutte le 61 origini; (b) solo sulle origini fino a giugno 2018 (43 per \texttt{TOTAL}; 42, 31 e 18 per \texttt{CP111}), dove i fattori del blocco alto e di quello largo coincidono.}
+\label{tab:mde-nostd}
+\end{table}

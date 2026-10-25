@@ -1,0 +1,14 @@
+serie,versione,k,id,nome,origini,quota_origini
+CP111,std,14,EL_CP097,"Grecia, giornali, libri e cancelleria",17,0.279
+CP111,std,14,BE_CP055,"Belgio, utensili e attrezzature per casa e giardino",14,0.23
+CP111,std,14,EL_CP074,"Grecia, servizi di trasporto merci",14,0.23
+CP111,std,14,HU_CP096,"Ungheria, servizi culturali",12,0.197
+CP111,std,14,SK_CP071,"Slovacchia, acquisto di mezzi di trasporto",10,0.164
+CP111,std,14,LT_CP101,"Lituania, istruzione prescolastica e primaria",7,0.115
+CP111,std,14,HU_CP023,"Ungheria, tabacchi",6,0.098
+CP111,std,14,EL_CP133,"Grecia, protezione sociale",4,0.066
+CP111,nostd,21,LV_CP074,"Lettonia, servizi di trasporto merci",9,0.148
+CP111,nostd,21,LV_CP139,"Lettonia, altri servizi",9,0.148
+TOTAL,std,14,ES_CP073,"Spagna, servizi di trasporto passeggeri",19,0.311
+TOTAL,std,14,DE_CP074,"Germania, servizi di trasporto merci",3,0.049
+TOTAL,std,14,CY_CP072,"Cipro, esercizio dei mezzi di trasporto personali",2,0.033
