@@ -1,12 +1,13 @@
-# Tabella finale della CV (`09_tabella_cv.R`, Fase 2, step 2.4) — 25 ottobre 2026
+# Tabella finale della CV (`09_tabella_cv.R`, Fase 2, step 2.4) — 25 ottobre 2026, k aggiornato con lo step 2.5
 
 Script: [`R/fase2_cv/09_tabella_cv.R`](../../R/fase2_cv/09_tabella_cv.R). Input: `output/fase2_cv/errori_cv.csv`
-(script 08, già con Bai e Ng). Output in `output/fase2_cv/tabelle/`:
+(script 08, già con Bai e Ng) e `output/fase2_cv/scelta_k.csv` (script 10, k di PCR e FarmTreat). Output in
+`output/fase2_cv/tabelle/`:
 
 | File | Contenuto |
 |---|---|
 | `tabella_cv.csv` | le celle come nella tabella, una riga per campione × serie × metodo |
-| `tabella_cv_numeri.csv` | i numeri a precisione piena: `n_origini`, `rmse`, `rmse_rel`, `errore_medio` |
+| `tabella_cv_numeri.csv` | i numeri a precisione piena: `k`, `n_origini`, `rmse`, `rmse_rel`, `errore_medio` |
 | `tabella_cv_TOTAL.tex`, `tabella_cv_CP111.tex` | tabelle LaTeX, tutte le origini |
 | `tabella_cv_TOTAL_fino_giu2018.tex`, `tabella_cv_CP111_fino_giu2018.tex` | tabelle LaTeX, origini fino a giugno 2018 |
 
@@ -24,7 +25,7 @@ troppo larga.
 benchmark (punti percentuali), RMSE relativo al benchmark per gli altri metodi (sotto 1 il metodo lo
 batte). Tra parentesi l'errore medio sul livello, osservato meno previsto: positivo vuol dire che il
 metodo sottostima i prezzi. Bai e Wang pre e Bai e Ng alle divisioni con k = 2; PCR e FarmTreat ai gruppi
-con k = 14, **provvisorio** (la scelta di k è lo step 2.5). PCR e FarmTreat sono su due righe: lo schema
+con il k scelto dalla CV (step 2.5, script 10): **k = 14 nella versione std, k = 21 nella nostd**. PCR e FarmTreat sono su due righe: lo schema
 del memorandum le mette insieme, ma qui si vede che coincidono quasi sempre alla seconda cifra.
 `CP111` senza le finestre che contengono gennaio 2017.
 
@@ -34,8 +35,8 @@ del memorandum le mette insieme, ma qui si vede che coincidono quasi sempre alla
 |---|---|---|---|---|---|---|
 | Benchmark OLS (RMSE) | 0,26 (+0,06) | 0,92 (+0,70) | 3,93 (+3,43) | (uguale) | | |
 | Bai e Wang pre | 0,88 (+0,08) | 1,16 (+0,87) | 1,04 (+3,81) | 0,99 (+0,07) | 1,21 (+0,53) | 1,49 (+4,55) |
-| PCR, k = 14 | 0,91 (+0,00) | **0,45** (−0,05) | **0,23** (+0,23) | 0,88 (+0,06) | 0,94 (+0,68) | 1,09 (+3,67) |
-| FarmTreat, k = 14 | 0,91 (+0,00) | **0,45** (−0,05) | **0,23** (+0,24) | 0,88 (+0,06) | 0,94 (+0,68) | 1,09 (+3,67) |
+| PCR, k della CV | 0,91 (+0,00) | **0,45** (−0,05) | **0,23** (+0,23) | 0,93 (+0,06) | 0,89 (+0,62) | 1,02 (+3,41) |
+| FarmTreat, k della CV | 0,91 (+0,00) | **0,45** (−0,05) | **0,23** (+0,24) | 0,93 (+0,06) | 0,89 (+0,62) | 1,02 (+3,41) |
 | Bai e Ng tall-wide | 0,88 (+0,08) | 1,15 (+0,84) | 1,11 (+3,98) | 1,03 (+0,06) | 1,21 (+0,51) | 1,48 (+4,47) |
 | Bai e Ng con ristima | 0,88 (+0,08) | 1,16 (+0,87) | 1,08 (+3,93) | 1,00 (+0,07) | 1,21 (+0,53) | 1,49 (+4,53) |
 
@@ -45,8 +46,8 @@ del memorandum le mette insieme, ma qui si vede che coincidono quasi sempre alla
 |---|---|---|---|---|---|---|
 | Benchmark OLS (RMSE) | 0,37 (+0,01) | 1,19 (−0,20) | 2,15 (+0,18) | (uguale) | | |
 | Bai e Wang pre | 0,92 (+0,08) | 0,97 (+0,51) | 1,82 (+3,23) | 0,91 (+0,07) | 0,98 (+0,39) | 2,95 (+4,50) |
-| PCR, k = 14 | 0,91 (+0,08) | 1,04 (+0,55) | 1,26 (+1,62) | 0,91 (+0,08) | 1,00 (+0,62) | 2,52 (+4,30) |
-| FarmTreat, k = 14 | 0,91 (+0,08) | 1,03 (+0,51) | 1,25 (+1,58) | 0,91 (+0,08) | 1,01 (+0,62) | 2,52 (+4,30) |
+| PCR, k della CV | 0,91 (+0,08) | 1,04 (+0,55) | 1,26 (+1,62) | 0,92 (+0,09) | 0,98 (+0,63) | 2,06 (+3,72) |
+| FarmTreat, k della CV | 0,91 (+0,08) | 1,03 (+0,51) | 1,25 (+1,58) | 0,92 (+0,09) | 0,98 (+0,64) | 2,06 (+3,72) |
 | Bai e Ng tall-wide | 0,92 (+0,08) | 0,96 (+0,53) | 2,72 (+4,31) | 0,91 (+0,07) | 0,98 (+0,38) | 2,95 (+4,48) |
 | Bai e Ng con ristima | 0,92 (+0,08) | 0,98 (+0,52) | 2,49 (+4,07) | 0,91 (+0,07) | 0,98 (+0,38) | 2,95 (+4,49) |
 
@@ -61,8 +62,8 @@ Bai e Ng).
 |---|---|---|---|---|---|---|
 | Benchmark OLS (RMSE) | 0,28 (+0,09) | 1,07 (+0,91) | 3,00 (+2,84) | (uguale) | | |
 | Bai e Wang pre | 0,85 (+0,10) | 1,15 (+1,09) | **1,20** (+3,46) | 0,92 (+0,08) | 1,15 (+0,86) | 1,08 (+2,97) |
-| PCR, k = 14 | 0,85 (+0,02) | 0,32 (+0,04) | 0,26 (+0,15) | 0,79 (+0,07) | 0,87 (+0,70) | 0,94 (+2,69) |
-| FarmTreat, k = 14 | 0,85 (+0,02) | 0,31 (+0,05) | 0,25 (+0,17) | 0,79 (+0,07) | 0,87 (+0,70) | 0,94 (+2,69) |
+| PCR, k della CV | 0,85 (+0,02) | 0,32 (+0,04) | 0,26 (+0,15) | 0,84 (+0,06) | 0,78 (+0,58) | 0,86 (+2,45) |
+| FarmTreat, k della CV | 0,85 (+0,02) | 0,31 (+0,05) | 0,25 (+0,17) | 0,84 (+0,06) | 0,78 (+0,58) | 0,86 (+2,45) |
 | Bai e Ng tall-wide | 0,84 (+0,10) | 1,14 (+1,09) | **1,20** (+3,46) | 0,96 (+0,07) | 1,16 (+0,82) | 1,05 (+2,87) |
 | Bai e Ng con ristima | 0,84 (+0,11) | 1,15 (+1,10) | **1,21** (+3,49) | 0,93 (+0,08) | 1,15 (+0,85) | 1,07 (+2,95) |
 
@@ -72,8 +73,8 @@ Bai e Ng).
 |---|---|---|---|---|---|---|
 | Benchmark OLS (RMSE) | 0,37 (+0,02) | 1,07 (+0,26) | 1,86 (+0,30) | (uguale) | | |
 | Bai e Wang pre | 0,96 (+0,07) | 1,17 (+0,78) | **1,70** (+2,69) | 0,96 (+0,06) | 1,18 (+0,62) | 1,61 (+2,41) |
-| PCR, k = 14 | 0,96 (+0,10) | 1,25 (+1,03) | 1,82 (+2,96) | 0,92 (+0,07) | 1,25 (+0,78) | 1,98 (+3,16) |
-| FarmTreat, k = 14 | 0,97 (+0,10) | 1,23 (+0,97) | 1,80 (+2,89) | 0,93 (+0,07) | 1,26 (+0,78) | 1,99 (+3,16) |
+| PCR, k della CV | 0,96 (+0,10) | 1,25 (+1,03) | 1,82 (+2,96) | 0,90 (+0,07) | 1,22 (+0,73) | 1,92 (+3,15) |
+| FarmTreat, k della CV | 0,97 (+0,10) | 1,23 (+0,97) | 1,80 (+2,89) | 0,90 (+0,07) | 1,22 (+0,74) | 1,92 (+3,15) |
 | Bai e Ng tall-wide | 0,96 (+0,07) | 1,16 (+0,80) | **1,71** (+2,68) | 0,96 (+0,06) | 1,18 (+0,61) | 1,60 (+2,38) |
 | Bai e Ng con ristima | 0,96 (+0,08) | 1,17 (+0,80) | **1,72** (+2,74) | 0,96 (+0,06) | 1,18 (+0,61) | 1,61 (+2,39) |
 
@@ -99,10 +100,11 @@ lette come vittorie.
    (`TOTAL` da 1,11 a 1,08; `CP111` da 2,72 a 2,49), recuperando circa un quarto della distanza da Bai e
    Wang. Nelle origini fino a giugno 2018 e nella versione nostd non cambia nulla (differenze ≤ 0,03).
 4. **Cosa cambia senza standardizzazione?** Per `TOTAL` si perde quasi tutto il vantaggio dei gruppi:
-   PCR a k = 14 passa da 0,45 a 0,94 a 12 mesi e da 0,23 a 1,09 a 36, con una distorsione di +3,67 punti.
+   la PCR, ognuna con il suo k (14 in std, 21 in nostd), passa da 0,45 a 0,89 a 12 mesi e da 0,23 a 1,02
+   a 36, con una distorsione di +3,41 punti.
    Anche Bai e Wang e Bai e Ng peggiorano a 36 mesi (1,48–1,49 contro 1,04–1,11). Per `CP111` a 36 mesi
-   tutti i metodi sono molto peggio del benchmark (2,5–3,0). A 1 e 12 mesi le due versioni sono simili.
+   tutti i metodi sono molto peggio del benchmark (2,1–3,0). A 1 e 12 mesi le due versioni sono simili.
    È coerente con le diagnostiche della Fase 1: senza standardizzare, con pochi fattori l'R² pre di `TOTAL`
-   è circa 0 (`docs/fase1_dati/verifica_dati.md`). Una cautela: k = 14 è stato scelto sulla versione std; nella nostd il k migliore per
-   `TOTAL` a h = 12 è 20, il bordo della griglia (report dello script 08), quindi la versione nostd
-   potrebbe migliorare con un k più alto. Lo step 2.5 sceglie k con la stessa regola nelle due versioni.
+   è circa 0 (`docs/fase1_dati/verifica_dati.md`). Con il proprio k (21, dopo aver allargato la griglia a
+   40) la versione nostd migliora un po' rispetto a k = 14 (`TOTAL` a 12 mesi 0,89 contro 0,94), ma resta
+   lontana dalla std. Dettagli della scelta in `docs/fase2_cv/controlli_10_scelta_k.md`.

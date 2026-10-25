@@ -31,18 +31,23 @@ lo stesso. Va corretto.
 
 | Script | Cosa fa | Output |
 |---|---|---|
-| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..`cv_k_max`, 40 dallo step 2.5), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 5 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
 | `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
-| `09_tabella_cv.R` | step 2.4, seconda parte (Silvia): tabella finale della CV nel formato della Tabella 24 del memorandum (RMSE del benchmark, RMSE relativo ed errore medio per gli altri metodi; std e nostd; h = 1, 12, 36; PCR e FarmTreat con k = 14 provvisorio), su tutte le origini e su quelle fino a giugno 2018. Pochi secondi | `output/fase2_cv/tabelle/tabella_cv.csv`, `tabella_cv_numeri.csv`, `tabella_cv_<serie>[_fino_giu2018].tex`; report in `docs/fase2_cv/controlli_09_tabella_cv.md` |
+| `09_tabella_cv.R` | step 2.4, seconda parte (Silvia): tabella finale della CV nel formato della Tabella 24 del memorandum (RMSE del benchmark, RMSE relativo ed errore medio per gli altri metodi; std e nostd; h = 1, 12, 36; PCR e FarmTreat con il k scelto dallo script 10, uno per versione), su tutte le origini e su quelle fino a giugno 2018. Pochi secondi | `output/fase2_cv/tabelle/tabella_cv.csv`, `tabella_cv_numeri.csv`, `tabella_cv_<serie>[_fino_giu2018].tex`; report in `docs/fase2_cv/controlli_09_tabella_cv.md` |
+
+| `10_scelta_k.R` | step 2.5 (Silvia): scelta di k per PCR e FarmTreat (minimo dell'RMSE di `TOTAL` a h = 12, separatamente in std e nostd); grafico delle curve; robustezze k ± 1. Risultato: k = 14 (std), k = 21 (nostd). Pochi secondi | `output/fase2_cv/scelta_k.csv`, `figure/scelta_k_TOTAL.png`; report in `docs/fase2_cv/controlli_10_scelta_k.md` |
+
+Ordine di esecuzione: 07 → 08 → 10 → 09 (lo script 09 legge il k scelto dallo script 10).
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
 source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv
-source("R/fase2_cv/09_tabella_cv.R")      # dopo l'08: legge errori_cv.csv
+source("R/fase2_cv/10_scelta_k.R")        # dopo l'08: legge rmse_cv.csv, sceglie k
+source("R/fase2_cv/09_tabella_cv.R")      # dopo il 10: legge errori_cv.csv e scelta_k.csv
 ```
 
-Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (20),
+Parametri in `R/config.R`: `cv_initial_window` (120), `cv_horizon` (36), `cv_k_max` (40; era 20 fino allo step 2.5),
 `k_bai_wang` (2), `donor_countries`, `last_pre`.
 
 ### Cosa fa `07_cv_previsioni.R`
@@ -62,7 +67,7 @@ versioni, tutto si ricalcola da capo:
      `benchmark_TOTAL_inflazione_grezza`, `CP111` dalle colonne `*_CP111` dei gruppi);
    - `BaiWang_pre`: y su costante + 2 fattori delle divisioni (k fisso, il criterio di Bai e Ng
      non si ricalcola);
-   - `PCR`: y su costante + k fattori dei gruppi, k = 1..20;
+   - `PCR`: y su costante + k fattori dei gruppi, k = 1..`cv_k_max` (40);
    - `FarmTreat`: PCR + lasso del residuo croato sui residui idiosincratici dei controlli
      (`Z − F Λ'` con gli stessi k fattori), penalità scelta con il BIC (al massimo n/4 serie);
      `glmnet(..., standardize = standardizza)`.
@@ -84,7 +89,7 @@ versioni, tutto si ricalcola da capo:
 ### Formato di `output/fase2_cv/previsioni_cv.csv`
 
 Una riga per origine × serie × metodo × k × versione × mese previsto
-(61 × 2 × 44 × 2 × 36 = 386.496 righe; 44 = OLS + Bai e Wang + 2 Bai e Ng + 20 PCR + 20 FarmTreat). Il `.rds` ha lo stesso contenuto a precisione piena
+(61 × 2 × 84 × 2 × 36 = 737.856 righe; 84 = OLS + Bai e Wang + 2 Bai e Ng + 40 PCR + 40 FarmTreat). Il `.rds` ha lo stesso contenuto a precisione piena
 (nel `.csv` previsto e vero sono arrotondati a 6 decimali).
 
 | Colonna | Contenuto |
@@ -94,7 +99,7 @@ Una riga per origine × serie × metodo × k × versione × mese previsto
 | `serie` | `TOTAL` o `CP111` |
 | `metodo` | `OLS_benchmark`, `BaiWang_pre`, `PCR`, `FarmTreat`, `BaiNg_tw`, `BaiNg_ristima` |
 | `pannello` | `benchmark`, `divisioni`, `gruppi` |
-| `k` | numero di fattori (vuoto per l'OLS; 2 per Bai e Wang e Bai e Ng; 1..20 per PCR e FarmTreat) |
+| `k` | numero di fattori (vuoto per l'OLS; 2 per Bai e Wang e Bai e Ng; 1..40 per PCR e FarmTreat) |
 | `versione` | `std` (controlli standardizzati, principale) o `nostd` (solo centrati) |
 | `h` | orizzonte, 1..36 |
 | `mese` | mese previsto (`data_origine` + h mesi) |
@@ -127,7 +132,7 @@ che il secondo fattore del blocco tall non esiste nel blocco wide (Assunzione C 
 ### Formato di `output/fase2_cv/errori_cv.csv` (script 08)
 
 Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
-(61 × 2 × 44 × 2 × 3 = 32.208 righe).
+(61 × 2 × 84 × 2 × 3 = 61.488 righe).
 
 | Colonna | Contenuto |
 |---|---|
@@ -140,7 +145,7 @@ Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
 
 ### Formato di `output/fase2_cv/rmse_cv.csv` (script 08)
 
-Una riga per serie × metodo × k × versione × h (528 righe): `serie`, `metodo`, `pannello`, `k`,
+Una riga per serie × metodo × k × versione × h (1.008 righe): `serie`, `metodo`, `pannello`, `k`,
 `versione`, `h`, `n_origini` (61 per `TOTAL`; 60 / 49 / 36 per `CP111`), `rmse` (radice della media
 di `err_liv²` sulle origini usate), `rmse_rel` (`rmse` diviso l'RMSE del benchmark OLS con la stessa
 serie, versione e h; sotto 1 il metodo batte il benchmark).

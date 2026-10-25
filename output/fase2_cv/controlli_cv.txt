@@ -1,7 +1,7 @@
-=== Controlli di 07_cv_previsioni.R (2026-10-25 13:00) ===
+=== Controlli di 07_cv_previsioni.R (2026-10-25 14:24) ===
 
-Righe: 386496 - attese: 386496 
-Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (175680), OLS_benchmark (8784), PCR (175680) 
+Righe: 737856 - attese: 737856 
+Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (351360), OLS_benchmark (8784), PCR (351360) 
 
 2. Date delle origini
    prima origine: stima 2005-01-01 - 2014-12-01, previsione 2015-01-01 - 2017-12-01
@@ -16,10 +16,10 @@ Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (17
 
 4. PCR, FarmTreat, Bai e Wang pre e Bai e Ng: differenza massima tra std e nostd
  serie max_diff_abs        metodo
- CP111    1.3356009           PCR
- TOTAL    1.7046490           PCR
- CP111    1.3356009     FarmTreat
- TOTAL    1.7446515     FarmTreat
+ CP111    1.7649209           PCR
+ TOTAL    1.8238452           PCR
+ CP111    1.7649209     FarmTreat
+ TOTAL    1.8238452     FarmTreat
  CP111    0.8114435   BaiWang_pre
  TOTAL    1.0553490   BaiWang_pre
  CP111    0.1971984      BaiNg_tw
@@ -29,8 +29,8 @@ Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (17
    esito: OK (diverse) 
    Contributo del lasso (FarmTreat - PCR), media del valore assoluto:
  serie   nostd     std
- CP111 0.00183 0.00652
- TOTAL 0.01163 0.01026
+ CP111 0.00193 0.00511
+ TOTAL 0.00583 0.01214
    Origini con almeno una serie selezionata dal lasso (k = 14):
  serie  nostd   std
  CP111 0.0164 0.328

@@ -69,12 +69,13 @@ origine (vero − previsto; positivo = prezzi saliti più del previsto).
 1. **k sul bordo della griglia.** Il k che minimizza l'RMSE è 20 (il massimo di `cv_k_max`) in molti
    casi: `TOTAL` nostd a h = 12 e 36, `CP111` std a tutti gli h. Per `TOTAL` std il minimo è a k = 14
    (h = 12 e 36). La regola del gruppo sceglie k sul solo `TOTAL` a h = 12 (step 2.5), quindi nella
-   versione std la griglia basta; nella nostd no.
+   versione std la griglia basta; nella nostd no. **Aggiornamento (step 2.5):** griglia allargata a 40; il
+   minimo nostd di `TOTAL` a h = 12 è a k = 21 (`docs/fase2_cv/controlli_10_scelta_k.md`).
 2. **`CP111`: nessun metodo batte il benchmark a 36 mesi** con la stagionalità a due blocchi (PCR k = 14:
    RMSE relativo 1,26; Bai e Wang 1,82). Con k = 20 la PCR batterebbe il benchmark a 12 mesi (0,83) ma
    non a 36 (1,12). Resta la decisione dello step 2.7 sulla stagionalità.
 3. **Versione non standardizzata, `TOTAL`, k = 14:** la PCR batte il benchmark a 12 mesi (0,86 contro
    0,92) ma non a 36 (4,29 contro 3,93). La versione std è molto migliore a 12 e 36 mesi.
 4. **Bai e Ng** (25 ottobre): ora è nel file delle previsioni (`BaiNg_tw`, `BaiNg_ristima`) e quindi anche
-   in `errori_cv.csv` e `rmse_cv.csv`. Nello script è cambiato solo il numero di righe atteso (386.496); i
+   in `errori_cv.csv` e `rmse_cv.csv`. Nello script è cambiato solo il numero di righe atteso, che dallo step 2.5 si calcola da `cv_k_max`; i
    controlli 1–4 restano tutti OK. Risultati nel report dello script 07, sezione "Bai e Ng".

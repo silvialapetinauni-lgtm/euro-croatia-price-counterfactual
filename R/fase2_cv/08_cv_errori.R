@@ -50,7 +50,10 @@ mese_iva  <- as.IDate("2017-01-01")
 
 prev <- fread(file.path(out_dir, "previsioni_cv.csv"))
 prev[, `:=`(data_origine = as.IDate(data_origine), mese = as.IDate(mese))]
-stopifnot(nrow(prev) == 386496, !anyNA(prev$previsto), !anyNA(prev$vero))
+# Righe attese: 61 origini x 2 serie x 2 versioni x 36 mesi x (OLS, Bai e Wang,
+# 2 Bai e Ng, PCR e FarmTreat per k = 1..cv_k_max)
+righe_attese <- 61 * 2 * 2 * cv_horizon * (4 + 2 * cv_k_max)
+stopifnot(nrow(prev) == righe_attese, !anyNA(prev$previsto), !anyNA(prev$vero))
 
 # --- 1-2. Errore sul livello e filtro di gennaio 2017 ------------------------
 chiave <- c("origine", "data_origine", "serie", "metodo", "pannello", "k", "versione")

@@ -10,12 +10,12 @@ Metodo & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
 \midrule
 Benchmark OLS & 0,37 (+0,01) & 1,19 ($-$0,20) & 2,15 (+0,18) & \multicolumn{3}{c}{(uguale)} \\
 Bai e Wang pre & 0,92 (+0,08) & 0,97 (+0,51) & 1,82 (+3,23) & 0,91 (+0,07) & 0,98 (+0,39) & 2,95 (+4,50) \\
-PCR, $k=14$ & 0,91 (+0,08) & 1,04 (+0,55) & 1,26 (+1,62) & 0,91 (+0,08) & 1,00 (+0,62) & 2,52 (+4,30) \\
-FarmTreat, $k=14$ & 0,91 (+0,08) & 1,03 (+0,51) & 1,25 (+1,58) & 0,91 (+0,08) & 1,01 (+0,62) & 2,52 (+4,30) \\
+PCR, $k$ della CV & 0,91 (+0,08) & 1,04 (+0,55) & 1,26 (+1,62) & 0,92 (+0,09) & 0,98 (+0,63) & 2,06 (+3,72) \\
+FarmTreat, $k$ della CV & 0,91 (+0,08) & 1,03 (+0,51) & 1,25 (+1,58) & 0,92 (+0,09) & 0,98 (+0,64) & 2,06 (+3,72) \\
 Bai e Ng tall-wide & 0,92 (+0,08) & 0,96 (+0,53) & 2,72 (+4,31) & 0,91 (+0,07) & 0,98 (+0,38) & 2,95 (+4,48) \\
 Bai e Ng con ristima & 0,92 (+0,08) & 0,98 (+0,52) & 2,49 (+4,07) & 0,91 (+0,07) & 0,98 (+0,38) & 2,95 (+4,49) \\
 \bottomrule
 \end{tabular}
-\caption{CV della Fase 2, \texttt{CP111}, tutte le origini (60, 49, 36 origini a $h = 1, 12, 36$, senza le finestre che contengono gennaio 2017). Bai e Wang pre e Bai e Ng alle divisioni con $k = 2$, PCR e FarmTreat ai gruppi. Benchmark: RMSE sul livello dei prezzi (punti percentuali); altri metodi: RMSE relativo al benchmark (sotto 1 il metodo lo batte). Tra parentesi l'errore medio sul livello, osservato meno previsto (positivo: il metodo sottostima i prezzi). $k = 14$ per PCR e FarmTreat è provvisorio.}
+\caption{CV della Fase 2, \texttt{CP111}, tutte le origini (60, 49, 36 origini a $h = 1, 12, 36$, senza le finestre che contengono gennaio 2017). Bai e Wang pre e Bai e Ng alle divisioni con $k = 2$, PCR e FarmTreat ai gruppi. Benchmark: RMSE sul livello dei prezzi (punti percentuali); altri metodi: RMSE relativo al benchmark (sotto 1 il metodo lo batte). Tra parentesi l'errore medio sul livello, osservato meno previsto (positivo: il metodo sottostima i prezzi). $k$ di PCR e FarmTreat scelto dalla CV (RMSE di \texttt{TOTAL} a $h = 12$): $k = 14$ nella versione standardizzata, $k = 21$ in quella non standardizzata.}
 \label{tab:cv-cp111}
 \end{table}
