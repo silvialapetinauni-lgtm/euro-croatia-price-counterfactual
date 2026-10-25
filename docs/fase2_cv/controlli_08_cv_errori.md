@@ -1,7 +1,7 @@
 # Controlli di `08_cv_errori.R` (Fase 2, step 2.4, prima parte) — 25 ottobre 2026
 
 Script: [`R/fase2_cv/08_cv_errori.R`](../../R/fase2_cv/08_cv_errori.R); formato dei file in
-[`R/fase2_cv/README.md`](../../R/fase2_cv/README.md). Input: `output/fase2_cv/previsioni_cv.csv`
+[`R/fase2_cv/README.md`](../../R/fase2_cv/README.md). Input: `output/fase2_cv/previsioni_cv.csv.gz`
 (script 07, non modificato). I numeri qui sotto vengono da `output/fase2_cv/controlli_errori_cv.txt`,
 che lo script riscrive a ogni esecuzione.
 

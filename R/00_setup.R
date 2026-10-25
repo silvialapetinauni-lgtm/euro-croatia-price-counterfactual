@@ -9,6 +9,7 @@ packages <- c(
   "lubridate",
   "ggplot2",
   "glmnet",    # lasso per FarmTreat
+  "R.utils",   # fread dei .csv.gz (previsioni della CV)
   "sandwich"   # stimatori HAC per l'inferenza
 )
 

@@ -31,7 +31,7 @@ lo stesso. Va corretto.
 
 | Script | Cosa fa | Output |
 |---|---|---|
-| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..`cv_k_max`, 40 dallo step 2.5), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 5 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..`cv_k_max`, 40 dallo step 2.5), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 5 minuti | `output/fase2_cv/previsioni_cv.csv.gz` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
 | `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
 | `09_tabella_cv.R` | step 2.4, seconda parte (Silvia): tabella finale della CV nel formato della Tabella 24 del memorandum (RMSE del benchmark, RMSE relativo ed errore medio per gli altri metodi; std e nostd; h = 1, 12, 36; PCR e FarmTreat con il k scelto dallo script 10, uno per versione), su tutte le origini e su quelle fino a giugno 2018. Pochi secondi | `output/fase2_cv/tabelle/tabella_cv.csv`, `tabella_cv_numeri.csv`, `tabella_cv_<serie>[_fino_giu2018].tex`; report in `docs/fase2_cv/controlli_09_tabella_cv.md` |
@@ -42,7 +42,7 @@ Ordine di esecuzione: 07 → 08 → 10 → 09 (lo script 09 legge il k scelto da
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
-source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv
+source("R/fase2_cv/08_cv_errori.R")       # dopo il 07: legge previsioni_cv.csv.gz
 source("R/fase2_cv/10_scelta_k.R")        # dopo l'08: legge rmse_cv.csv, sceglie k
 source("R/fase2_cv/09_tabella_cv.R")      # dopo il 10: legge errori_cv.csv e scelta_k.csv
 ```
@@ -86,11 +86,14 @@ versioni, tutto si ricalcola da capo:
    - Diagnostica della rotazione per origine in `diagnostica_bai_ng.csv` (vedi sotto). Risultati e
      interpretazione nel report, sezione "Bai e Ng".
 
-### Formato di `output/fase2_cv/previsioni_cv.csv`
+### Formato di `output/fase2_cv/previsioni_cv.csv.gz`
 
 Una riga per origine × serie × metodo × k × versione × mese previsto
 (61 × 2 × 84 × 2 × 36 = 737.856 righe; 84 = OLS + Bai e Wang + 2 Bai e Ng + 40 PCR + 40 FarmTreat). Il `.rds` ha lo stesso contenuto a precisione piena
-(nel `.csv` previsto e vero sono arrotondati a 6 decimali).
+(nel `.csv.gz` previsto e vero sono arrotondati a 6 decimali). Il csv è compresso con gzip (circa 55 MB
+non compresso, oltre la soglia di 50 MB oltre cui GitHub avvisa): in R si legge con
+`data.table::fread("output/fase2_cv/previsioni_cv.csv.gz")` (serve il pacchetto `R.utils`) o con
+`read.csv(gzfile(...))`; fuori da R basta decomprimerlo (`gunzip -k`).
 
 | Colonna | Contenuto |
 |---|---|
@@ -136,7 +139,7 @@ Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
 
 | Colonna | Contenuto |
 |---|---|
-| `origine` … `versione` | come in `previsioni_cv.csv` |
+| `origine` … `versione` | come in `previsioni_cv.csv.gz` |
 | `h` | 1, 12 o 36 |
 | `mese_h` | ultimo mese previsto (`data_origine` + h mesi) |
 | `err_liv` | errore sul livello dopo h mesi: somma dei primi h `vero − previsto`, punti percentuali (positivo = prezzi saliti più del previsto) |

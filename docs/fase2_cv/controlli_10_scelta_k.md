@@ -54,9 +54,11 @@ la regressione sarebbe quasi satura e si adatterebbe al rumore. La PCA dei contr
 
 ## Le previsioni già calcolate non cambiano
 
-Allargare la griglia aggiunge solo righe (k = 21..40 per PCR e FarmTreat): `previsioni_cv.csv` passa
+Allargare la griglia aggiunge solo righe (k = 21..40 per PCR e FarmTreat): `previsioni_cv.csv.gz` passa
 da 386.496 a 737.856 righe. Controllo 6 dello script 07: **differenza massima 0** su tutte le 386.496 righe
-già presenti (k = 1..20 di PCR e FarmTreat e tutti gli altri metodi), sia in `previsto` sia in `vero`. Anche
+già presenti (k = 1..20 di PCR e FarmTreat e tutti gli altri metodi), sia in `previsto` sia in `vero`, al
+lancio che ha allargato la griglia (nei lanci successivi il controllo confronta con il lancio precedente:
+dopo la compressione del csv, 737.856 righe identiche). Anche
 il lasso per k ≤ 20 è identico. Lo script 08 ora calcola il numero di righe atteso da `cv_k_max`, invece di
 averlo scritto a mano.
 

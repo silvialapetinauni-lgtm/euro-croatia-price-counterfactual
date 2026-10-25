@@ -1,4 +1,4 @@
-=== Controlli di 07_cv_previsioni.R (2026-10-25 14:24) ===
+=== Controlli di 07_cv_previsioni.R (2026-10-25 14:50) ===
 
 Righe: 737856 - attese: 737856 
 Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (351360), OLS_benchmark (8784), PCR (351360) 
@@ -52,9 +52,9 @@ Metodi: BaiNg_ristima (8784), BaiNg_tw (8784), BaiWang_pre (8784), FarmTreat (35
  BaiNg_ristima   8784                 0             0
       BaiNg_tw   8784                 0             0
    BaiWang_pre   8784                 0             0
-     FarmTreat 175680                 0             0
+     FarmTreat 351360                 0             0
  OLS_benchmark   8784                 0             0
-           PCR 175680                 0             0
+           PCR 351360                 0             0
    esito: OK (identiche) 
 
 7. Bai e Ng, variante a proiezione (Croazia pre sui fattori tall) = Bai e Wang pre
