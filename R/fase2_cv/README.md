@@ -31,7 +31,7 @@ lo stesso. Va corretto.
 
 | Script | Cosa fa | Output |
 |---|---|---|
-| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non. Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..20), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 3 minuti | `output/fase2_cv/previsioni_cv.csv` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
 | `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
 ```r
@@ -64,13 +64,24 @@ versioni, tutto si ricalcola da capo:
      (`Z − F Λ'` con gli stessi k fattori), penalità scelta con il BIC (al massimo n/4 serie);
      `glmnet(..., standardize = standardizza)`.
    Per `CP111` l'impulso di gennaio 2017 entra in tutti i metodi (stessa y per tutti).
-4. **Bai e Ng** (step di Silvia) non c'è ancora: nel ciclo sulle origini c'è un segnaposto che dice
-   quali oggetti usare e come salvare le righe (`metodo = "BaiNg"` e `"BaiNg_ristima"`).
+4. **Bai e Ng** (Silvia, funzione `bai_ng`; memorandum Sez. 9.4), divisioni, k = 2:
+   - `BaiNg_tw`: la PCA dei controlli sui mesi 1..o+36 (blocco tall, la stessa di Bai e Wang) dà i
+     fattori; una PCA sui mesi 1..o di controlli + Croazia (blocco wide) dà il caricamento croato;
+     una rotazione H (caricamenti dei controlli tall regrediti su quelli wide) li riallinea. La Croazia
+     è trattata come i controlli (standardizzata con media e sd fino all'origine nella versione std,
+     solo centrata nella nostd), poi riportata in punti percentuali; la costante rende nulla la media
+     del residuo croato nel pre.
+   - `BaiNg_ristima`: le celle croate mancanti si riempiono con `BaiNg_tw`, si rifà una PCA sul pannello
+     completo e si ricalcola la parte comune croata.
+   - `CP111`: gennaio 2017, se cade nella stima, è una cella mancante (fuori dal blocco wide, riempito
+     nella ristima), l'equivalente dell'impulso.
+   - Diagnostica della rotazione per origine in `diagnostica_bai_ng.csv` (vedi sotto). Risultati e
+     interpretazione nel report, sezione "Bai e Ng".
 
 ### Formato di `output/fase2_cv/previsioni_cv.csv`
 
 Una riga per origine × serie × metodo × k × versione × mese previsto
-(61 × 2 × 42 × 2 × 36 = 368.928 righe). Il `.rds` ha lo stesso contenuto a precisione piena
+(61 × 2 × 44 × 2 × 36 = 386.496 righe; 44 = OLS + Bai e Wang + 2 Bai e Ng + 20 PCR + 20 FarmTreat). Il `.rds` ha lo stesso contenuto a precisione piena
 (nel `.csv` previsto e vero sono arrotondati a 6 decimali).
 
 | Colonna | Contenuto |
@@ -78,9 +89,9 @@ Una riga per origine × serie × metodo × k × versione × mese previsto
 | `origine` | 1..61 |
 | `data_origine` | ultimo mese della finestra di stima (2014-12-01 … 2019-12-01) |
 | `serie` | `TOTAL` o `CP111` |
-| `metodo` | `OLS_benchmark`, `BaiWang_pre`, `PCR`, `FarmTreat` |
+| `metodo` | `OLS_benchmark`, `BaiWang_pre`, `PCR`, `FarmTreat`, `BaiNg_tw`, `BaiNg_ristima` |
 | `pannello` | `benchmark`, `divisioni`, `gruppi` |
-| `k` | numero di fattori (vuoto per l'OLS; 2 per Bai e Wang; 1..20 per PCR e FarmTreat) |
+| `k` | numero di fattori (vuoto per l'OLS; 2 per Bai e Wang e Bai e Ng; 1..20 per PCR e FarmTreat) |
 | `versione` | `std` (controlli standardizzati, principale) o `nostd` (solo centrati) |
 | `h` | orizzonte, 1..36 |
 | `mese` | mese previsto (`data_origine` + h mesi) |
@@ -101,10 +112,19 @@ Una riga per origine × serie × k × versione (FarmTreat): `origine`, `data_ori
 `versione`, `lambda` (penalità scelta dal BIC), `n_selezionate`, `serie_selezionate` (id
 `PAESE_VOCE` separati da `;`, vuoto se il lasso non seleziona nulla).
 
+### Formato di `output/fase2_cv/diagnostica_bai_ng.csv`
+
+Una riga per origine × serie × versione (244 righe): `origine`, `data_origine`, `serie`, `versione`,
+`r2_f1`, `r2_f2` (R² non centrato della regressione dei caricamenti dei controlli tall su quelli wide,
+per fattore), `cc1`, `cc2` (correlazioni canoniche tra i fattori tall e quelli wide nei mesi croati
+osservati fino all'origine: vicine a 1 se le due PCA vedono lo stesso spazio). `cc2` bassa vuol dire
+che il secondo fattore del blocco tall non esiste nel blocco wide (Assunzione C di Bai e Ng). Figura:
+`output/fase2_cv/figure/bai_ng_correlazione_canonica.png`. Da rifare nella Fase 3.
+
 ### Formato di `output/fase2_cv/errori_cv.csv` (script 08)
 
 Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
-(61 × 2 × 42 × 2 × 3 = 30.744 righe).
+(61 × 2 × 44 × 2 × 3 = 32.208 righe).
 
 | Colonna | Contenuto |
 |---|---|
@@ -117,7 +137,7 @@ Una riga per origine × serie × metodo × k × versione × h, con h = 1, 12, 36
 
 ### Formato di `output/fase2_cv/rmse_cv.csv` (script 08)
 
-Una riga per serie × metodo × k × versione × h (504 righe): `serie`, `metodo`, `pannello`, `k`,
+Una riga per serie × metodo × k × versione × h (528 righe): `serie`, `metodo`, `pannello`, `k`,
 `versione`, `h`, `n_origini` (61 per `TOTAL`; 60 / 49 / 36 per `CP111`), `rmse` (radice della media
 di `err_liv²` sulle origini usate), `rmse_rel` (`rmse` diviso l'RMSE del benchmark OLS con la stessa
 serie, versione e h; sotto 1 il metodo batte il benchmark).
