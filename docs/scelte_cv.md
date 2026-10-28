@@ -7,7 +7,7 @@ v2.12 e la v2.13), aggiornata con i risultati della Fase 2 e con le decisioni de
 di `CP111` (sezione 3), regola per Bai e Ng nella Fase 3 (sezione 2), nuovo ruolo di `CP111` (sezione 4).
 
 **Aggiornamento del 28 ottobre 2026** (dopo il merge della PR #19): tolto Bai e Ng con k = 1 dalla regola
-della sezione 2 (motivazione: nessun metodo usato nella Fase 3 senza essere stato valutato nella CV);
+della sezione 2 (motivazione: "Nessun metodo da cui si legge un risultato nel testo, né un suo sostituto, è usato nella Fase 3 senza essere stato valutato nella CV. Le robustezze in appendice non richiedono la CV: servono a verificare se segno e ordine di grandezza cambiano con una scelta, e non se ne interpreta la significatività né l'effetto minimo rilevabile.");
 niente test di Diebold e Mariano: i metodi si confrontano solo con l'RMSE della CV.
 
 Riferimenti: script in `R/fase2_cv/` (07–12), report in `docs/fase2_cv/`, tabelle in
@@ -37,7 +37,8 @@ Stato: **invariata** = come nella Tabella 28; **aggiornata** = stessa scelta, co
 | k scelto sul solo `TOTAL`; `CP111` usa lo stesso k | la domanda principale decide | invariata | — |
 | Robustezze: FarmTreat con k = 13 e 15 (std; in nostd 20 e 22) | numero di fattori ± 1 | aggiornata | `scelta_k.csv` |
 | Bai e Wang e Bai e Ng: k = 2 alle divisioni | fissato nella Fase 1 (criterio di Bai e Ng; tetto k ≤ 5) | invariata | Fase 1 |
-| Bai e Ng con k = 1: **non usato** (tolto il 28/10 dalla regola della sezione 2) | nessun metodo usato nella Fase 3 senza essere stato valutato nella CV: nella CV Bai e Ng c'è solo con k = 2 | **decisa il 28/10** | — |
+| Bai e Ng con k = 1: **non usato** (era il sostituto di Bai e Ng con k = 2 nel caso ρ₂ < 0,71; tolto il 28/10) | Nessun metodo da cui si legge un risultato nel testo, né un suo sostituto, è usato nella Fase 3 senza essere stato valutato nella CV. Le robustezze in appendice non richiedono la CV: servono a verificare se segno e ordine di grandezza cambiano con una scelta, e non se ne interpreta la significatività né l'effetto minimo rilevabile. Nella CV Bai e Ng c'è solo con k = 2 | **decisa il 28/10** | — |
+| Robustezze in appendice non valutate nella CV (Bai e Wang con k = 1, Bai e Ng ai gruppi con k = 3, pannelli incrociati): restano | si leggono solo segno e ordine di grandezza, senza significatività né effetto minimo rilevabile | **decisa il 28/10** | memorandum Sez. 11.2 |
 
 Da sapere: in std k = 14 è un minimo stretto (k = 13: +20%, k = 15: +7% di RMSE a 12 mesi), ma tutta la
 zona tra 14 e 22 batte nettamente il benchmark; in nostd la curva è piatta (k tra 10 e 26 entro il 5%).
@@ -107,8 +108,9 @@ accettato un caso in cui la rotazione fallisce, ma ne scarta alcuni in cui Bai e
 - **ρ₂ ≥ 0,71:** Bai e Ng si usa come previsto, anche come ponte tra Bai e Wang e FarmTreat.
 - **ρ₂ < 0,71:** Bai e Ng con k = 2 va in appendice; nel testo l'effetto medio si presenta con Bai e Wang
   e FarmTreat, senza altre versioni di Bai e Ng. (Bai e Ng con k = 1, previsto nella prima versione della
-  regola, è stato tolto il 28 ottobre: nessun metodo usato nella Fase 3 senza essere stato valutato nella
-  CV, e nella CV Bai e Ng c'è solo con k = 2.)
+  regola come sostituto, è stato tolto il 28 ottobre: nella CV Bai e Ng c'è solo con k = 2, e nessun metodo
+  da cui si legge un risultato nel testo, né un suo sostituto, è usato nella Fase 3 senza essere stato
+  valutato nella CV.)
 - **In ogni caso si riportano entrambe le correlazioni canoniche (ρ₁ e ρ₂)**, non solo l'esito della
   regola, e l'R² della rotazione per fattore.
 
