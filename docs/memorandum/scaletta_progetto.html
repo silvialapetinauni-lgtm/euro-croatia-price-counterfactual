@@ -266,9 +266,9 @@
 
 <h3>3.5 Tre numeri di sintesi (TOTAL)</h3>
 <ul>
-<li>impatto a gennaio 2023 (FarmTreat; Bai e Ng come confronto, se ρ₂ ≥ 0,71);</li>
+<li>impatto a gennaio 2023: <b>test principale</b>, come per CP111. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,47 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 62; robustezza con benchmark OLS (0,51) e Bai e Wang (0,46). Bai e Ng come confronto, se ρ₂ ≥ 0,71;</li>
 <li>effetto cumulato a dicembre 2023 (FarmTreat);</li>
-<li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo.</li>
+<li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo. L’inferenza a blocchi di FarmTreat serve per il percorso mensile e il cumulato.</li>
 <li><b>CP111:</b> solo il test all’impatto. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,65 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 61; robustezza con benchmark OLS (0,72) e Bai e Wang (0,66). Il cumulato di CP111 va in appendice, solo descrittivo.</li>
 </ul>
 
@@ -327,7 +327,7 @@
 
 <h3>5.4 Come scrivere un risultato “non significativo”</h3>
 <ul>
-<li><b>Giusto:</b> “con questi dati un effetto come quello stimato da Eurostat non si distingue dal rumore; escludiamo effetti dell’ordine di 0,7 punti o più all’impatto, che avremmo visto con buona probabilità” (per TOTAL all’impatto X = 0,7 punti, l’effetto minimo rilevabile di FarmTreat).</li>
+<li><b>TOTAL all’impatto (fissato il 28 ottobre):</b> 0,47 punti è la soglia di significatività sull’effetto stimato; 0,7 è l’effetto minimo rilevabile (potenza), non una soglia sul risultato. Non significativo (il caso più probabile): “escludiamo effetti dell’ordine di 0,7 punti o più all’impatto, che avremmo visto con buona probabilità; effetti più piccoli, come le stime Eurostat (0,04–0,18), restano compatibili con i dati”. Significativo e positivo: “aumento significativo del livello dei prezzi all’impatto”; significativo e negativo: “diminuzione significativa”, da discutere come risultato inatteso, cercando prima altre spiegazioni (tetti ai prezzi, altri shock croati di gennaio 2023, problemi di misura).</li>
 <li><b>Sbagliato:</b> “l’euro non ha avuto effetto sui prezzi”.</li>
 <li><b>CP111 (fissato il 28 ottobre):</b> significativo e positivo: “aumento significativo dei prezzi dei ristoranti all’impatto”; significativo e negativo: “diminuzione significativa”, da discutere come risultato inatteso, cercando prima altre spiegazioni; non significativo: “escludiamo effetti dell’ordine di 0,9 punti o più, che avremmo visto con buona probabilità; effetti più piccoli restano possibili”. 0,65 punti è la soglia di significatività sull’effetto stimato; 0,9 è l’effetto minimo rilevabile (potenza), non una soglia sul risultato.</li>
 </ul>

@@ -10,6 +10,9 @@ di `CP111` (sezione 3), regola per Bai e Ng nella Fase 3 (sezione 2), nuovo ruol
 della sezione 2 (motivazione: "Nessun metodo da cui si legge un risultato nel testo, né un suo sostituto, è usato nella Fase 3 senza essere stato valutato nella CV. Le robustezze in appendice non richiedono la CV: servono a verificare se segno e ordine di grandezza cambiano con una scelta, e non se ne interpreta la significatività né l'effetto minimo rilevabile.");
 niente test di Diebold e Mariano: i metodi si confrontano solo con l'RMSE della CV.
 
+**Aggiornamento del 28 ottobre 2026** (decisione del gruppo, prima di guardare qualsiasi stima della Fase 3):
+l'impatto di `TOTAL` si testa esattamente come quello di `CP111`, per coerenza (sezione 5).
+
 Riferimenti: script in `R/fase2_cv/` (07–12), report in `docs/fase2_cv/`, tabelle in
 `output/fase2_cv/tabelle/`. Numeri sul livello dei prezzi, in punti percentuali; versione standardizzata
 salvo dove indicato.
@@ -72,7 +75,7 @@ peggiora (`controlli_07_cv_previsioni.md`, sezione Bai e Ng).
 | Scelta | Motivo | Stato |
 |---|---|---|
 | `TOTAL` domanda principale, con l'analisi completa: percorso mensile, cumulato, effetto medio | interesse della domanda | invariata |
-| Test principali su `TOTAL`: impatto a gennaio 2023 (FarmTreat; effetto minimo rilevabile 0,7 punti) ed effetto medio sui 36 mesi (Bai e Wang; Bai e Ng secondo la regola della sezione 2) | gerarchia fissata prima, contro i test multipli | invariata (Bai e Ng: decisa il 28/10) |
+| Test principali su `TOTAL`: impatto a gennaio 2023 (FarmTreat, test della sezione 5; effetto minimo rilevabile 0,7 punti) ed effetto medio sui 36 mesi (Bai e Wang; Bai e Ng secondo la regola della sezione 2) | gerarchia fissata prima, contro i test multipli | invariata (Bai e Ng e test dell'impatto: decisi il 28/10) |
 | **`CP111`: test secondario all'impatto** (gennaio 2023, h = 1); cumulato a 12 e 36 mesi solo descrittivo, in appendice | sezione 4 | **decisa il 28/10** (sostituisce "su `CP111` gli stessi test, come evidenza secondaria") |
 | Confronto tra i metodi solo con l'RMSE della CV (relativo al benchmark); come controllo di stabilità, il sottocampione delle origini fino a giugno 2018. Niente test di Diebold e Mariano (tolti anche i p-value della v2.8 dal memorandum) | le 61 origini non sono indipendenti; piccole differenze non si leggono come vittorie | **decisa il 28/10** |
 | Post fino a dicembre 2025, senza estensione | anni interi; H3 | invariata |
@@ -207,3 +210,49 @@ tre stagionalità danno quasi lo stesso errore (FarmTreat: RMSE relativo 0,86–
 
 **Nota: dal 1° gennaio 2023 la Croazia è entrata anche nell'area Schengen.** L'effetto stimato include
 quindi tutto ciò che è successo alla Croazia in quel mese; l'euro è il candidato principale.
+
+## 5. Test dell'impatto di `TOTAL` (deciso il 28 ottobre 2026)
+
+Deciso dal gruppo il 28 ottobre 2026, prima di guardare qualsiasi stima della Fase 3: **l'impatto di
+`TOTAL` si testa esattamente come quello di `CP111`** (sezione 4), per coerenza.
+
+1. **Controfattuale:** FarmTreat, k = 14, versione std, stimato fino a dicembre 2022.
+2. **Effetto** = osservato − previsto a gennaio 2023, in punti sul livello dei prezzi.
+3. **Significatività, in due modi:**
+   - **t = effetto / RMSE a h = 1 della CV di `TOTAL`** (FarmTreat), soglia |t| ≥ 1,96;
+   - **p-value empirico, a due code:** p = (1 + numero di errori della CV a h = 1 con |e| ≥ |effetto|) / 62.
+     Gli errori sono i 61 della CV di `TOTAL` a h = 1 (FarmTreat, stessa specificazione), contati in
+     valore assoluto; l'effetto vero conta come uno dei 62 casi. Il minimo è 1/62 (circa 0,016). Il più
+     grande dei 61 errori è 0,54 punti: oltre questo valore p è già il minimo.
+4. **Robustezza:** stesso test con il benchmark OLS e con Bai e Wang pre, ciascuno con i propri 61 errori
+   della CV.
+
+**Soglie di significatività in punti** (1,96 × RMSE a h = 1 della CV, 61 origini, versione std):
+
+| Metodo | RMSE a h = 1 | Soglia di significatività | Effetto minimo rilevabile (2,8 × RMSE) |
+|---|---|---|---|
+| **FarmTreat, k = 14** | 0,239 | **0,47** | 0,67 |
+| Benchmark OLS | 0,263 | 0,51 | 0,74 |
+| Bai e Wang pre, k = 2 | 0,232 | 0,46 | 0,65 |
+
+**Come si legge il risultato (fissato ora, prima delle stime).**
+- **Circa 0,47 punti** (FarmTreat; 0,51 con il benchmark, 0,46 con Bai e Wang) è la **soglia di
+  significatività sull'effetto stimato**: |t| ≥ 1,96.
+- **0,7 punti** è l'**effetto minimo rilevabile** (2,8 × RMSE con FarmTreat, potenza 80%): riguarda
+  l'effetto **vero** e descrive la potenza del test. **Non è una soglia sul risultato.**
+- **Se l'effetto stimato è significativo e positivo:** "aumento significativo del livello dei prezzi
+  all'impatto".
+- **Se l'effetto stimato è significativo e negativo:** "diminuzione significativa del livello dei prezzi
+  all'impatto", da discutere come risultato inatteso, considerando prima altre spiegazioni (tetti ai
+  prezzi, altri shock croati di gennaio 2023, problemi di misura).
+- **Se non è significativo:** "escludiamo effetti dell'ordine di 0,7 punti o più all'impatto, che avremmo
+  visto con buona probabilità; effetti più piccoli, come le stime Eurostat (0,04–0,18), restano
+  compatibili con i dati". **Mai "l'euro non ha avuto effetto".**
+
+**Ruolo delle altre inferenze su `TOTAL`.** Il test principale sull'impatto è questo. L'inferenza a
+blocchi di FarmTreat (blocchi di 36 mesi di residui del pre) resta per il percorso mensile e il
+cumulato; Bai e Wang e Bai e Ng (se ρ₂ ≥ 0,71, sezione 2) danno l'effetto medio sui 36 mesi con il suo
+intervallo.
+
+La nota su Schengen della sezione 4 vale anche qui: l'effetto di gennaio 2023 include tutto ciò che è
+successo alla Croazia in quel mese; l'euro è il candidato principale.
