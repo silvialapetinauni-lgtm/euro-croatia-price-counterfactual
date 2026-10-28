@@ -184,8 +184,13 @@ tre stagionalità danno quasi lo stesso errore (FarmTreat: RMSE relativo 0,86–
 - **0,9 punti** è l'**effetto minimo rilevabile** (2,8 × RMSE con FarmTreat): riguarda l'effetto **vero** e
   descrive la potenza del test (un effetto vero di 0,9 punti si trova significativo l'80% delle volte).
   **Non è una soglia sul risultato.**
-- **Se l'effetto stimato è significativo:** "aumento significativo dei prezzi dei ristoranti
+- **Se l'effetto stimato è significativo e positivo:** "aumento significativo dei prezzi dei ristoranti
   all'impatto".
+- **Se l'effetto stimato è significativo e negativo:** "diminuzione significativa dei prezzi dei
+  ristoranti all'impatto". Poiché il meccanismo atteso del cambio moneta (arrotondamenti, costi di cambio
+  dei listini) predice aumenti, un effetto negativo va discusso come risultato inatteso, considerando prima
+  altre spiegazioni (altri shock croati di gennaio 2023, problemi di misura), e non attribuito all'euro
+  senza ulteriori verifiche.
 - **Se non è significativo:** "escludiamo effetti dell'ordine di 0,9 punti o più, che avremmo visto con
   buona probabilità; effetti più piccoli restano possibili". **Mai "l'euro non ha avuto effetto".**
 
