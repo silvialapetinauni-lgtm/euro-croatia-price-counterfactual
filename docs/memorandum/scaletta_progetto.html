@@ -32,11 +32,11 @@
 <body>
 
 <h1>Scaletta del progetto, passo per passo</h1>
-<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.14 (Sezioni 5–15) · aggiornata al 24 ottobre 2026</p>
+<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.15 (Sezioni 5–15) · aggiornata al 28 ottobre 2026</p>
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 in corso:</b> fatti 2.1, 2.2 (senza Bai e Ng) e 2.3 (Giulia, PR #13). <b>Prossimo passo:</b> Bai e Ng e gli step 2.4–2.7 (Silvia).</p>
+<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>In corso:</b> passo H, memorandum v2.15 e scaletta aggiornati. <b>Prossimo passo:</b> Fase 3, che comincia con la diagnostica ρ₂ di Bai e Ng.</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -54,8 +54,8 @@
 <tr><td>0</td><td>Approvare il memorandum, comunicare col professore</td><td><span class="ok">FATTO</span></td></tr>
 <tr><td>1a</td><td>Scaricare e verificare i dati</td><td><span class="ok">FATTO</span></td></tr>
 <tr><td>1b</td><td>Preparare i dati + diagnostiche</td><td><span class="ok">FATTO</span> (1b.6 rimandata alla Fase 5)</td></tr>
-<tr><td>2</td><td>Cross-validation: quale metodo funziona meglio, quanti fattori</td><td><span class="ok">FATTO</span> 2.1–2.3 · <span class="todo">DA FARE</span> Bai e Ng, 2.4–2.7</td></tr>
-<tr><td>3</td><td>Stime finali dell’effetto dell’euro</td><td><span class="todo">DA FARE</span></td></tr>
+<tr><td>2</td><td>Cross-validation: quale metodo funziona meglio, quanti fattori</td><td><span class="ok">FATTO</span> 2.1–2.7 (PR #13–#19) · in corso il passo H (memorandum v2.15)</td></tr>
+<tr><td>3</td><td>Stime finali dell’effetto dell’euro</td><td><span class="todo">DA FARE</span> · primo passo: diagnostica ρ₂ di Bai e Ng</td></tr>
 <tr><td>4</td><td>Placebo e robustezza</td><td><span class="todo">DA FARE</span></td></tr>
 <tr><td>5</td><td>Scrittura del paper</td><td><span class="todo">DA FARE</span></td></tr>
 </table>
@@ -165,7 +165,7 @@
 <li><b>Stato:</b> <span class="dec">RIMANDATA</span> alla <b>Fase 5, step 5.5</b> (scrittura del paper), quando si scrive la sezione sulle minacce all’identificazione.</li>
 </ul>
 
-<h2 class="fase">Fase 2 – Cross-validation e scelte ← IN CORSO</h2>
+<h2 class="fase">Fase 2 – Cross-validation e scelte ← CHIUSA (in corso il passo H)</h2>
 <p><b>A cosa serve:</b> prima di stimare l’effetto vero, si “finge” più volte che l’euro sia arrivato nel passato (quando non c’era) e si guarda quale metodo prevede meglio la Croazia. Serve anche a scegliere il numero di fattori. È la <b>priorità n. 3</b> del memorandum. Dettagli: Sez. 10.</p>
 
 <h3>2.1 Costruire lo schema rolling</h3>
@@ -183,8 +183,8 @@
 <li><b>Bai e Wang (parte “pre”):</b> fattori dalle <b>divisioni</b>, k = 2, regressione della Croazia sui fattori.</li>
 <li><b>PCR e FarmTreat:</b> fattori dai <b>gruppi</b>, k scelto dalla CV; FarmTreat aggiunge un lasso sui residui.</li>
 <li><b>Bai e Ng tall-wide:</b> divisioni, k = 2, con e senza “ristima”.</li>
-<li><b>Cosa si è fatto:</b> benchmark OLS, Bai e Wang pre (k = 2 fisso), PCR e FarmTreat (lasso con BIC) per tutti i k da 1 a 20; salvate anche le serie scelte dal lasso (<code>lasso_selezione_cv.csv</code>). Per TOTAL lo script ritrova i numeri della v2.8 (PCR, k = 14: 0,24 / 0,41 / 0,90).</li>
-<li><b>Stato:</b> <span class="ok">FATTO</span> per benchmark, Bai e Wang pre, PCR e FarmTreat (Giulia); <span class="todo">DA FARE</span> Bai e Ng (Silvia): c’è già il segnaposto nello script.</li>
+<li><b>Cosa si è fatto:</b> benchmark OLS, Bai e Wang pre (k = 2 fisso), PCR e FarmTreat (lasso con BIC) per tutti i k da 1 a 40 (griglia allargata nel 2.5); salvate anche le serie scelte dal lasso (<code>lasso_selezione_cv.csv</code>). Per TOTAL lo script ritrova i numeri della v2.8 (PCR, k = 14: 0,24 / 0,41 / 0,90). Bai e Ng tall-wide con e senza ristima, con tre scelte di implementazione (Croazia trattata come i controlli; gennaio 2017 di CP111 come cella mancante; costante con residuo pre a media zero). Bai e Ng coincide con Bai e Wang fino alle origini di giugno 2018; dopo, il 2° fattore del 2021–2022 non c’è nel blocco wide e la previsione a 36 mesi peggiora (memorandum Sez. 9.4).</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (Giulia, PR #13; Bai e Ng: Silvia, PR #15).</li>
 </ul>
 
 <h3>2.3 Due versioni</h3>
@@ -200,29 +200,30 @@
 <li><b>Cosa vuol dire:</b> per ogni finestra si confronta il livello dei prezzi previsto con quello vero dopo 1, 12 e 36 mesi (h = 1, 12, 36).</li>
 <li><b>Cosa si fa:</b> RMSE per metodo e orizzonte, e RMSE relativo al benchmark (sotto 1 = il metodo batte l’OLS). Una tabella per TOTAL e una per CP111.</li>
 <li><b>Da sapere:</b> l’errore sul livello dopo h mesi è la somma dei primi h errori mensili del file (<code>vero − previsto</code>). Per CP111 le prime 25 origini hanno gennaio 2017 (IVA) tra i mesi previsti: si escludono filtrando sulla colonna <code>mese</code>.</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span> (Silvia).</li>
+<li><b>Cosa si è fatto:</b> errori sul livello origine per origine e RMSE (script 08), tabella finale nel formato della Tabella 24 (script 09). Su TOTAL PCR e FarmTreat battono il benchmark (0,45 a 12 mesi, 0,23 a 36); i modelli a 2 fattori solo a 1 mese. I metodi si confrontano solo con l’RMSE, con il sottocampione fino a giugno 2018 come controllo di stabilità (niente Diebold–Mariano).</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (Silvia, PR #14 e #16).</li>
 </ul>
 
 <h3>2.5 Scegliere il numero di fattori</h3>
 <ul>
 <li><b>Cosa si fa:</b> per PCR e FarmTreat si sceglie il k con l’RMSE più basso di <b>TOTAL a h = 12</b>, separatamente nella versione standardizzata e in quella non standardizzata. Lo stesso k si usa per CP111.</li>
-<li><b>Da sapere:</b> risultato: <b>k = 14</b> nella versione standardizzata (come nella v2.8) e <b>k = 21</b> in quella non standardizzata, dopo aver allargato la griglia da 20 a 40 (PR #17).</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span> (Silvia).</li>
+<li><b>Da sapere:</b> risultato: <b>k = 14</b> nella versione standardizzata (come nella v2.8) e <b>k = 21</b> in quella non standardizzata, dopo aver allargato la griglia da 20 a 40 (PR #17). In quella standardizzata k = 14 è un minimo stretto, ma tutta la zona 14–22 batte il benchmark: “una dozzina abbondante di fattori”; in quella non standardizzata la curva è piatta.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (Silvia, PR #17).</li>
 </ul>
 
 <h3>2.6 Altri risultati della CV</h3>
 <ul>
 <li>quali serie seleziona il lasso;</li>
 <li>tabella dell’<b>effetto minimo rilevabile</b> (circa 2,8 × RMSE): l’effetto più piccolo che il metodo riesce a “vedere”.</li>
-<li><b>Da sapere:</b> per TOTAL il lasso seleziona una serie (quasi sempre <code>ES_CP073</code>) in 20 origini su 61, non “nulla” come nella v2.8; la previsione cambia di meno di 0,01 punti al mese (memorandum Sez. 9.3, corretto nella v2.14).</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span> (Silvia).</li>
+<li><b>Cosa si è fatto:</b> per TOTAL il lasso seleziona una serie (quasi sempre <code>ES_CP073</code>) in 20 origini su 61 e la previsione cambia di 0,008 punti al mese: FarmTreat ≈ PCR. Per CP111 1–7 serie nel 33% delle origini, senza legame economico. Effetto minimo rilevabile (versione standardizzata, impatto / dicembre 2023 / dicembre 2025): TOTAL con FarmTreat 0,7 / 1,2 / 2,5, con Bai e Wang 0,6 / 3,0 / 11,4; CP111 con FarmTreat 0,9 / 3,4 / 7,5 (memorandum Tabella 27).</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (Silvia, PR #18).</li>
 </ul>
 
 <h3>2.7 Fissare le scelte</h3>
 <ul>
 <li><b>Cosa si fa:</b> scrivere tutte le scelte finali con la data in <code>docs/scelte_cv.md</code>. Da qui in poi non si cambiano. È la <b>priorità n. 4</b>.</li>
-<li><b>Da decidere:</b> la stagionalità di <b>CP111</b>. Con i due blocchi nessun metodo batte il benchmark a 12 e 36 mesi; con la stagionalità della v2.8 (un set di medie + gradino) la PCR lo batte (memorandum v2.14, Tabella 25).</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span> (Silvia).</li>
+<li><b>Deciso il 28 ottobre 2026</b>, prima di guardare qualsiasi stima della Fase 3: stagionalità di <b>CP111</b> a due blocchi (coerenza con TOTAL e con la regola della v2.12; il confronto con le altre stagionalità resta in appendice); regola ρ₂ ≥ 0,71 per Bai e Ng; CP111 solo come test secondario all’impatto; niente Diebold–Mariano; Bai e Ng con k = 1 non usato.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (Silvia, PR #19).</li>
 </ul>
 
 <h2 class="fase">Fase 3 – Stime principali</h2>
@@ -242,6 +243,7 @@
 
 <h3>3.2 FarmTreat (gruppi, k = 14)</h3>
 <ol>
+<li>k = 14 nella versione standardizzata (principale), k = 21 in quella non standardizzata.</li>
 <li>Fattori dai gruppi e caricamento croato sul pre.</li>
 <li>Lasso sui residui (penalità scelta col BIC).</li>
 <li>Effetto mese per mese = Croazia vera − previsione.</li>
@@ -251,10 +253,12 @@
 
 <h3>3.3 Bai e Ng (divisioni, k = 2)</h3>
 <ol>
+<li><b>Prima di qualsiasi stima sulla Croazia:</b> correlazioni canoniche ρ₁ e ρ₂ tra i fattori della PCA tall (controlli 2005–2025) e della PCA wide (2005–2022). Bai e Ng nel testo solo se <b>ρ₂ ≥ 0,71</b> (TOTAL, standardizzato); altrimenti in appendice e l’effetto medio si presenta con Bai e Wang e FarmTreat. Si riportano sempre ρ₁ e ρ₂.</li>
 <li>Si mette la Croazia accanto ai controlli e si tratta il periodo dopo l’euro come “dato mancante”.</li>
 <li>PCA su tutti i mesi dei soli controlli; PCA sul solo pre con tutte le serie; rotazione per allinearle.</li>
 <li>Si riempie il dato mancante = controfattuale; poi una “ristima”.</li>
-<li>Effetto medio con intervallo analitico.</li>
+<li>Effetto medio con intervallo analitico (se ρ₂ ≥ 0,71).</li>
+<li>Le tre scelte di implementazione della CV: Croazia trattata come i controlli; gennaio 2017 di CP111 come cella mancante; costante con residuo pre a media zero.</li>
 </ol>
 
 <h3>3.4 Benchmark OLS</h3>
@@ -262,9 +266,10 @@
 
 <h3>3.5 Tre numeri di sintesi (per ogni metodo)</h3>
 <ul>
-<li>impatto a gennaio 2023;</li>
-<li>effetto cumulato a dicembre 2023;</li>
-<li>effetto cumulato a dicembre 2025.</li>
+<li>impatto a gennaio 2023 (FarmTreat; Bai e Ng come confronto, se ρ₂ ≥ 0,71);</li>
+<li>effetto cumulato a dicembre 2023 (FarmTreat);</li>
+<li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo.</li>
+<li><b>CP111:</b> solo il test all’impatto. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,65 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 61; robustezza con benchmark OLS (0,72) e Bai e Wang (0,66). Il cumulato di CP111 va in appendice, solo descrittivo.</li>
 </ul>
 
 <h3>3.6 Gradino o rampa?</h3>
@@ -292,7 +297,7 @@
 
 <h3>4.3 Robustezze (solo su TOTAL)</h3>
 <ul>
-<li>numero di fattori ±1; Bai e Wang con k = 1; FarmTreat con k = 13 e 15;</li>
+<li>numero di fattori ±1; Bai e Wang con k = 1; FarmTreat con k = 13 e 15 (non standardizzato: 20 e 22);</li>
 <li>gruppi e divisioni scambiati;</li>
 <li>tutto senza standardizzazione;</li>
 <li>stagionalità con un solo set di medie; confine dei blocchi a luglio 2013;</li>
@@ -300,6 +305,7 @@
 <li>Bai e Wang con il solo cambio di costante;</li>
 <li>TOTAL senza i mesi da giugno a settembre;</li>
 <li>Bai e Ng ai gruppi (k = 3) e senza ristima.</li>
+<li><b>Come si leggono:</b> le robustezze non richiedono la CV; servono a vedere se segno e ordine di grandezza cambiano, senza leggerne la significatività né l’effetto minimo rilevabile. La CV è richiesta solo per i metodi da cui si legge un risultato nel testo e per i loro sostituti.</li>
 </ul>
 
 <h3>4.4 Limiti da citare nel testo (senza stime)</h3>
@@ -315,14 +321,15 @@
 
 <h3>5.3 Testo o appendice? (Sez. 14)</h3>
 <ul>
-<li><b>Nel testo:</b> solo la specificazione principale (TOTAL, standardizzato, ogni metodo sul suo pannello): tabella della CV, effetto minimo rilevabile, grafico di FarmTreat, tabella dei tre numeri, un paragrafo su CP111, grafico dei placebo tra paesi.</li>
-<li><b>In appendice:</b> tutto il resto (CV non standardizzata, pannelli scambiati, diagnostiche, placebo nel tempo, scomposizione di Bai e Wang, una tabella con tutte le robustezze).</li>
+<li><b>Nel testo:</b> solo la specificazione principale (TOTAL, standardizzato, ogni metodo sul suo pannello): tabella della CV, effetto minimo rilevabile, grafico di FarmTreat, tabella dei tre numeri, un paragrafo con il test di CP111 all’impatto, grafico dei placebo tra paesi; Bai e Ng solo se ρ₂ ≥ 0,71.</li>
+<li><b>In appendice:</b> tutto il resto (CV non standardizzata, pannelli scambiati, CV di CP111 con le tre stagionalità, cumulato di CP111, diagnostica della rotazione di Bai e Ng, diagnostiche, placebo nel tempo, scomposizione di Bai e Wang, una tabella con tutte le robustezze; Bai e Ng se ρ₂ &lt; 0,71).</li>
 </ul>
 
 <h3>5.4 Come scrivere un risultato “non significativo”</h3>
 <ul>
 <li><b>Giusto:</b> “con questi dati un effetto come quello stimato da Eurostat non si distingue dal rumore; escludiamo effetti più grandi di X punti”.</li>
 <li><b>Sbagliato:</b> “l’euro non ha avuto effetto sui prezzi”.</li>
+<li><b>CP111 (fissato il 28 ottobre):</b> significativo e positivo: “aumento significativo dei prezzi dei ristoranti all’impatto”; significativo e negativo: “diminuzione significativa”, da discutere come risultato inatteso, cercando prima altre spiegazioni; non significativo: “escludiamo effetti dell’ordine di 0,9 punti o più, che avremmo visto con buona probabilità; effetti più piccoli restano possibili”. 0,65 punti è la soglia di significatività sull’effetto stimato; 0,9 è l’effetto minimo rilevabile (potenza), non una soglia sul risultato.</li>
 </ul>
 
 <h3>5.5 Minacce all’identificazione e tabella delle misure croate</h3>
@@ -338,15 +345,15 @@
 <ol>
 <li><del>Approvare la v2.12 (0.1)</del> — fatto.</li>
 <li><del>Aggiungere <code>benchmark_TOTAL_inflazione_grezza</code> (1b.2)</del> — fatto.</li>
-<li>Rifare la cross-validation (Fase 2) — in corso: 2.1–2.3 fatti.</li>
-<li>Fissare le scelte in <code>docs/scelte_cv.md</code> (2.7).</li>
+<li><del>Rifare la cross-validation (Fase 2)</del> — fatto (PR #13–#18).</li>
+<li><del>Fissare le scelte in <code>docs/scelte_cv.md</code> (2.7)</del> — fatto il 28 ottobre 2026 (PR #19).</li>
 <li>Solo dopo: stime, placebo, robustezze, scrittura.</li>
 </ol>
 <p><b>Divisione già proposta nel memorandum:</b></p>
 <ul>
 <li><b>Memi:</b> Bai e Wang e la difesa del modello statico.</li>
 <li><b>Giulia:</b> step 2.1–2.3 della cross-validation (schema rolling, metodi senza Bai e Ng, due versioni) — fatti.</li>
-<li><b>Silvia:</b> Bai e Ng e step 2.4–2.7 (errori, scelta di k, effetto minimo rilevabile, <code>docs/scelte_cv.md</code>).</li>
+<li><b>Silvia:</b> Bai e Ng e step 2.4–2.7 (errori, scelta di k, effetto minimo rilevabile, <code>docs/scelte_cv.md</code>) — fatti; memorandum v2.15 e scaletta (passo H).</li>
 <li><b>Il resto:</b> da decidere insieme.</li>
 </ul>
 
