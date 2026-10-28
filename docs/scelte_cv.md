@@ -13,6 +13,9 @@ niente test di Diebold e Mariano: i metodi si confrontano solo con l'RMSE della 
 **Aggiornamento del 28 ottobre 2026** (decisione del gruppo, prima di guardare qualsiasi stima della Fase 3):
 l'impatto di `TOTAL` si testa esattamente come quello di `CP111`, per coerenza (sezione 5).
 
+**Aggiornamento del 28 ottobre 2026** (decisione del gruppo, prima di guardare qualsiasi stima della Fase 3):
+scelte di inferenza di Bai e Wang (sezione 6).
+
 Riferimenti: script in `R/fase2_cv/` (07–12), report in `docs/fase2_cv/`, tabelle in
 `output/fase2_cv/tabelle/`. Numeri sul livello dei prezzi, in punti percentuali; versione standardizzata
 salvo dove indicato.
@@ -256,3 +259,45 @@ intervallo.
 
 La nota su Schengen della sezione 4 vale anche qui: l'effetto di gennaio 2023 include tutto ciò che è
 successo alla Croazia in quel mese; l'euro è il candidato principale.
+
+## 6. Bai e Wang nella Fase 3 (deciso il 28 ottobre 2026)
+
+Deciso dal gruppo il 28 ottobre 2026, prima di guardare qualsiasi stima della Fase 3. Specificazione già
+fissata: divisioni dei controlli, k = 2, file `destag`, versione std (principale) e nostd (confronto); pre
+fino a dicembre 2022, post gennaio 2023 – dicembre 2025 (36 mesi). Si segue Bai e Wang (2026), Sez. 5.1
+e Appendice A.2. **Differenza rispetto al paper:** l'effetto medio sui 36 mesi (punto 2) e la versione con
+sola costante (punto 4) sono **aggiunte nostre**, già previste dal memorandum (Sez. 9.2 e 9.5); il resto
+è la procedura del paper.
+
+Notazione: b(d) = (a(d), λ(d)')' per d = 0 (pre) e 1 (post), c_t = (1, f_t')', Δλ = λ(1) − λ(0),
+τ*_t = c_t' [b(1) − b(0)].
+
+1. **Errori HAC.** Newey e West, kernel di Bartlett, numero di lag L = floor(4 · (T/100)^(2/9)), calcolato
+   su ogni regressione separatamente: **L = 4 nel pre** (T = 216), **L = 3 nel post** (T = 36), **L = 4
+   sull'intero campione** (T = 252, solo per la versione con sola costante). Nessuna correzione per i gradi
+   di libertà.
+
+2. **Varianza** (paper, Appendice A.2, eq. A.18–A.21). V_t = V_t^reg + V_t^f.
+   - **V_t^reg = c_t' (Σ₀ + Σ₁) c_t**, dove Σ_d è il sandwich HAC (X'X)⁻¹ S_d (X'X)⁻¹ dei coefficienti della
+     regressione della Croazia su (1, f_t) nel pre (d = 0) e nel post (d = 1). Le due regressioni usano mesi
+     diversi, quindi le varianze si sommano.
+   - **V_t^f = Δλ' Var(f_t) Δλ**, con Var(f_t) = (1/n₁) Q_λ⁻¹ S_t Q_λ⁻¹, Q_λ = (1/n₁) Σ_k λ_k λ_k',
+     S_t = (1/n₁) Σ_k λ_k λ_k' e_kt², dove k scorre le n₁ = 325 serie di controllo, λ_k sono i caricamenti
+     stimati e e_kt i residui idiosincratici della PCA. **Q_λ si calcola dai caricamenti stimati, non dagli
+     autovalori.**
+   - Intervallo al 95% mese per mese: τ̂*_t ± 1,96 √V_t.
+   - **Effetto medio sui 36 mesi (aggiunta nostra):** τ̄* = c̄' [b(1) − b(0)], con c̄ = (1, f̄_post')' e
+     f̄_post la media dei fattori nel post. Varianza **c̄' (Σ₀ + Σ₁) c̄ + (1/36²) Σ_t V_t^f** (errori dei
+     fattori trattati come indipendenti tra i mesi); il termine dei fattori si riporta anche a parte.
+     Intervallo τ̄* ± 1,96 √Var. Due proprietà esatte, verificate nello script: (i) poiché i residui OLS del
+     post hanno media zero, τ̄* è uguale alla media nel post di (osservato − a(0) − λ(0)' f_t); (ii)
+     c̄' Σ₁ c̄ è la varianza di lungo periodo HAC dei residui del post divisa per 36.
+
+3. **Test di Chow:** solo l'**F classico** per un break a gennaio 2023 nella regressione della Croazia su
+   (1, f_t), come nel paper (applicazione alla California). Niente versione di Wald con HAC. Accanto si
+   riporta il test t su a(1) − a(0) = 0, con errore standard √(Σ₀,aa + Σ₁,aa).
+
+4. **Versione con sola costante (aggiunta nostra, robustezza per il post corto):** una sola regressione su
+   gennaio 2005 – dicembre 2025 di y su (1, f_t, 1{t ≥ gennaio 2023}), con λ comune ai due periodi;
+   l'effetto è il coefficiente della dummy, con errore HAC su 252 mesi (L = 4). È distinta dallo
+   "spostamento di costante" della Sez. 5.3 del paper.
