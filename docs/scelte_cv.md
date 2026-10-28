@@ -171,13 +171,23 @@ tre stagionalità danno quasi lo stesso errore (FarmTreat: RMSE relativo 0,86–
 3. **Significatività, in due modi:**
    - **t = effetto / RMSE a h = 1 della CV di `CP111`**, soglia 1,96. Con FarmTreat l'RMSE a h = 1 è 0,334
      (60 origini), quindi è significativo un effetto di almeno 0,65 punti in valore assoluto;
-   - **p-value empirico** = quota dei 60 errori della CV a h = 1 (FarmTreat, stessa specificazione, senza
-     la finestra con gennaio 2017) grandi in valore assoluto almeno quanto l'effetto. Il più grande dei 60
-     errori è 1,56 punti: oltre questo valore la quota è 0 e si riporta p < 1/60 (circa 0,017).
+   - **p-value empirico, a due code:** p = (1 + numero di errori della CV a h = 1 con |e| ≥ |effetto|) / 61.
+     Gli errori sono i 60 della CV di `CP111` a h = 1 (FarmTreat, stessa specificazione, senza la finestra
+     con gennaio 2017), contati in valore assoluto; l'effetto vero conta come uno dei 61 casi. Così il
+     p-value non è mai 0: il minimo è 1/61 (circa 0,016).
 4. **Robustezza:** stesso test con il benchmark OLS (RMSE a h = 1: 0,367, soglia 0,72) e con Bai e Wang
    pre (0,336, soglia 0,66), ciascuno con i propri 60 errori della CV.
 
-L'effetto minimo rilevabile all'impatto (2,8 × RMSE, potenza 80%) è circa 0,9 punti con FarmTreat.
+**Come si legge il risultato (fissato ora, prima delle stime).**
+- **0,65 punti** (FarmTreat; 0,72 con il benchmark, 0,66 con Bai e Wang) è la **soglia di
+  significatività sull'effetto stimato**: |t| ≥ 1,96.
+- **0,9 punti** è l'**effetto minimo rilevabile** (2,8 × RMSE con FarmTreat): riguarda l'effetto **vero** e
+  descrive la potenza del test (un effetto vero di 0,9 punti si trova significativo l'80% delle volte).
+  **Non è una soglia sul risultato.**
+- **Se l'effetto stimato è significativo:** "aumento significativo dei prezzi dei ristoranti
+  all'impatto".
+- **Se non è significativo:** "escludiamo effetti dell'ordine di 0,9 punti o più, che avremmo visto con
+  buona probabilità; effetti più piccoli restano possibili". **Mai "l'euro non ha avuto effetto".**
 
 **Il cumulato di `CP111` a 12 e 36 mesi va in appendice, solo come descrittivo** (senza test).
 
