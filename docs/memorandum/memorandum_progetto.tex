@@ -602,11 +602,11 @@ Per ogni serie si sottrae a ogni mese la media del suo mese di calendario:
 
 \paragraph{Robustezza della stagionalità.} Una scelta alla volta:
 \begin{itemize}
-  \item \texttt{TOTAL} e \texttt{CP111} con un solo set di medie stagionali (\texttt{CP111} con il gradino, come nella v2.8);
-  \item confine dei blocchi a luglio 2013;
-  \item \texttt{CP111} con gennaio 2017 incluso nelle medie e senza impulso;
+  \item \texttt{TOTAL} con un solo set di medie stagionali;
+  \item confine dei blocchi a luglio 2013 (\texttt{TOTAL});
   \item \texttt{TOTAL} con l'effetto medio calcolato escludendo i mesi da giugno a settembre.
 \end{itemize}
+\textbf{(v2.12 e v2.15)} Le robustezze si fanno solo su \texttt{TOTAL}: per \texttt{CP111} nessuna stima della Fase 3 con un set di medie o con il gradino (deciso il 28 ottobre 2026), e niente robustezza con gennaio 2017 incluso (tolta con la v2.12). Il confronto delle tre stagionalità di \texttt{CP111} nella CV resta come documentazione in appendice (Tabella~\ref{tab:cv-cp111}).
 
 \begin{table}[H]
 \centering
@@ -1139,7 +1139,7 @@ Caricamento croato & OLS sul pre e OLS sul post & OLS sul pre & PCA sul pre + ro
 Uso del post croato & stima $a(1)$, $\lambda(1)$ & solo per osservato $-$ controfattuale & solo per osservato $-$ controfattuale \\
 Correzione idiosincratica & no & sì (lasso) & no \\
 Ipotesi chiave & errori indipendenti tra unità (A.3); fattori invariati dall'euro; $T_0$, $T_1$ grandi & fattori + residui sparsi; stazionarietà; $T_0$ grande & fattori forti in ogni blocco; stazionarietà a blocchi; $N_0$, $T_0$ grandi; nessuna ipotesi sui dati mancanti \\
-Inferenza & analitica mese per mese (Prop.~1); cumulato con placebo & blocchi di residui del pre & analitica per l'effetto medio (Sez.~5.2); mese per mese solo con rumore normale \\
+Inferenza & analitica mese per mese (Prop.~1); cumulato con placebo & blocchi di residui del pre & analitica per l'effetto medio (Sez.~5.2), se $\rho_2 \ge 0{,}71$ (v2.15); mese per mese solo con rumore normale \\
 Domande a cui risponde & effetto medio, spostamento della costante & impatto a gennaio 2023, percorso mensile, persistenza & effetto medio sui 36 mesi con intervallo; verifica del controfattuale \\
 Punto debole da noi & $T_1 = 36$; un cambio di regime post-2021 diventa ``effetto'' & effetto mensile rumoroso; $\hat\theta \approx 0$, quindi di fatto PCR & con un solo trattato è quasi una PCR \\
 Corso & PCR (Libro §8.4) & PCR + lasso (Libro §11) & PCA, fattori (Slides 4) \\
@@ -1222,11 +1222,12 @@ Un risultato nullo ben presentato è un buon risultato: dimostra che sappiamo mi
 \nota{\textbf{Attenzione ai test multipli.} Con due serie aumentano le occasioni di trovare un risultato ``significativo'' per caso. Per questo la gerarchia va fissata \emph{prima} delle stime e rispettata nel paper: il risultato principale è quello su \texttt{TOTAL}; un effetto su \texttt{CP111} si presenta come evidenza sul meccanismo, non come ``il'' risultato del progetto. Il turismo del 2023 colpisce proprio i ristoranti: per \texttt{CP111} è la minaccia più seria (Sezione~\ref{sec:minacce}).}
 
 \subsection{Dall'effetto sull'inflazione all'effetto sul livello}\label{sec:livello}
-L'effetto cumulato sul livello dei prezzi da gennaio 2023 al mese $t$ è la somma degli effetti mensili. Tre numeri di sintesi, per \texttt{TOTAL} (e poi per \texttt{CP111}):
+L'effetto cumulato sul livello dei prezzi da gennaio 2023 al mese $t$ è la somma degli effetti mensili. Tre numeri di sintesi, per \texttt{TOTAL}:
 \begin{itemize}
-  \item \emph{impatto a gennaio 2023}: FarmTreat (Bai e Ng come confronto), perché Bai e Wang spalma il salto;
-  \item \emph{effetto cumulato a dicembre 2023} e \emph{a dicembre 2025}: tutti e tre i metodi.
+  \item \emph{impatto a gennaio 2023}: FarmTreat (Bai e Ng come confronto, se $\rho_2 \ge 0{,}71$), perché Bai e Wang spalma il salto;
+  \item \emph{effetto cumulato a dicembre 2023} e \emph{a dicembre 2025}: FarmTreat. \textbf{(v2.15)} Bai e Wang e Bai e Ng non si usano per il cumulato: il loro effetto minimo rilevabile a dicembre 2025 è di 11--12 punti (Tabella~\ref{tab:mde}); servono per l'effetto medio con il suo intervallo.
 \end{itemize}
+Per \texttt{CP111} solo l'impatto, come test secondario (Sezione~\ref{sec:scelte}); il cumulato va in appendice, solo descrittivo.
 Corrispondono agli orizzonti $h = 1, 12, 36$ della CV.
 
 \subsection{Persistenza: gradino o rampa? (v2.12)}\label{sec:persistenza}
@@ -1253,11 +1254,11 @@ Forma dell'effetto & Gen.~2023 & Dic.~2023 & Dic.~2025 & Effetto mese per mese d
 \begin{itemize}
   \item \textbf{FarmTreat --- lo strumento principale.} Dà il percorso mese per mese: si vede se c'è un salto a gennaio (e febbraio) 2023 e se nei mesi successivi l'effetto torna circa a zero (gradino) o resta positivo (rampa). Si riporta il grafico dell'effetto cumulato con le bande dell'inferenza a blocchi.
   \item \textbf{Bai e Wang --- la costante.} La differenza $a(1) - a(0)$ è l'aumento dell'inflazione \emph{media mensile} croata a parità di fattori. Se è positiva e significativa (test $t$ sulla costante), c'è una rampa. Un salto di un solo mese la sposta di poco, perché viene diviso su 36 mesi.
-  \item \textbf{Bai e Ng --- l'effetto medio con intervallo.} L'effetto medio sui 36 mesi con il suo intervallo analitico conferma o smentisce la rampa in modo indipendente dalla regressione post di Bai e Wang.
+  \item \textbf{Bai e Ng --- l'effetto medio con intervallo} (v2.15: se $\rho_2 \ge 0{,}71$; altrimenti in appendice). L'effetto medio sui 36 mesi con il suo intervallo analitico conferma o smentisce la rampa in modo indipendente dalla regressione post di Bai e Wang.
 \end{itemize}
 \noindent\textbf{Lettura congiunta.} Salto a gennaio in FarmTreat, mesi successivi circa zero e costante di Bai e Wang invariata: gradino. Mesi successivi positivi, costante in aumento ed effetto medio di Bai e Ng positivo: rampa.
 
-\paragraph{Il limite da dichiarare.} L'errore sul livello si accumula con l'orizzonte, quindi a dicembre 2025 vediamo solo effetti grandi: circa 2,5 punti con FarmTreat e circa 11 con Bai e Wang su \texttt{TOTAL}; circa 6 punti su \texttt{CP111} (Sezione~\ref{sec:cvris}). Possiamo riconoscere una rampa \textbf{forte}, non una lieve. Frase per il paper: ``non troviamo (o troviamo) evidenza di un aumento persistente dell'inflazione; con questi dati avremmo riconosciuto una rampa di almeno X punti in tre anni''.
+\paragraph{Il limite da dichiarare.} L'errore sul livello si accumula con l'orizzonte, quindi a dicembre 2025 vediamo solo effetti grandi: circa 2,5 punti con FarmTreat su \texttt{TOTAL} (con Bai e Wang e Bai e Ng 11--12 punti: per questo non si usano per il cumulato); su \texttt{CP111} circa 7,5 punti con FarmTreat, e il cumulato di \texttt{CP111} è solo descrittivo (Tabella~\ref{tab:mde}). Possiamo riconoscere una rampa \textbf{forte}, non una lieve. Frase per il paper: ``non troviamo (o troviamo) evidenza di un aumento persistente dell'inflazione; con questi dati avremmo riconosciuto una rampa di almeno X punti in tre anni''.
 
 \nota{\textbf{Attenzione al gradino stagionale.} Le medie stagionali croate del secondo blocco assorbono la crescita media 2013--2022: una rampa misurata qui è un'accelerazione \emph{rispetto alla media croata 2013--2022}, non rispetto a zero. Va detto nel paper.}
 
@@ -1327,7 +1328,7 @@ Bai e Ng con ristima & rel. & rel. & rel. & rel. & rel. & rel. \\
 
 \paragraph{Perché non Cp, AIC, BIC o $R^2$ aggiustato per confrontare i metodi.} Servono a scegliere la dimensione dentro una famiglia, richiedono $p < n$, assumono osservazioni indipendenti e misurano l'adattamento nel campione (Libro §9.4--9.6). Restano \emph{dentro} i metodi: Bai e Ng e Ahn e Horenstein per $k$, il BIC per il lasso.
 
-\nota{\textbf{Cautela.} Le 61 origini non sono 61 informazioni indipendenti: a $h = 36$ coprono meno di tre periodi che non si toccano. Piccole differenze tra metodi (RMSE relativo 0,97) non vanno lette come vittorie; Diebold e Mariano solo se servono.}
+\nota{\textbf{Cautela.} Le 61 origini non sono 61 informazioni indipendenti: a $h = 36$ coprono meno di tre periodi che non si toccano. Piccole differenze tra metodi (RMSE relativo 0,97) non vanno lette come vittorie. \textbf{(v2.15)} I metodi si confrontano solo con l'RMSE della CV, senza test di Diebold e Mariano; come controllo di stabilità si guarda il sottocampione delle origini fino a giugno 2018.}
 
 \subsection{Usi}
 \begin{enumerate}
@@ -1388,7 +1389,7 @@ Serie & Metodo & $k$ & $h=1$ & $h=12$ & $h=36$ & Relativo a $h=1, 12, 36$ \\
 
 \paragraph{Cosa dice la tabella.}
 \begin{enumerate}
-  \item \textbf{L'alta dimensione serve} (la risposta a Barigozzi): per \texttt{TOTAL} con 14 fattori ai gruppi l'errore a 12 e 36 mesi è meno della metà del benchmark (Diebold--Mariano: $p = 0{,}03$ e $0{,}005$); per \texttt{CP111} il guadagno è 14--22\% a 1 e 12 mesi.
+  \item \textbf{L'alta dimensione serve} (la risposta a Barigozzi): per \texttt{TOTAL} con 14 fattori ai gruppi l'errore a 12 e 36 mesi è meno della metà del benchmark; per \texttt{CP111} il guadagno è 14--22\% a 1 e 12 mesi.
   \item \textbf{Il controfattuale di Bai e Wang, con 2 fattori, non batte il benchmark su \texttt{TOTAL} a 12 e 36 mesi.} È coerente con il suo ruolo: Bai e Wang serve per l'effetto sistematico e per l'inferenza, non per avere il controfattuale più preciso. Va detto apertamente nel paper.
   \item \textbf{Con pochi fattori \texttt{TOTAL} è sottostimato} (v2.8 ai gruppi con $k = 3$: errore medio $+0{,}7$ punti a 12 mesi e $+2{,}8$ a 36). Da verificare alle divisioni con $k = 2$: se resta, un effetto positivo di Bai e Wang e Bai e Ng su \texttt{TOTAL} a lungo orizzonte va letto con cautela.
 \end{enumerate}
@@ -1396,24 +1397,35 @@ Serie & Metodo & $k$ & $h=1$ & $h=12$ & $h=36$ & Relativo a $h=1, 12, 36$ \\
 \begin{table}[H]
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccc}
 \toprule
 Serie & Specificazione & Impatto ($h=1$) & Dic.~2023 ($h=12$) & Dic.~2025 ($h=36$) \\
 \midrule
-\texttt{TOTAL} & FarmTreat/PCR, gruppi, $k = 14$ & 0,7 & 1,2 & 2,5 \\
-\texttt{TOTAL} & Bai e Wang / Bai e Ng, divisioni, $k = 2$ & 0,6 & 3,0 & 11,4 \\
-\texttt{CP111} & FarmTreat/PCR, gruppi, $k = 14$ & 0,9 & 2,9 & 5,7 \\
-\texttt{CP111} & Bai e Wang / Bai e Ng, divisioni, $k = 2$ & 0,9 & 3,1 & 6,4 \\
+\texttt{TOTAL} & benchmark OLS & 0,7 & 2,6 & 11,0 \\
+ & FarmTreat, gruppi, $k = 14$ & 0,7 & 1,2 & 2,5 \\
+ & PCR, gruppi, $k = 14$ & 0,7 & 1,2 & 2,5 \\
+ & Bai e Wang pre, divisioni, $k = 2$ & 0,6 & 3,0 & 11,4 \\
+ & Bai e Ng tall-wide, divisioni, $k = 2$ & 0,7 & 3,0 & 12,2 \\
+ & Bai e Ng con ristima & 0,6 & 3,0 & 11,9 \\
+\midrule
+\texttt{CP111} & benchmark OLS & 1,0 & 3,3 & 6,0 \\
+ & FarmTreat, gruppi, $k = 14$ & 0,9 & 3,4 & 7,5 \\
+ & PCR, gruppi, $k = 14$ & 0,9 & 3,5 & 7,6 \\
+ & Bai e Wang pre, divisioni, $k = 2$ & 0,9 & 3,2 & 10,9 \\
+ & Bai e Ng tall-wide, divisioni, $k = 2$ & 0,9 & 3,2 & 16,3 \\
+ & Bai e Ng con ristima & 0,9 & 3,3 & 15,0 \\
 \midrule
 \multicolumn{2}{l}{Riferimento: Eurostat, \texttt{TOTAL}} & 0,04--0,18 & \multicolumn{2}{c}{BCE: $\lesssim 0{,}4$ sull'inflazione annua} \\
 \bottomrule
 \end{tabular}
-\caption{Effetto minimo rilevabile, $2{,}8 \times$ RMSE (punti percentuali sul livello). Per Bai e Ng si usa provvisoriamente l'RMSE della PCR con lo stesso pannello e $k$, a cui ci aspettiamo sia vicino. \texttt{CP111} con la stagionalità della v2.8: da ricalcolare.}
+\caption{v2.15: effetto minimo rilevabile, $2{,}8 \times$ RMSE della CV della Fase 2 (punti percentuali sul livello; potenza 80\%, test al 5\%), versione standardizzata. Ogni metodo con il proprio RMSE, Bai e Ng compreso, su tutte le 61 origini (sul sottocampione fino a giugno 2018 cambia anche il periodo: solo come nota, \texttt{output/fase2\_cv/tabelle/mde.csv}). \texttt{CP111} con la stagionalità a due blocchi e senza le finestre che contengono gennaio 2017. Versione non standardizzata in appendice.}
+\label{tab:mde}
 \end{table}
 
 \paragraph{Placebo di gennaio (descrittivo).} Trattando come ``finto euro'' ogni gennaio 2015--2022, l'errore all'impatto ha RMSE 0,20--0,21 per \texttt{CP111} e 0,24--0,39 per \texttt{TOTAL}. Con 7--8 placebo il p-value minimo è 1/8 o 1/9.
 
-\subsection{Scelte fissate prima delle stime (aggiornate v2.13)}\label{sec:scelte}
+\subsection{Scelte fissate prima delle stime (aggiornate v2.15)}\label{sec:scelte}
 
 \begin{table}[H]
 \centering
@@ -1423,21 +1435,23 @@ Serie & Specificazione & Impatto ($h=1$) & Dic.~2023 ($h=12$) & Dic.~2025 ($h=36
 Scelta & Motivo & Effetto sulla stima \\
 \midrule
 Stagionalità croata a due blocchi (2005--12, 2013--22), \texttt{TOTAL} e \texttt{CP111} (v2.11) & test $F$ e CV nel pre; ingresso nell'UE nel 2013 & incerto \\
-Niente gradino per \texttt{CP111} (v2.11) & assorbito dalle medie a blocchi & la CV lo sfavorisce (v2.14, Tabella~\ref{tab:cv-cp111}): da rivedere nello step 2.7 \\
+Niente gradino per \texttt{CP111} (v2.11; confermato il 28 ottobre 2026, v2.15) & coerenza con \texttt{TOTAL} e con la regola della v2.12 (nessuna scelta guardando \texttt{CP111}) & CV di \texttt{CP111} più debole a 12 e 36 mesi (Tabella~\ref{tab:cv-cp111}); quasi uguale a $h = 1$ \\
 Gennaio 2017 escluso, \texttt{CP111} & aumento IVA documentato & impatto $+0{,}1$ circa \\
 Standardizzato come principale; non standardizzato come confronto (v2.11) & varianze molto diverse (abbigliamento); richiesta del prof & --- \\
 Opzione B: gruppi per PCR/FarmTreat, divisioni per Bai e Wang e Bai e Ng (v2.11) & ipotesi dei paper; CV & --- \\
-$k = 14$ (PCR/FarmTreat) & regola della CV & --- \\
+$k = 14$ (standardizzato), $k = 21$ (non standardizzato) per PCR e FarmTreat; griglia $k = 1, \dots, 40$ (v2.15) & regola della CV, separata nelle due versioni & --- \\
 $k = 2$ (Bai e Wang, Bai e Ng) & Bai e Ng alle divisioni; tetto $k \le 5$ & possibile sottostima di \texttt{TOTAL} a lungo orizzonte \\
 Lasso con BIC & come nel paper & di fatto $\hat\theta = 0$ \\
 \texttt{TOTAL} domanda principale, \texttt{CP111} secondaria ``leggera'' (v2.12) & interesse della domanda; \texttt{CP111} per il meccanismo & --- \\
-Test principali su \texttt{TOTAL}; su \texttt{CP111} gli stessi, come evidenza secondaria (v2.12) & gerarchia fissata prima, contro i test multipli & --- \\
+Test principali su \texttt{TOTAL} (v2.12); su \texttt{CP111} solo il test secondario all'impatto (v2.15) & gerarchia fissata prima, contro i test multipli & --- \\
 $k$ scelto sul solo \texttt{TOTAL} (v2.12) & la domanda principale decide; \texttt{CP111} non entra in nessuna scelta & --- \\
 Post fino a dicembre 2025, \textbf{senza estensione} a settembre 2026 (v2.13) & anni interi; H3 & --- \\
-Se i metodi divergono, più peso a FarmTreat e Bai e Ng (v2.11) & stesso bersaglio, non dipendono dai 36 mesi post & --- \\
+Se i metodi divergono, più peso a FarmTreat e Bai e Ng (v2.11; Bai e Ng solo se $\rho_2 \ge 0{,}71$, v2.15) & stesso bersaglio, non dipendono dai 36 mesi post & --- \\
+Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ ($\rho_2^2 \ge 0{,}5$), calcolato prima di ogni stima sulla Croazia; altrimenti in appendice, e l'effetto medio con Bai e Wang e FarmTreat (v2.15) & rotazione tall-wide affidabile (Assunzione C); regola decisionale prudente, non un test & --- \\
 \bottomrule
 \end{tabularx}
-\caption{Scelte e direzione in cui spostano la stima. Approvate dal gruppo con la v2.12 (v2.13 per il post): da copiare in \texttt{docs/scelte\_cv.md} con la data, insieme al $k$ confermato dalla CV della Fase 2.}
+\caption{Scelte e direzione in cui spostano la stima. Approvate dal gruppo con la v2.12 (v2.13 per il post) e il 28 ottobre 2026 (v2.15, prima di qualsiasi stima della Fase 3); elenco completo e motivazioni in \texttt{docs/scelte\_cv.md}.}
+\label{tab:scelte}
 \end{table}
 
 %=====================================================================
@@ -1474,7 +1488,7 @@ Livello \emph{classi}; Norvegia e Svizzera; COVID e valori estremi (o fattore Co
 \begin{enumerate}
   \item \textbf{Bai e Wang attribuiscono all'euro ogni cambiamento della Croazia dopo il 2023.} Qualunque break della costante o dei caricamenti croati a gennaio 2023 viene letto come effetto dell'euro. Nel 2022--2023 c'è lo shock energetico, la Croazia aveva tetti ai prezzi, e secondo Ahn e Luciani (2024) dal 2021 la struttura comune dell'inflazione è cambiata (più comunanza, caricamenti diversi): un $\Delta\lambda$ dovuto al regime europeo diventerebbe un ``effetto dell'euro''. Le diagnostiche della Fase 1b mostrano lo stesso segnale nei controlli europei (rapporto tra i primi due autovalori in netto aumento dal 2022). \emph{Risposta:} scomposizione dell'effetto, versione con solo la costante, placebo di gennaio 2021, e \textbf{confronto con Bai e Ng}, che usa lo stesso pannello senza regressione post.
   \item \textbf{La regressione post ha solo 36 mesi.} Con $k = 2$ alle divisioni sono 3 coefficienti su 36 mesi: molto meglio dei $k = 14$ della CV. Il post non si estende (v2.13): la protezione è la versione con il solo cambio di costante (un parametro post) e il confronto con FarmTreat e Bai e Ng, che non stimano nulla sul post.
-  \item \textbf{L'inferenza con i placebo tra paesi è grossolana} (p-value minimo 0,04). \emph{Risposta:} placebo normalizzati; dichiarare la bassa potenza; l'intervallo analitico di Bai e Ng per l'effetto medio è un secondo strumento indipendente dai placebo.
+  \item \textbf{L'inferenza con i placebo tra paesi è grossolana} (p-value minimo 0,04). \emph{Risposta:} placebo normalizzati; dichiarare la bassa potenza; l'intervallo analitico di Bai e Ng per l'effetto medio è un secondo strumento indipendente dai placebo, se $\rho_2 \ge 0{,}71$ (v2.15, Tabella~\ref{tab:scelte}).
 \end{enumerate}
 
 \subsection{Problemi noti o minori}
@@ -1503,9 +1517,9 @@ Anticipazione & doppia esposizione dei prezzi da settembre 2022 & pre che finisc
 \paragraph{Test principali (v2.12, approvati).} Fissati prima delle stime, \textbf{su \texttt{TOTAL}}:
 \begin{enumerate}
   \item \textbf{Impatto a gennaio 2023} (FarmTreat): effetto minimo rilevabile circa 0,7 punti. Risponde a ``c'è stato un salto?''.
-  \item \textbf{Effetto medio sui 36 mesi}: Bai e Wang ($\tau^*$, con il test $t$ sulla costante) e Bai e Ng ($\tau$ medio, con il suo intervallo analitico). Risponde a ``c'è stata inflazione più alta e persistente?'' (Sezione~\ref{sec:persistenza}), non è una seconda prova dello stesso salto.
+  \item \textbf{Effetto medio sui 36 mesi}: Bai e Wang ($\tau^*$, con il test $t$ sulla costante) e Bai e Ng ($\tau$ medio, con il suo intervallo analitico; \textbf{v2.15:} solo se $\rho_2 \ge 0{,}71$, Tabella~\ref{tab:scelte}). Risponde a ``c'è stata inflazione più alta e persistente?'' (Sezione~\ref{sec:persistenza}), non è una seconda prova dello stesso salto.
 \end{enumerate}
-\textbf{Su \texttt{CP111}} si calcolano gli stessi due numeri (impatto: effetto minimo rilevabile circa 0,9 punti; effetto medio: circa 6,4 punti sul livello a fine 2025, cioè circa 0,18 punti al mese) e si presentano come \textbf{evidenza secondaria sul meccanismo}. Gli intervalli mese per mese e gli effetti cumulati sono descrittivi.
+\textbf{Su \texttt{CP111} (v2.15, deciso il 28 ottobre 2026): solo un test secondario all'impatto}, come evidenza secondaria sul meccanismo. Controfattuale FarmTreat ($k = 14$, versione standardizzata); effetto a gennaio 2023 = osservato meno previsto; significatività con $t$ = effetto / RMSE a $h = 1$ della CV di \texttt{CP111} (soglia 1,96, cioè circa 0,65 punti) e con il p-value empirico $(1 + \#\{|e| \ge |\text{effetto}|\})/61$ sui 60 errori della CV; robustezza con il benchmark OLS e Bai e Wang. Effetto minimo rilevabile circa 0,9 punti. Il cumulato a 12 e 36 mesi va in appendice, solo descrittivo; l'effetto medio di \texttt{CP111} non è un test. Dettagli in \texttt{docs/scelte\_cv.md}, sezione 4.
 
 \nota{\textbf{Cosa cambia rispetto alla v2.8.} Prima i test principali erano su \texttt{CP111}, scelto perché è la serie dove il metodo ha più potenza rispetto all'effetto plausibile. Il gruppo ha deciso di dare priorità alla domanda su \texttt{TOTAL}: è più rilevante, ma il test ha poca potenza rispetto alle stime ufficiali. È una scelta legittima, purché sia fatta \emph{prima} di vedere le stime e il risultato si presenti come nella Sezione~\ref{sec:esiti}.}
 
@@ -1563,14 +1577,14 @@ Risultati: grafico del percorso mensile di FarmTreat con l'effetto cumulato; tab
 \texttt{CP111}: un paragrafo e una riga in più nella tabella dei risultati & grafico del percorso di \texttt{CP111} \\
 Placebo tra paesi: un grafico & placebo nel tempo \\
 Robustezza: una frase con il rimando & \textbf{una sola tabella} con tutte le robustezze (righe) e i tre numeri di sintesi (colonne) \\
-Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio & confronto tall-wide, con e senza ristima, a proiezione \\
+Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\rho_2 \ge 0{,}71$ (v2.15) & confronto tall-wide, con e senza ristima, a proiezione; Bai e Ng intero se $\rho_2 < 0{,}71$ \\
 \bottomrule
 \end{tabularx}
 \caption{Divisione tra testo e appendice.}
 \label{tab:paper}
 \end{table}
 
-\nota{\textbf{Bai e Ng in poco spazio.} Con una sola serie trattata darà quasi gli stessi numeri della PCR. Nel testo serve per due cose: l'intervallo analitico dell'effetto medio e il ponte tra Bai e Wang e FarmTreat (Sezione~\ref{sec:confronto3}). Il resto va in appendice.}
+\nota{\textbf{Bai e Ng in poco spazio.} Con una sola serie trattata darà quasi gli stessi numeri della PCR. Nel testo serve per due cose: l'intervallo analitico dell'effetto medio e il ponte tra Bai e Wang e FarmTreat (Sezione~\ref{sec:confronto3}). Il resto va in appendice. \textbf{(v2.15)} Tutto questo vale solo se $\rho_2 \ge 0{,}71$ (Tabella~\ref{tab:scelte}); altrimenti Bai e Ng va in appendice.}
 
 %=====================================================================
 \section{Piano di lavoro}

@@ -205,8 +205,8 @@
 
 <h3>2.5 Scegliere il numero di fattori</h3>
 <ul>
-<li><b>Cosa si fa:</b> per PCR e FarmTreat si sceglie il k con l’RMSE più basso di <b>TOTAL a h = 12</b> (nella v2.8 era 14: controllare che resti 14). Lo stesso k si usa per CP111.</li>
-<li><b>Da sapere:</b> nella versione standardizzata il minimo resta k = 14; in quella non standardizzata è k = 20, il massimo della griglia (valutare se allargarla).</li>
+<li><b>Cosa si fa:</b> per PCR e FarmTreat si sceglie il k con l’RMSE più basso di <b>TOTAL a h = 12</b>, separatamente nella versione standardizzata e in quella non standardizzata. Lo stesso k si usa per CP111.</li>
+<li><b>Da sapere:</b> risultato: <b>k = 14</b> nella versione standardizzata (come nella v2.8) e <b>k = 21</b> in quella non standardizzata, dopo aver allargato la griglia da 20 a 40 (PR #17).</li>
 <li><b>Stato:</b> <span class="todo">DA FARE</span> (Silvia).</li>
 </ul>
 
@@ -226,7 +226,7 @@
 </ul>
 
 <h2 class="fase">Fase 3 – Stime principali</h2>
-<p><b>A cosa serve:</b> stimare l’effetto vero dell’euro. Prima su <b>TOTAL</b>, poi su <b>CP111</b> con gli stessi script, usando i file <b>destag</b>. Dettagli: Sez. 9.</p>
+<p><b>A cosa serve:</b> stimare l’effetto vero dell’euro, usando i file <b>destag</b>. Su <b>TOTAL</b> l’analisi completa (percorso mensile, cumulato, effetto medio); su <b>CP111</b> solo il test secondario all’impatto (gennaio 2023). Dettagli: Sez. 9 e <b>docs/scelte_cv.md</b>.</p>
 
 <h3>3.1 Bai e Wang (metodo principale; divisioni, k = 2)</h3>
 <ol>
