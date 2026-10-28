@@ -31,7 +31,7 @@
   \item \textbf{Regola per Bai e Ng nella Fase 3:} prima di ogni stima sulla Croazia si calcola $\rho_2$; Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ (Sezione~\ref{sec:rho2}).
   \item \textbf{$k = 14$ (standardizzato) e $k = 21$ (non standardizzato)} per PCR e FarmTreat, griglia allargata a 40 (PR \#17; Sezione~\ref{sec:cvris}).
   \item \textbf{Stagionalità di \texttt{CP111}: due blocchi} (deciso il 28 ottobre), per coerenza con \texttt{TOTAL} e con la regola della v2.12; il confronto con le altre stagionalità resta in appendice (Sezione~\ref{sec:trasf}).
-  \item \textbf{\texttt{CP111}: solo un test secondario all'impatto} (gennaio 2023), con la lettura dei risultati fissata prima (Sezione~\ref{sec:esiti}); il cumulato è descrittivo.
+  \item \textbf{\texttt{CP111}: solo un test secondario all'impatto} (gennaio 2023), con la lettura dei risultati fissata prima (Sezione~\ref{sec:esiti}); il cumulato è descrittivo. \textbf{L'impatto di \texttt{TOTAL} si testa nello stesso modo} ($t$ e p-value empirico; soglia circa 0,47 punti).
   \item \textbf{Risultati della CV della Fase 2} (Sezione~\ref{sec:cvris}) e \textbf{nuovo effetto minimo rilevabile} (Tabella~\ref{tab:mde}); Bai e Wang e Bai e Ng non si usano per il cumulato a dicembre 2025.
   \item \textbf{Tolto Diebold--Mariano:} i metodi si confrontano solo con l'RMSE della CV, con il sottocampione fino a giugno 2018 come controllo di stabilità.
 \end{enumerate}}
@@ -1231,10 +1231,23 @@ Synthetic control & 1 & 2 & 3 & 3 & --- \\
 \subsection{Esiti croati: indice totale (principale) e ristoranti e bar (secondaria)}\label{sec:esiti}
 
 \paragraph{1. \texttt{TOTAL}: la domanda principale.} È l'effetto dell'euro sul livello generale dei prezzi, quello che interessa a chi legge. Tutte le scelte (CV, $k$, test principali) si fanno su \texttt{TOTAL}. \textbf{Cosa aspettarsi:} l'effetto minimo rilevabile all'impatto è circa 0,7 punti, le stime ufficiali sono 0,04--0,18 punti (Eurostat). Il risultato più probabile è quindi ``non significativo''.
+
+\textbf{Il test dell'impatto di \texttt{TOTAL} (v2.15, deciso il 28 ottobre 2026): esattamente come quello di \texttt{CP111}}, per coerenza.
+\begin{enumerate}
+  \item \textbf{controfattuale:} FarmTreat, $k = 14$, versione standardizzata, stimato fino a dicembre 2022;
+  \item \textbf{effetto} = osservato meno previsto a gennaio 2023, in punti sul livello dei prezzi;
+  \item \textbf{significatività}, in due modi: $t$ = effetto / RMSE a $h = 1$ della CV di \texttt{TOTAL} (0,239), soglia $|t| \ge 1{,}96$; e il \textbf{p-value empirico} a due code $p = (1 + \#\{|e| \ge |\text{effetto}|\})/62$, sui 61 errori della CV a $h = 1$, contando l'effetto vero come uno dei 62 casi (minimo $1/62 \approx 0{,}016$; il più grande dei 61 errori è 0,54 punti);
+  \item \textbf{robustezza:} lo stesso test con il benchmark OLS e con Bai e Wang, ciascuno con i propri errori della CV.
+\end{enumerate}
+\textbf{Come si legge (fissato prima delle stime).}
 \begin{itemize}
-  \item \textbf{Frase giusta:} ``con questi dati un effetto dell'ordine di quelli stimati da Eurostat non si distingue dal rumore; il nostro intervallo li contiene ed esclude effetti dell'ordine di 0,7 punti o più all'impatto, che avremmo visto con buona probabilità''.
+  \item \textbf{Circa 0,47 punti} (FarmTreat; 0,51 con il benchmark, 0,46 con Bai e Wang) è la \textbf{soglia di significatività sull'effetto stimato} ($|t| \ge 1{,}96$). \textbf{0,7 punti} è l'\textbf{effetto minimo rilevabile} (potenza 80\%): riguarda l'effetto \emph{vero}, non è una soglia sul risultato.
+  \item \textbf{Significativo e positivo:} ``aumento significativo del livello dei prezzi all'impatto''.
+  \item \textbf{Significativo e negativo:} ``diminuzione significativa del livello dei prezzi all'impatto'', da discutere come risultato inatteso, considerando prima altre spiegazioni (tetti ai prezzi, altri shock croati di gennaio 2023, problemi di misura).
+  \item \textbf{Non significativo} (il caso più probabile): ``escludiamo effetti dell'ordine di 0,7 punti o più all'impatto, che avremmo visto con buona probabilità; effetti più piccoli, come le stime Eurostat (0,04--0,18), restano compatibili con i dati''.
   \item \textbf{Frase sbagliata:} ``l'euro non ha avuto effetto sui prezzi''. Assenza di evidenza non è evidenza di assenza.
 \end{itemize}
+\textbf{Ruolo delle altre inferenze su \texttt{TOTAL}.} Il test principale sull'impatto è questo. L'inferenza a blocchi di FarmTreat resta per il percorso mensile e il cumulato; Bai e Wang e Bai e Ng (se $\rho_2 \ge 0{,}71$) danno l'effetto medio sui 36 mesi con il suo intervallo.
 Un risultato nullo ben presentato è un buon risultato: dimostra che sappiamo misurare quanto il nostro metodo può vedere.
 
 \paragraph{2. \texttt{CP111}: test secondario all'impatto (v2.15).} Ristoranti e bar, per il meccanismo dell'arrotondamento: prezzi unitari bassi, esposti nei menu, arrotondati dopo la conversione da kune a euro (Hobijn, Ravenna e Tambalotti, 2006, per il 2002). Perché vale la pena tenerla:
@@ -1519,7 +1532,7 @@ $k = 14$ (standardizzato), $k = 21$ (non standardizzato) per PCR e FarmTreat; gr
 $k = 2$ (Bai e Wang, Bai e Ng) & Bai e Ng alle divisioni; tetto $k \le 5$ & possibile sottostima di \texttt{TOTAL} a lungo orizzonte \\
 Lasso con BIC & come nel paper & di fatto $\hat\theta = 0$ \\
 \texttt{TOTAL} domanda principale, \texttt{CP111} secondaria ``leggera'' (v2.12) & interesse della domanda; \texttt{CP111} per il meccanismo & --- \\
-Test principali su \texttt{TOTAL} (v2.12); su \texttt{CP111} solo il test secondario all'impatto (v2.15) & gerarchia fissata prima, contro i test multipli & --- \\
+Test principali su \texttt{TOTAL} (v2.12), con l'impatto testato come quello di \texttt{CP111} ($t$ e p-value empirico, v2.15); su \texttt{CP111} solo il test secondario all'impatto (v2.15) & gerarchia fissata prima, contro i test multipli; coerenza tra le due serie & --- \\
 $k$ scelto sul solo \texttt{TOTAL} (v2.12) & la domanda principale decide; \texttt{CP111} non entra in nessuna scelta & --- \\
 Post fino a dicembre 2025, \textbf{senza estensione} a settembre 2026 (v2.13) & anni interi; H3 & --- \\
 Se i metodi divergono, più peso a FarmTreat e Bai e Ng (v2.11; Bai e Ng solo se $\rho_2 \ge 0{,}71$, v2.15) & stesso bersaglio, non dipendono dai 36 mesi post & --- \\
@@ -1593,7 +1606,7 @@ Anticipazione & doppia esposizione dei prezzi da settembre 2022 & pre che finisc
 
 \paragraph{Test principali (v2.12, approvati).} Fissati prima delle stime, \textbf{su \texttt{TOTAL}}:
 \begin{enumerate}
-  \item \textbf{Impatto a gennaio 2023} (FarmTreat): effetto minimo rilevabile circa 0,7 punti. Risponde a ``c'è stato un salto?''.
+  \item \textbf{Impatto a gennaio 2023} (FarmTreat): effetto minimo rilevabile circa 0,7 punti. Risponde a ``c'è stato un salto?''. \textbf{v2.15:} si testa come l'impatto di \texttt{CP111}: $t$ = effetto / RMSE a $h = 1$ della CV (soglia 1,96, cioè circa 0,47 punti) e p-value empirico $(1 + \#\{|e| \ge |\text{effetto}|\})/62$ sui 61 errori della CV; robustezza con benchmark OLS e Bai e Wang; lettura fissata nella Sezione~\ref{sec:esiti}. L'inferenza a blocchi di FarmTreat resta per il percorso mensile e il cumulato.
   \item \textbf{Effetto medio sui 36 mesi}: Bai e Wang ($\tau^*$, con il test $t$ sulla costante) e Bai e Ng ($\tau$ medio, con il suo intervallo analitico; \textbf{v2.15:} solo se $\rho_2 \ge 0{,}71$, Tabella~\ref{tab:scelte}). Risponde a ``c'è stata inflazione più alta e persistente?'' (Sezione~\ref{sec:persistenza}), non è una seconda prova dello stesso salto.
 \end{enumerate}
 \textbf{Su \texttt{CP111} (v2.15, deciso il 28 ottobre 2026): solo un test secondario all'impatto}, come evidenza secondaria sul meccanismo. Controfattuale FarmTreat ($k = 14$, versione standardizzata); effetto a gennaio 2023 = osservato meno previsto; significatività con $t$ = effetto / RMSE a $h = 1$ della CV di \texttt{CP111} (soglia 1,96, cioè circa 0,65 punti) e con il p-value empirico $(1 + \#\{|e| \ge |\text{effetto}|\})/61$ sui 60 errori della CV; robustezza con il benchmark OLS e Bai e Wang. Effetto minimo rilevabile circa 0,9 punti. Il cumulato a 12 e 36 mesi va in appendice, solo descrittivo; l'effetto medio di \texttt{CP111} non è un test. Dettagli in \texttt{docs/scelte\_cv.md}, sezione 4.
