@@ -14,7 +14,8 @@ Output in `output/fase2_cv/tabelle/`:
 | `mde_std.tex`, `mde_nostd.tex` | tabelle LaTeX nel formato della Tabella 27 del memorandum v2.14 (std nel testo, nostd in appendice) |
 | `lasso_serie_std.tex` | serie selezionate, versione std |
 
-I `.tex` sono compilati con il preambolo del memorandum: nessun errore e nessuna riga troppo larga.
+I `.tex` sono compilati con il preambolo del memorandum: nessun errore e nessuna riga troppo larga
+(`lasso_serie_std.tex` usa anche il pacchetto `array`, già caricato da `tabularx`).
 
 | # | Controllo | Esito |
 |---|---|---|
@@ -22,9 +23,8 @@ I `.tex` sono compilati con il preambolo del memorandum: nessun errore e nessuna
 | 2 | 72 righe dell'effetto minimo rilevabile su tutte le origini; nel sottocampione 43 origini per `TOTAL`, 42 / 31 / 18 per `CP111` | **OK** |
 | 3 | Dove il lasso non seleziona nulla, FarmTreat coincide con la PCR | **OK** (differenza < 10⁻¹⁰) |
 
-**Nomi delle serie.** Paese + gruppo ECOICOP v2 (COICOP 2018), con la traduzione in italiano scritta da
-noi nello script (le etichette ufficiali Eurostat non si potevano scaricare da qui): **da verificare con
-le etichette ufficiali** prima di usarle nel paper.
+**Nomi delle serie.** Paese + gruppo ECOICOP v2 (COICOP 2018, base 2025 = 100, dataset `prc_hicp_minr`):
+nome ufficiale inglese, con l'italiano tra parentesi (verificati il 28 ottobre 2026).
 
 ## 1. Lasso di FarmTreat
 
@@ -43,20 +43,20 @@ Serie selezionate, versione std:
 
 | Serie croata | Serie selezionata | Origini (su 61) |
 |---|---|---|
-| `TOTAL` | `ES_CP073` (Spagna, servizi di trasporto passeggeri) | 19 |
-| | `DE_CP074` (Germania, servizi di trasporto merci) | 3 |
-| | `CY_CP072` (Cipro, esercizio dei mezzi di trasporto personali) | 2 |
-| `CP111` | `EL_CP097` (Grecia, giornali, libri e cancelleria) | 17 |
-| | `BE_CP055` (Belgio, utensili e attrezzature per casa e giardino) | 14 |
-| | `EL_CP074` (Grecia, servizi di trasporto merci) | 14 |
-| | `HU_CP096` (Ungheria, servizi culturali) | 12 |
-| | `SK_CP071` (Slovacchia, acquisto di mezzi di trasporto) | 10 |
-| | `LT_CP101` (Lituania, istruzione prescolastica e primaria) | 7 |
-| | `HU_CP023` (Ungheria, tabacchi) | 6 |
-| | `EL_CP133` (Grecia, protezione sociale) | 4 |
+| `TOTAL` | `ES_CP073` Spagna, Passenger transport services (servizi di trasporto passeggeri) | 19 |
+| | `DE_CP074` Germania, Transport services of goods (servizi di trasporto merci) | 3 |
+| | `CY_CP072` Cipro, Operation of personal transport equipment (esercizio dei mezzi di trasporto personali) | 2 |
+| `CP111` | `EL_CP097` Grecia, Newspapers, books and stationery (giornali, libri e cancelleria) | 17 |
+| | `BE_CP055` Belgio, Tools and equipment for house and garden (utensili e attrezzature per casa e giardino) | 14 |
+| | `EL_CP074` Grecia, Transport services of goods (servizi di trasporto merci) | 14 |
+| | `HU_CP096` Ungheria, Cultural services (servizi culturali) | 12 |
+| | `SK_CP071` Slovacchia, Purchase of vehicles (acquisto di mezzi di trasporto) | 10 |
+| | `LT_CP101` Lituania, Early childhood and primary education (istruzione prescolare e primaria) | 7 |
+| | `HU_CP023` Ungheria, Tobacco (tabacco) | 6 |
+| | `EL_CP133` Grecia, Social protection (protezione sociale) | 4 |
 
-Versione nostd, `CP111`: `LV_CP074` (Lettonia, servizi di trasporto merci) e `LV_CP139` (Lettonia, altri
-servizi), insieme, in 9 origini.
+Versione nostd, `CP111`: `LV_CP074` Lettonia, Transport services of goods (servizi di trasporto merci) e
+`LV_CP139` Lettonia, Other services (altri servizi), insieme, in 9 origini.
 
 **Lettura.** Come atteso dal report dello script 07: per `TOTAL` (std) il lasso seleziona quasi sempre
 `ES_CP073`, in 20 origini su 61, e sposta la previsione di meno di 0,01 punti al mese. Per `CP111` seleziona
@@ -151,7 +151,7 @@ effetto persistente della dimensione di Eurostat resterebbe sotto la soglia. Con
 (10–12 punti) il cumulato a tre anni è quasi inutilizzabile come test: il loro ruolo è l'effetto medio con
 il suo intervallo, non il cumulato.
 
-**`CP111` (ristoranti e bar).**
+**`CP111` (Food and beverage serving services: ristoranti, bar, caffè e mense).**
 - All'impatto l'effetto minimo rilevabile è circa **0,9–1,0 punti in un solo mese**. Se l'arrotondamento
   dei prezzi nei menu ha prodotto a gennaio 2023 un salto di qualche punto, il test lo vede. È l'unico
   caso in cui un effetto plausibile può superare la soglia. Quanto fossero grandi i salti dei ristoranti
