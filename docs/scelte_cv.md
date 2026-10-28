@@ -1,9 +1,10 @@
 # Scelte della cross-validation (Fase 2, step 2.7)
 
-**Data:** 25 ottobre 2026
-**Stato: BOZZA – da approvare in gruppo.** Una scelta è aperta: la stagionalità di `CP111`
-(sezione 3). Tutto il resto riprende la Tabella 28 del memorandum v2.14 (scelte approvate con la v2.12
-e la v2.13), aggiornata con i risultati della Fase 2.
+**Data:** 28 ottobre 2026
+**Stato: approvate dal gruppo il 28 ottobre 2026, prima di guardare qualsiasi stima della Fase 3.**
+(Bozza del 25 ottobre, PR #19.) Riprende la Tabella 28 del memorandum v2.14 (scelte approvate con la
+v2.12 e la v2.13), aggiornata con i risultati della Fase 2 e con le decisioni del 28 ottobre: stagionalità
+di `CP111` (sezione 3), regola per Bai e Ng nella Fase 3 (sezione 2), nuovo ruolo di `CP111` (sezione 4).
 
 Riferimenti: script in `R/fase2_cv/` (07–12), report in `docs/fase2_cv/`, tabelle in
 `output/fase2_cv/tabelle/`. Numeri sul livello dei prezzi, in punti percentuali; versione standardizzata
@@ -12,14 +13,14 @@ salvo dove indicato.
 ## 1. Scelte
 
 Stato: **invariata** = come nella Tabella 28; **aggiornata** = stessa scelta, con i numeri della Fase 2;
-**nuova** = nata nella Fase 2; **DA DECIDERE** = aperta.
+**nuova** = nata nella Fase 2; **decisa il 28/10** = decisa dal gruppo il 28 ottobre 2026.
 
 ### Dati e trasformazioni
 
 | Scelta | Motivo | Stato | Dove |
 |---|---|---|---|
 | Stagionalità croata di `TOTAL` a due blocchi (2005–12, 2013–22) | test F (6,07 al netto dei fattori, massimo nel 2013) e CV; ingresso nell'UE nel 2013 | invariata | memorandum Sez. "Trasformazioni e stagionalità" |
-| **Stagionalità di `CP111`** (due blocchi, oppure un set + gradino 2013) | vedi sezione 3 | **DA DECIDERE IN GRUPPO** | `12_stagionalita_cp111.R` |
+| **Stagionalità di `CP111` a due blocchi (opzione A)**, senza gradino | restiamo coerenti con `TOTAL` e con la regola approvata nella v2.12 ("nessuna scelta presa guardando `CP111`") | **decisa il 28/10** | sezione 3 |
 | Gennaio 2017 di `CP111` (IVA sulla ristorazione dal 13% al 25%) escluso dalle medie stagionali; impulso nella regressione, cella mancante in Bai e Ng | aumento IVA documentato | invariata (Bai e Ng: nuova) | `07_cv_previsioni.R` |
 | Standardizzato come principale; non standardizzato come confronto | varianze molto diverse tra serie; richiesta del prof | invariata | — |
 | Opzione B: gruppi per PCR e FarmTreat, divisioni per Bai e Wang e Bai e Ng | ipotesi dei paper; CV | invariata | — |
@@ -32,6 +33,7 @@ Stato: **invariata** = come nella Tabella 28; **aggiornata** = stessa scelta, co
 | k scelto sul solo `TOTAL`; `CP111` usa lo stesso k | la domanda principale decide | invariata | — |
 | Robustezze: FarmTreat con k = 13 e 15 (std; in nostd 20 e 22) | numero di fattori ± 1 | aggiornata | `scelta_k.csv` |
 | Bai e Wang e Bai e Ng: k = 2 alle divisioni | fissato nella Fase 1 (criterio di Bai e Ng; tetto k ≤ 5) | invariata | Fase 1 |
+| Bai e Ng con k = 1: robustezza se la regola della sezione 2 non è soddisfatta | sezione 2 | **decisa il 28/10** | — |
 
 Da sapere: in std k = 14 è un minimo stretto (k = 13: +20%, k = 15: +7% di RMSE a 12 mesi), ma tutta la
 zona tra 14 e 22 batte nettamente il benchmark; in nostd la curva è piatta (k tra 10 e 26 entro il 5%).
@@ -44,8 +46,10 @@ zona tra 14 e 22 batte nettamente il benchmark; in nostd la curva è piatta (k t
 | Gennaio 2017 di `CP111` come cella mancante (fuori dal blocco wide, riempito nella ristima) | equivale all'impulso degli altri metodi | nuova | idem |
 | Costante corretta perché il residuo croato nel pre abbia media zero | come l'intercetta di Bai e Wang | nuova | idem |
 | Tall-wide con e senza ristima, entrambi nella CV | memorandum Sez. 9.4 | invariata | — |
+| **Regola per la Fase 3: Bai e Ng (k = 2) nel testo solo se ρ₂ ≥ 0,71** | sezione 2 | **decisa il 28/10** | — |
 | **Effetto minimo rilevabile di Bai e Ng: versione principale con l'RMSE su tutte le 61 origini.** Quella sulle origini fino a giugno 2018 solo come nota: il sottocampione cambia anche il periodo (anche il benchmark cambia), non solo la condizione sui fattori | — | nuova | `11_lasso_mde.R`, `controlli_11_lasso_mde.md` |
 | **Bai e Wang e Bai e Ng si usano per l'effetto medio con il suo intervallo, non per il cumulato a dicembre 2025** | effetto minimo rilevabile del cumulato a 36 mesi di 10–12 punti per `TOTAL` | nuova | idem |
+| Gradino 2013 in Bai e Ng (primo passo come in Bai e Wang, proposto per il confronto delle stagionalità) | serviva solo con l'opzione B | **non applicato** | `12_stagionalita_cp111.R` (solo documentazione) |
 
 Risultato della CV: Bai e Ng coincide con Bai e Wang fino alle origini di giugno 2018; dopo, il secondo
 fattore del blocco tall (inflazione 2021–2022) non esiste nel blocco wide e la previsione a 36 mesi
@@ -62,92 +66,120 @@ peggiora (`controlli_07_cv_previsioni.md`, sezione Bai e Ng).
 
 | Scelta | Motivo | Stato |
 |---|---|---|
-| `TOTAL` domanda principale, `CP111` secondaria "leggera" | interesse della domanda; `CP111` per il meccanismo | invariata |
-| Test principali su `TOTAL`: impatto a gennaio 2023 (FarmTreat; effetto minimo rilevabile 0,7 punti) ed effetto medio sui 36 mesi (Bai e Wang, Bai e Ng); su `CP111` gli stessi, come evidenza secondaria | gerarchia fissata prima, contro i test multipli | invariata (numeri: `controlli_11_lasso_mde.md`) |
+| `TOTAL` domanda principale, con l'analisi completa: percorso mensile, cumulato, effetto medio | interesse della domanda | invariata |
+| Test principali su `TOTAL`: impatto a gennaio 2023 (FarmTreat; effetto minimo rilevabile 0,7 punti) ed effetto medio sui 36 mesi (Bai e Wang; Bai e Ng secondo la regola della sezione 2) | gerarchia fissata prima, contro i test multipli | invariata (Bai e Ng: decisa il 28/10) |
+| **`CP111`: test secondario all'impatto** (gennaio 2023, h = 1); cumulato a 12 e 36 mesi solo descrittivo, in appendice | sezione 4 | **decisa il 28/10** (sostituisce "su `CP111` gli stessi test, come evidenza secondaria") |
 | Post fino a dicembre 2025, senza estensione | anni interi; H3 | invariata |
-| Se i metodi divergono, più peso a FarmTreat e Bai e Ng | stesso bersaglio, non dipendono dai 36 mesi post | invariata (da tenere presente il controllo della sezione 2 per Bai e Ng) |
+| Se i metodi divergono, più peso a FarmTreat e Bai e Ng | stesso bersaglio, non dipendono dai 36 mesi post | invariata; se ρ₂ < 0,71 Bai e Ng va in appendice (sezione 2) e nel testo restano Bai e Wang e FarmTreat |
 
-## 2. Controllo obbligatorio nella Fase 3 (scelta fissata)
+## 2. Regola per Bai e Ng nella Fase 3 (decisa il 28 ottobre 2026)
 
-**Prima di usare Bai e Ng nella Fase 3 si rifà la diagnostica della rotazione**, come nella CV
-(`output/fase2_cv/diagnostica_bai_ng.csv`): R² della regressione dei caricamenti dei controlli tall su
-quelli wide, per fattore, e **seconda correlazione canonica** tra i fattori del blocco tall (controlli
-delle divisioni, 2005–2025) e quelli del blocco wide (controlli + Croazia, 2005–2022), nei mesi 2005–2022.
-Si riporta per `TOTAL` e `CP111`, versione std e nostd.
+**Prima di qualsiasi stima sulla Croazia** si calcolano le correlazioni canoniche tra i fattori della PCA
+**tall** (solo i controlli europei delle divisioni, gennaio 2005 – dicembre 2025) e quelli della PCA
+**wide** (controlli + Croazia, gennaio 2005 – dicembre 2022), sui mesi pre (2005–2022), con k = 2, come
+nella diagnostica della CV (`output/fase2_cv/diagnostica_bai_ng.csv`).
 
-Riferimenti dalla CV (std, `TOTAL`): seconda correlazione canonica 0,89 in media quando i due blocchi
-vedono gli stessi fattori (origini fino a giugno 2018), 0,05–0,30 quando non li vedono (origini da
-novembre 2018). **Cosa fare se risulta bassa** (per esempio presentare Bai e Ng solo come confronto) **va
-deciso in gruppo prima di vedere le stime.**
+**Soglia: ρ₂ ≥ 0,71** (= 1/√2), cioè ρ₂² ≥ 0,5.
 
-## 3. Stagionalità di `CP111`: DA DECIDERE IN GRUPPO
+**Motivazione.** ρ₂² è l'R² della direzione meno condivisa tra le due PCA: chiediamo che almeno metà
+della sua variazione sia comune, in modo che la rotazione tra PCA tall e wide sia affidabile (Assunzione C
+di Bai e Ng: fattori forti in ogni blocco). **È una regola decisionale fissata in anticipo, non un test
+statistico.**
 
-Tre stagionalità a confronto nella CV, con tutti i metodi (script `12_stagionalita_cp111.R`, tabella
-`output/fase2_cv/tabelle/stagionalita_cp111.csv` e `.tex`). Versione std, senza le finestre con gennaio
-2017 (60 / 49 / 36 origini); benchmark in RMSE, altri metodi in RMSE relativo al benchmark della stessa
-stagionalità (sotto 1 = batte il benchmark):
+**Cosa dice la CV** (`TOTAL`, versione std, 61 origini; distanza tra Bai e Ng tall-wide e Bai e Wang pre,
+sul livello a 36 mesi):
+- quando i due blocchi vedono gli stessi fattori (origini fino a giugno 2018) ρ₂ vale in media 0,89;
+  quando la rotazione fallisce (origini da novembre 2018) ρ₂ vale 0,05–0,30;
+- **in tutte le 41 origini con ρ₂ ≥ 0,71, Bai e Ng resta entro 0,15 punti da Bai e Wang** (`CP111`: 37
+  origini, entro 0,19);
+- delle 20 origini con ρ₂ < 0,71, in 8 la distanza supera 0,5 punti (fino a 1,7; `CP111` fino a 6,9); le
+  altre restano vicine a Bai e Wang (per esempio ottobre–dicembre 2016 e novembre 2017, con ρ₂ = 0,18–0,68).
+
+La soglia quindi **non separa esattamente** i due gruppi di origini: è **prudente**. Nella CV non ha mai
+accettato un caso in cui la rotazione fallisce, ma ne scarta alcuni in cui Bai e Ng sarebbe andato bene.
+
+**Cosa si fa:**
+- **ρ₂ ≥ 0,71:** Bai e Ng si usa come previsto, anche come ponte tra Bai e Wang e FarmTreat.
+- **ρ₂ < 0,71:** Bai e Ng con k = 2 va in appendice; nel testo l'effetto medio si presenta con Bai e Wang
+  e FarmTreat; Bai e Ng con k = 1 si riporta come robustezza (con k = 1 c'è solo ρ₁).
+- **In ogni caso si riportano entrambe le correlazioni canoniche (ρ₁ e ρ₂)**, non solo l'esito della
+  regola, e l'R² della rotazione per fattore.
+
+La regola si applica alla specificazione principale (`TOTAL`, versione std); per `CP111` e per la versione
+nostd ρ₁ e ρ₂ si riportano come descrittivi.
+
+## 3. Stagionalità di `CP111`: due blocchi (decisa il 28 ottobre 2026)
+
+**Scelta: opzione A, due blocchi (2005–2012, 2013–2022), senza gradino**, come per `TOTAL`.
+
+**Motivazione: restiamo coerenti con `TOTAL` e con la regola approvata nella v2.12** ("nessuna scelta
+presa guardando `CP111`"). Nessun file da cambiare: è già la stagionalità degli script 07–11 e dei file
+`destag` della Fase 1.
+
+**Documentazione in appendice.** Lo script `12_stagionalita_cp111.R` e la sua tabella
+(`output/fase2_cv/tabelle/stagionalita_cp111.csv` e `.tex`) restano come documentazione: in appendice si
+riporta la tabella della CV con le tre stagionalità, **senza stime della Fase 3 con il gradino**.
+
+CV di `CP111` con le tre stagionalità, versione std, senza le finestre con gennaio 2017 (60 / 49 / 36
+origini); benchmark in RMSE, altri metodi in RMSE relativo al benchmark della stessa stagionalità (sotto
+1 = batte il benchmark):
 
 | Stagionalità | Metodo | h = 1 | h = 12 | h = 36 |
 |---|---|---|---|---|
-| **due blocchi** (v2.11, attuale) | benchmark OLS (RMSE) | 0,37 | 1,19 | 2,15 |
+| **due blocchi** (scelta) | benchmark OLS (RMSE) | 0,37 | 1,19 | 2,15 |
 | | Bai e Wang pre | 0,92 | 0,97 | 1,82 |
 | | PCR, k = 14 | 0,91 | 1,04 | 1,26 |
 | | FarmTreat, k = 14 | 0,91 | 1,03 | 1,25 |
 | | Bai e Ng tall-wide | 0,92 | 0,96 | 2,72 |
 | | Bai e Ng con ristima | 0,92 | 0,98 | 2,49 |
-| **un set di medie** | benchmark OLS (RMSE) | 0,37 | 1,21 | 2,07 |
+| un set di medie | benchmark OLS (RMSE) | 0,37 | 1,21 | 2,07 |
 | | Bai e Wang pre | 0,88 | 0,83 | 1,40 |
 | | PCR, k = 14 | 0,87 | 0,92 | 1,11 |
 | | FarmTreat, k = 14 | 0,88 | 0,92 | 1,11 |
 | | Bai e Ng tall-wide | 0,89 | 0,82 | 2,51 |
 | | Bai e Ng con ristima | 0,88 | 0,84 | 2,24 |
-| **un set + gradino 2013** (v2.8) | benchmark OLS (RMSE) | 0,37 | 1,31 | 2,19 |
+| un set + gradino 2013 (v2.8) | benchmark OLS (RMSE) | 0,37 | 1,31 | 2,19 |
 | | Bai e Wang pre | 0,88 | 0,83 | 1,04 |
-| | PCR, k = 14 | 0,86 | 0,78 | **0,92** |
-| | FarmTreat, k = 14 | 0,86 | 0,78 | **0,92** |
+| | PCR, k = 14 | 0,86 | 0,78 | 0,92 |
+| | FarmTreat, k = 14 | 0,86 | 0,78 | 0,92 |
 | | Bai e Ng tall-wide | 0,88 | 0,82 | 2,04 |
 | | Bai e Ng con ristima | 0,88 | 0,85 | 1,77 |
 
 Note sulla tabella:
 - I numeri del benchmark, di Bai e Wang e della PCR per "un set" e "un set + gradino" sono quelli della
   Tabella 25 del memorandum v2.14 (controllo dello script 12); "due blocchi" coincide con lo script 07.
-- **Bai e Ng con il gradino** non è definito nel paper (non ha regressori). Per questo confronto il
-  coefficiente del gradino si stima nella regressione croata pre sui fattori tall (come in Bai e Wang),
-  si toglie dalla serie, si fa il tall-wide sul resto e lo si rimette nella previsione. Se si sceglie il
-  gradino, questa scelta va confermata.
+- Bai e Ng con il gradino usa il primo passo descritto nello script 12 (coefficiente del gradino stimato
+  come in Bai e Wang): serve solo a questa tabella ed è **non applicato** nelle stime.
 - Bai e Ng resta peggiore di Bai e Wang a 36 mesi con tutte e tre le stagionalità: è il problema dei
   fattori del 2021–2022 (sezione 2), non della stagionalità.
-- Versione nostd nel file `.csv` e nel `.tex`: stesso ordine (il gradino aiuta a 12 mesi, a 36 mesi nessun
-  metodo batte il benchmark con nessuna stagionalità).
-- "Un set di medie" senza gradino è intermedio e non è proposto come scelta: è la robustezza già prevista
-  per `TOTAL`.
+- Versione nostd nel file `.csv` e nel `.tex`.
 
-### Opzione A: tenere i due blocchi (scelta attuale, v2.11)
+**Cosa si accetta con questa scelta (da dire nel paper).** Con i due blocchi, per `CP111` nessun metodo
+batte il benchmark a 36 mesi, e a 12 mesi solo Bai e Wang e Bai e Ng, di poco (0,96–0,98, cioè alla
+pari). Il test F non trova un cambio della forma stagionale per `CP111` (F = 1,53 al netto dei fattori) e
+con un set + gradino la CV sarebbe migliore (PCR 0,78 a 12 mesi, 0,92 a 36); non lo usiamo perché sarebbe
+una scelta presa guardando `CP111`. Per `CP111` a h = 1, l'unico orizzonte del suo test (sezione 4), le
+tre stagionalità danno quasi lo stesso errore (FarmTreat: RMSE relativo 0,86–0,91).
 
-- **A favore:** stesso trattamento di `TOTAL`, più semplice da spiegare; motivazione istituzionale
-  dell'ingresso nell'UE nel 2013; rispetta la regola approvata con la v2.12 "**nessuna scelta presa
-  guardando `CP111`**" (la stagionalità a due blocchi è stata decisa su `TOTAL` e applicata a entrambe).
-- **Contro:** nessun metodo batte il benchmark a 36 mesi, e a 12 mesi solo Bai e Wang e Bai e Ng, di poco
-  (0,96–0,98, cioè alla pari). Per `CP111` le medie del secondo blocco tolgono tutto lo spostamento
-  dell'inflazione media dei ristoranti dal 2013, anche la parte spiegata dai fattori.
-- Effetto minimo rilevabile di `CP111` (PCR, 2,8 × RMSE): circa 0,9 / 3,5 / 7,6 punti; il migliore a 36
-  mesi è il benchmark (6,0).
+## 4. `CP111`: test secondario all'impatto (deciso il 28 ottobre 2026)
 
-### Opzione B: un set di medie + gradino 2013 (come nella v2.8)
+**`TOTAL` resta l'analisi principale e completa** (percorso mensile, cumulato, effetto medio). **Per
+`CP111` il risultato principale è solo l'impatto a gennaio 2023 (h = 1):**
 
-- **A favore:** CV migliore: PCR e FarmTreat battono il benchmark a 12 mesi (0,78) e a 36 mesi (0,92);
-  il test F non trova un cambio della **forma** stagionale per `CP111` (F = 1,53 al netto dei fattori), solo
-  dell'inflazione media, che il gradino cattura togliendo solo la parte non spiegata dai fattori; 12
-  parametri in meno.
-- **Contro:** è una scelta presa **guardando `CP111`** (e la sua CV), contro la regola della v2.12; `CP111`
-  e `TOTAL` avrebbero trattamenti diversi; Bai e Ng ha bisogno del primo passo per il gradino descritto
-  sopra.
-- Effetto minimo rilevabile di `CP111` (PCR, 2,8 × RMSE): circa 0,9 / 2,9 / 5,7 punti, contro 0,9 / 3,5 /
-  7,6 con i due blocchi.
+1. **Controfattuale:** FarmTreat, k = 14, versione std, stimato fino a dicembre 2022.
+2. **Effetto** = vero − previsto a gennaio 2023, in punti sul livello dei prezzi.
+3. **Significatività, in due modi:**
+   - **t = effetto / RMSE a h = 1 della CV di `CP111`**, soglia 1,96. Con FarmTreat l'RMSE a h = 1 è 0,334
+     (60 origini), quindi è significativo un effetto di almeno 0,65 punti in valore assoluto;
+   - **p-value empirico** = quota dei 60 errori della CV a h = 1 (FarmTreat, stessa specificazione, senza
+     la finestra con gennaio 2017) grandi in valore assoluto almeno quanto l'effetto. Il più grande dei 60
+     errori è 1,56 punti: oltre questo valore la quota è 0 e si riporta p < 1/60 (circa 0,017).
+4. **Robustezza:** stesso test con il benchmark OLS (RMSE a h = 1: 0,367, soglia 0,72) e con Bai e Wang
+   pre (0,336, soglia 0,66), ciascuno con i propri 60 errori della CV.
 
-Per `TOTAL` non cambia nulla in nessuna delle due opzioni.
+L'effetto minimo rilevabile all'impatto (2,8 × RMSE, potenza 80%) è circa 0,9 punti con FarmTreat.
 
-**Cosa va fatto dopo la decisione.** Con l'opzione A: niente (è già nei file). Con l'opzione B: cambiare
-la destagionalizzazione di `CP111` nello script 07 (e di conseguenza in 08–11) e nei file `destag` della
-Fase 1 usati nella Fase 3; aggiornare la robustezza "un set di medie" per `CP111`; scrivere nel paper che
-la scelta è stata presa dopo la CV di `CP111`.
+**Il cumulato di `CP111` a 12 e 36 mesi va in appendice, solo come descrittivo** (senza test).
+
+**Nota: dal 1° gennaio 2023 la Croazia è entrata anche nell'area Schengen.** L'effetto stimato include
+quindi tutto ciò che è successo alla Croazia in quel mese; l'euro è il candidato principale.
