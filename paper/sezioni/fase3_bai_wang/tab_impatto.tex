@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Series & Observed & Counterfactual & Effect & RMSE$_{\text{CV}}$ (errors) & Threshold & $t$ & Empirical $p$ \\
+\midrule
+\texttt{TOTAL} & 0.406 & 0.815 & \ensuremath{-}0.409 & 0.232 (61) & 0.455 & \ensuremath{-}1.76 & 0.113 $= 7/62$ \\
+\texttt{CP111} & 3.090 & 1.190 & 1.901 & 0.336 (60) & 0.658 & 5.66 & 0.016 $= 1/61$ \\
+\bottomrule
+\end{tabular}
+\caption{Impact test with Bai and Wang, January 2023, standardised version: robustness of the main impact test, which uses FarmTreat. Counterfactual $\hat a(0) + \hat\lambda(0)'\hat f_t$ (for \texttt{CP111} the pre regression includes the January 2017 impulse); effect = observed $-$ counterfactual, in percentage points. RMSE$_{\text{CV}}$: root mean squared error at $h = 1$ of the Phase~2 cross-validation of Bai and Wang (\texttt{CP111} without the window containing January 2017). Threshold $= 1.96 \times \text{RMSE}_{\text{CV}}$; $t$ = effect / RMSE$_{\text{CV}}$; empirical $p = (1 + \#\{|e| \ge |\text{effect}|\}) / (n + 1)$ over the $n$ cross-validation errors.}
+\label{tab:bw-impact}
+\end{table}

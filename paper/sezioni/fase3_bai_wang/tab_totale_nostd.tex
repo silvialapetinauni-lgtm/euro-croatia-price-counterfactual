@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Estimate & s.e. & 95\% CI & Statistic & $p$-value \\
+\midrule
+Average effect over 36 months, $\bar\tau^*$ & 0.198 & 0.069 & [0.062, 0.334] & $z = 2.85$ & 0.004 \\
+Constant shift, $\hat a(1) - \hat a(0)$ & 0.232 & 0.065 & [0.104, 0.360] & $t = 3.54$ & \ensuremath{<}0.001 \\
+Chow test, break in Jan.~2023, $F(3, 246)$ & -- & -- & -- & $F = 8.97$ & \ensuremath{<}0.001 \\
+Constant-only version, post dummy & 0.199 & 0.072 & [0.058, 0.341] & $z = 2.76$ & 0.006 \\
+\midrule
+$k = 1$: average effect over 36 months & 0.195 & -- & -- & -- & -- \\
+$k = 1$: constant shift, $\hat a(1) - \hat a(0)$ & 0.193 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Bai and Wang, \texttt{TOTAL}, non-standardised version: effects on monthly inflation (percentage points per month), divisions panel, $k = 2$. Pre: Jan.~2005--Dec.~2022 (216 months); post: Jan.~2023--Dec.~2025 (36 months). Standard errors: Newey--West (Bartlett) HAC, $L = 4$ (pre), $3$ (post), $4$ (full sample, constant-only version); for $\bar\tau^*$ they include the factor-estimation term. 95\% intervals and $p$-values from the normal distribution, except the Chow test ($F$ distribution). Constant-only version: one regression over Jan.~2005--Dec.~2025 of $y_t$ on $(1, \hat f_t, \mathbf{1}\{t \ge \text{Jan.~2023}\})$. $k = 1$: robustness, point estimates only.}
+\label{tab:bw-total-nostd}
+\end{table}
