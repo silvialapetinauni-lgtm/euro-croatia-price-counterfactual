@@ -370,7 +370,7 @@ Il disegno A resta nel paper come \textbf{benchmark a bassa dimensione}: mostra 
 
 L'\textbf{HICP} (\emph{Harmonised Index of Consumer Prices}) è l'indice dei prezzi al consumo calcolato da Eurostat con lo stesso metodo in tutti i paesi UE, quindi confrontabile tra paesi. È mensile ed è un \textbf{indice}, non un prezzo in euro: con base 2025 = 100, un valore di 95 a marzo 2024 vuol dire prezzi più bassi del 5\% rispetto alla media del 2025.
 
-L'indice generale si scompone in voci di spesa sempre più fini, secondo la classificazione ECOICOP:
+L'indice generale si scompone in voci di spesa sempre più fini, secondo la classificazione ECOICOP. \textbf{Usiamo ECOICOP v2 (COICOP 2018)}, con base 2025 = 100 (dataset \texttt{prc\_hicp\_minr}), non la vecchia classificazione (\texttt{prc\_hicp\_midx}, ECOICOP v1): codici e nomi delle voci seguono COICOP 2018. La serie croata secondaria \texttt{CP111} è \emph{Food and beverage serving services} (ristoranti, bar, caffè e mense).
 
 \begin{table}[h]
 \centering
@@ -1081,7 +1081,7 @@ Meccanicamente è una \textbf{PCR fatta due volte} (Libro §8.4; ISLR 6.3.1): la
 
 \paragraph{Le componenti idiosincratiche servono?} Si riportano quante e quali serie seleziona il lasso e l'RMSE di FarmTreat contro PCR nella CV.
 
-\paragraph{Esito nella CV (v2.15, Fase 2, $k$ scelto).} Il lasso seleziona raramente, e serie senza legame economico. Per \texttt{TOTAL}, versione standardizzata ($k = 14$), almeno una serie in 20 origini su 61, quasi sempre \texttt{ES\_CP073} (Spagna, servizi di trasporto passeggeri); la previsione si sposta in media di 0,008 punti al mese dalla PCR (al massimo 0,35 punti sul livello a 36 mesi, in una sola origine) e l'RMSE resta quello della PCR (0,41 a $h = 12$). Nella versione non standardizzata ($k = 21$) non seleziona mai nulla. Per \texttt{CP111} (standardizzato) 1--7 serie nel 33\% delle origini, senza legame con ristoranti e bar (per esempio giornali in Grecia, utensili in Belgio), e diverse da un'origine all'altra; non standardizzato, 2 serie in 9 origini. \textbf{Il controfattuale di FarmTreat è di fatto quello della PCR}, e nel paper va detto così. Dettagli in \texttt{docs/fase2\_cv/controlli\_11\_lasso\_mde.md}; i nomi delle voci ECOICOP sono una traduzione nostra, da verificare.
+\paragraph{Esito nella CV (v2.15, Fase 2, $k$ scelto).} Il lasso seleziona raramente, e serie senza legame economico. Per \texttt{TOTAL}, versione standardizzata ($k = 14$), almeno una serie in 20 origini su 61, quasi sempre \texttt{ES\_CP073} (Spagna, \emph{Passenger transport services}, servizi di trasporto passeggeri); la previsione si sposta in media di 0,008 punti al mese dalla PCR (al massimo 0,35 punti sul livello a 36 mesi, in una sola origine) e l'RMSE resta quello della PCR (0,41 a $h = 12$). Nella versione non standardizzata ($k = 21$) non seleziona mai nulla. Per \texttt{CP111} (standardizzato) 1--7 serie nel 33\% delle origini, senza legame con ristoranti e bar (per esempio \emph{Newspapers, books and stationery} in Grecia, \emph{Tools and equipment for house and garden} in Belgio), e diverse da un'origine all'altra; non standardizzato, 2 serie in 9 origini. \textbf{Il controfattuale di FarmTreat è di fatto quello della PCR}, e nel paper va detto così. Dettagli e nomi ufficiali delle voci (ECOICOP v2) in \texttt{docs/fase2\_cv/controlli\_11\_lasso\_mde.md}.
 
 \paragraph{Ipotesi.} Controlli non trattati (Assunzione~1); stazionarietà e dipendenza debole nel tempo (Assunzione~3).
 

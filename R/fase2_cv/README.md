@@ -178,7 +178,7 @@ serie, versione e h; sotto 1 il metodo batte il benchmark).
   `_se_selezione`, solo nelle origini con selezione), `diff_liv_h12/h36_media_abs` e `_max_abs` (sul
   livello, somma dei primi h mesi).
 - `lasso_serie.csv`: una riga per serie × versione × serie selezionata: `id` (`PAESE_VOCE`), `nome`
-  (paese + gruppo ECOICOP v2 in italiano, traduzione da verificare), `origini` e `quota_origini`.
+  (paese + gruppo ECOICOP v2: nome ufficiale inglese con l'italiano tra parentesi), `origini` e `quota_origini`.
 - `mde.csv`: una riga per versione × serie × metodo × campione (`tutte`, `fino_giu2018`) × h:
   `n_origini`, `rmse`, `mde` (= 2,8 × `rmse`, punti sul livello), `mde_al_mese` (= `mde` / h).
 

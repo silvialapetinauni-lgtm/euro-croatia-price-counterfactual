@@ -47,9 +47,10 @@ stopifnot(nrow(k_cv) == 2, !anyNA(k_cv$k_scelto))
 k_di <- setNames(k_cv$k_scelto, k_cv$versione)
 
 # --- Nomi leggibili ---------------------------------------------------------------
-# Paesi del donor pool (codici Eurostat) e gruppi ECOICOP v2 (COICOP 2018) usati
-# nel pannello dei gruppi. Traduzione in italiano nostra, da verificare con le
-# etichette ufficiali.
+# Paesi del donor pool (codici Eurostat) e gruppi ECOICOP v2 (COICOP 2018, base
+# 2025 = 100) usati nel pannello dei gruppi, in italiano. Per le voci selezionate
+# dal lasso (voci_en) si riporta anche il nome ufficiale inglese, verificato il
+# 28 ottobre 2026; il nome diventa "Paese, Official name (italiano)".
 paesi <- c(AT = "Austria", BE = "Belgio", CY = "Cipro", CZ = "Cechia", DE = "Germania",
            DK = "Danimarca", EE = "Estonia", EL = "Grecia", ES = "Spagna", FI = "Finlandia",
            FR = "Francia", HU = "Ungheria", IE = "Irlanda", IT = "Italia", LT = "Lituania",
@@ -59,7 +60,7 @@ stopifnot(setequal(names(paesi), donor_countries))
 voci <- c(
   CP011 = "prodotti alimentari", CP012 = "bevande analcoliche",
   CP013 = "servizi di lavorazione di prodotti alimentari",
-  CP021 = "bevande alcoliche", CP023 = "tabacchi",
+  CP021 = "bevande alcoliche", CP023 = "tabacco",
   CP031 = "abbigliamento", CP032 = "calzature",
   CP041 = "affitti effettivi dell'abitazione", CP043 = "manutenzione, riparazione e sicurezza dell'abitazione",
   CP044 = "acqua e altri servizi per l'abitazione", CP045 = "energia elettrica, gas e altri combustibili",
@@ -76,17 +77,28 @@ voci <- c(
   CP093 = "prodotti per il giardinaggio e animali domestici", CP094 = "servizi ricreativi e sportivi",
   CP095 = "beni culturali", CP096 = "servizi culturali", CP097 = "giornali, libri e cancelleria",
   CP098 = "pacchetti vacanza",
-  CP101 = "istruzione prescolastica e primaria", CP102 = "istruzione secondaria",
+  CP101 = "istruzione prescolare e primaria", CP102 = "istruzione secondaria",
   CP103 = "istruzione post-secondaria non terziaria", CP104 = "istruzione terziaria",
   CP105 = "istruzione non definita per livello",
-  CP111 = "ristoranti e bar", CP112 = "servizi di alloggio",
+  CP111 = "ristoranti, bar, caffè e mense", CP112 = "servizi di alloggio",
   CP121 = "assicurazioni", CP122 = "servizi finanziari",
   CP131 = "cura della persona", CP132 = "altri effetti personali", CP133 = "protezione sociale",
   CP139 = "altri servizi")
 voci_pannello <- unique(sub("^[A-Z]{2}_", "",
   fread(file.path(path_processed, "supporto", "elenco_serie.csv"))[pannello == "gruppi", serie]))
 stopifnot(all(voci_pannello %in% names(voci)))
-nome_serie <- function(id) paste0(paesi[sub("_.*", "", id)], ", ", voci[sub("^[A-Z]{2}_", "", id)])
+voci_en <- c(
+  CP023 = "Tobacco", CP055 = "Tools and equipment for house and garden",
+  CP071 = "Purchase of vehicles", CP072 = "Operation of personal transport equipment",
+  CP073 = "Passenger transport services", CP074 = "Transport services of goods",
+  CP096 = "Cultural services", CP097 = "Newspapers, books and stationery",
+  CP101 = "Early childhood and primary education", CP111 = "Food and beverage serving services",
+  CP133 = "Social protection", CP139 = "Other services")
+nome_serie <- function(id) {
+  v <- sub("^[A-Z]{2}_", "", id)
+  paste0(paesi[sub("_.*", "", id)], ", ",
+         fifelse(v %in% names(voci_en), paste0(voci_en[v], " (", voci[v], ")"), voci[v]))
+}
 
 # --- 1. Lasso di FarmTreat ----------------------------------------------------------
 las <- fread(file.path(out_dir, "lasso_selezione_cv.csv"))
@@ -193,13 +205,13 @@ scrivi_mde <- function(v) {
 for (v in c("std", "nostd")) scrivi_mde(v)
 
 # Serie selezionate dal lasso, versione std
-tex_las <- c("\\begin{table}[H]", "\\centering", "\\small", "\\begin{tabular}{llr}", "\\toprule",
+tex_las <- c("\\begin{table}[H]", "\\centering", "\\small", "\\begin{tabular}{l>{\\raggedright\\arraybackslash}p{10cm}r}", "\\toprule",
              "Serie croata & Serie selezionata dal lasso & Origini (su 61) \\\\", "\\midrule")
 for (s in c("TOTAL", "CP111")) {
   f <- freq[serie == s & versione == "std"]
   n_sel <- sintesi[serie == s & versione == "std", origini_con_selezione]
   tex_las <- c(tex_las, paste0("\\texttt{", s, "} & almeno una serie & ", n_sel, " \\\\"),
-               paste0(" & ", gsub("_", "\\\\_", f$id), " (", f$nome, ") & ", f$origini, " \\\\"), "\\midrule")
+               paste0(" & ", gsub("_", "\\\\_", f$id), ": ", f$nome, " & ", f$origini, " \\\\"), "\\midrule")
 }
 tex_las[length(tex_las)] <- "\\bottomrule"
 tex_las <- c(tex_las, "\\end{tabular}",

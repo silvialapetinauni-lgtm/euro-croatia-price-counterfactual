@@ -72,14 +72,14 @@ Contributo medio di ogni divisione alla variazione di TOTAL, in punti percentual
 | Trasporti | +0,09 | −0,04 | +0,05 | +0,04 |
 | Alimentari | +0,44 | +0,36 | −0,35 | −0,03 |
 | Abbigliamento (saldi) | −0,54 | −0,56 | −0,57 | −0,55 |
-| Ristoranti e alberghi | +0,01 | +0,01 | +0,32 | +0,54 |
+| Ristoranti e servizi di alloggio | +0,01 | +0,01 | +0,32 | +0,54 |
 | **TOTAL** | **+0,38** | **−0,15** | **−0,25** | **+0,32** |
 
 - **Gennaio:** fino al 2010-11 i prezzi amministrati (elettricità, gas, riscaldamento,
   tariffe, accise) salivano a inizio anno. Dopo l'ingresso nell'UE e la liberalizzazione
   dell'energia vengono aggiornati in altri mesi (es. maggio 2012, aprile 2022). I saldi
   pesano uguale nei due periodi.
-- **Luglio:** sale per alimentari e ristoranti e alberghi, cioè per il turismo.
+- **Luglio:** sale per alimentari e ristoranti e servizi di alloggio, cioè per il turismo.
 
 Frase per il memorandum: *"Dal 2013 la stagionalità croata cambia: scompare l'aumento di
 gennaio dei prezzi amministrati e cresce il picco estivo legato al turismo. Per questo le
@@ -154,7 +154,7 @@ vero; quello non standardizzato (arancione) è rumore stagionale di poche voci.
 ## 5. Nota su gruppi o divisioni
 
 Anche la stagionalità dei controlli cambia nel tempo: Canova-Hansen la rifiuta nel 30%
-delle divisioni (soprattutto abbigliamento e ristoranti e alberghi). Ai gruppi questo
+delle divisioni (soprattutto abbigliamento e ristoranti e servizi di alloggio). Ai gruppi questo
 cambiamento finisce in due dei fattori, alle divisioni quasi no: un argomento in più per le
 divisioni.
 
