@@ -1327,7 +1327,7 @@ Bai e Ng con ristima & rel. & rel. & rel. & rel. & rel. & rel. \\
 
 \paragraph{Perché non Cp, AIC, BIC o $R^2$ aggiustato per confrontare i metodi.} Servono a scegliere la dimensione dentro una famiglia, richiedono $p < n$, assumono osservazioni indipendenti e misurano l'adattamento nel campione (Libro §9.4--9.6). Restano \emph{dentro} i metodi: Bai e Ng e Ahn e Horenstein per $k$, il BIC per il lasso.
 
-\nota{\textbf{Cautela.} Le 61 origini non sono 61 informazioni indipendenti: a $h = 36$ coprono meno di tre periodi che non si toccano. Piccole differenze tra metodi (RMSE relativo 0,97) non vanno lette come vittorie; Diebold e Mariano solo se servono.}
+\nota{\textbf{Cautela.} Le 61 origini non sono 61 informazioni indipendenti: a $h = 36$ coprono meno di tre periodi che non si toccano. Piccole differenze tra metodi (RMSE relativo 0,97) non vanno lette come vittorie. \textbf{(v2.15)} I metodi si confrontano solo con l'RMSE della CV, senza test di Diebold e Mariano; come controllo di stabilità si guarda il sottocampione delle origini fino a giugno 2018.}
 
 \subsection{Usi}
 \begin{enumerate}
@@ -1388,7 +1388,7 @@ Serie & Metodo & $k$ & $h=1$ & $h=12$ & $h=36$ & Relativo a $h=1, 12, 36$ \\
 
 \paragraph{Cosa dice la tabella.}
 \begin{enumerate}
-  \item \textbf{L'alta dimensione serve} (la risposta a Barigozzi): per \texttt{TOTAL} con 14 fattori ai gruppi l'errore a 12 e 36 mesi è meno della metà del benchmark (Diebold--Mariano: $p = 0{,}03$ e $0{,}005$); per \texttt{CP111} il guadagno è 14--22\% a 1 e 12 mesi.
+  \item \textbf{L'alta dimensione serve} (la risposta a Barigozzi): per \texttt{TOTAL} con 14 fattori ai gruppi l'errore a 12 e 36 mesi è meno della metà del benchmark; per \texttt{CP111} il guadagno è 14--22\% a 1 e 12 mesi.
   \item \textbf{Il controfattuale di Bai e Wang, con 2 fattori, non batte il benchmark su \texttt{TOTAL} a 12 e 36 mesi.} È coerente con il suo ruolo: Bai e Wang serve per l'effetto sistematico e per l'inferenza, non per avere il controfattuale più preciso. Va detto apertamente nel paper.
   \item \textbf{Con pochi fattori \texttt{TOTAL} è sottostimato} (v2.8 ai gruppi con $k = 3$: errore medio $+0{,}7$ punti a 12 mesi e $+2{,}8$ a 36). Da verificare alle divisioni con $k = 2$: se resta, un effetto positivo di Bai e Wang e Bai e Ng su \texttt{TOTAL} a lungo orizzonte va letto con cautela.
 \end{enumerate}

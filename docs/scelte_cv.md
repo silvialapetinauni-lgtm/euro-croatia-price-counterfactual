@@ -6,6 +6,10 @@
 v2.12 e la v2.13), aggiornata con i risultati della Fase 2 e con le decisioni del 28 ottobre: stagionalità
 di `CP111` (sezione 3), regola per Bai e Ng nella Fase 3 (sezione 2), nuovo ruolo di `CP111` (sezione 4).
 
+**Aggiornamento del 28 ottobre 2026** (dopo il merge della PR #19): tolto Bai e Ng con k = 1 dalla regola
+della sezione 2 (motivazione: nessun metodo usato nella Fase 3 senza essere stato valutato nella CV);
+niente test di Diebold e Mariano: i metodi si confrontano solo con l'RMSE della CV.
+
 Riferimenti: script in `R/fase2_cv/` (07–12), report in `docs/fase2_cv/`, tabelle in
 `output/fase2_cv/tabelle/`. Numeri sul livello dei prezzi, in punti percentuali; versione standardizzata
 salvo dove indicato.
@@ -33,7 +37,7 @@ Stato: **invariata** = come nella Tabella 28; **aggiornata** = stessa scelta, co
 | k scelto sul solo `TOTAL`; `CP111` usa lo stesso k | la domanda principale decide | invariata | — |
 | Robustezze: FarmTreat con k = 13 e 15 (std; in nostd 20 e 22) | numero di fattori ± 1 | aggiornata | `scelta_k.csv` |
 | Bai e Wang e Bai e Ng: k = 2 alle divisioni | fissato nella Fase 1 (criterio di Bai e Ng; tetto k ≤ 5) | invariata | Fase 1 |
-| Bai e Ng con k = 1: robustezza se la regola della sezione 2 non è soddisfatta | sezione 2 | **decisa il 28/10** | — |
+| Bai e Ng con k = 1: **non usato** (tolto il 28/10 dalla regola della sezione 2) | nessun metodo usato nella Fase 3 senza essere stato valutato nella CV: nella CV Bai e Ng c'è solo con k = 2 | **decisa il 28/10** | — |
 
 Da sapere: in std k = 14 è un minimo stretto (k = 13: +20%, k = 15: +7% di RMSE a 12 mesi), ma tutta la
 zona tra 14 e 22 batte nettamente il benchmark; in nostd la curva è piatta (k tra 10 e 26 entro il 5%).
@@ -69,6 +73,7 @@ peggiora (`controlli_07_cv_previsioni.md`, sezione Bai e Ng).
 | `TOTAL` domanda principale, con l'analisi completa: percorso mensile, cumulato, effetto medio | interesse della domanda | invariata |
 | Test principali su `TOTAL`: impatto a gennaio 2023 (FarmTreat; effetto minimo rilevabile 0,7 punti) ed effetto medio sui 36 mesi (Bai e Wang; Bai e Ng secondo la regola della sezione 2) | gerarchia fissata prima, contro i test multipli | invariata (Bai e Ng: decisa il 28/10) |
 | **`CP111`: test secondario all'impatto** (gennaio 2023, h = 1); cumulato a 12 e 36 mesi solo descrittivo, in appendice | sezione 4 | **decisa il 28/10** (sostituisce "su `CP111` gli stessi test, come evidenza secondaria") |
+| Confronto tra i metodi solo con l'RMSE della CV (relativo al benchmark); come controllo di stabilità, il sottocampione delle origini fino a giugno 2018. Niente test di Diebold e Mariano (tolti anche i p-value della v2.8 dal memorandum) | le 61 origini non sono indipendenti; piccole differenze non si leggono come vittorie | **decisa il 28/10** |
 | Post fino a dicembre 2025, senza estensione | anni interi; H3 | invariata |
 | Se i metodi divergono, più peso a FarmTreat e Bai e Ng | stesso bersaglio, non dipendono dai 36 mesi post | invariata; se ρ₂ < 0,71 Bai e Ng va in appendice (sezione 2) e nel testo restano Bai e Wang e FarmTreat |
 
@@ -101,7 +106,9 @@ accettato un caso in cui la rotazione fallisce, ma ne scarta alcuni in cui Bai e
 **Cosa si fa:**
 - **ρ₂ ≥ 0,71:** Bai e Ng si usa come previsto, anche come ponte tra Bai e Wang e FarmTreat.
 - **ρ₂ < 0,71:** Bai e Ng con k = 2 va in appendice; nel testo l'effetto medio si presenta con Bai e Wang
-  e FarmTreat; Bai e Ng con k = 1 si riporta come robustezza (con k = 1 c'è solo ρ₁).
+  e FarmTreat, senza altre versioni di Bai e Ng. (Bai e Ng con k = 1, previsto nella prima versione della
+  regola, è stato tolto il 28 ottobre: nessun metodo usato nella Fase 3 senza essere stato valutato nella
+  CV, e nella CV Bai e Ng c'è solo con k = 2.)
 - **In ogni caso si riportano entrambe le correlazioni canoniche (ρ₁ e ρ₂)**, non solo l'esito della
   regola, e l'R² della rotazione per fattore.
 
