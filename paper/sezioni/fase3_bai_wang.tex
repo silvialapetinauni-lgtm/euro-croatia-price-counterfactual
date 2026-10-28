@@ -1,9 +1,13 @@
 % =====================================================================
 % Phase 3, step 3.1: Bai and Wang (2026)
-% Numbers, tables and figures are generated from the CSV files by
-% paper/sezioni/genera_fase3_bai_wang.R (see the note at the end).
+% File autonomo: nessun \input. Tabelle e numeri scritti per esteso
+% (presi dai CSV di 14_bai_wang.R con paper/sezioni/genera_fase3_bai_wang.R).
+% Pacchetti richiesti nel preambolo: amsmath, amssymb, booktabs, float,
+% graphicx, xcolor.
+% Grafici (2 PNG, vanno nella stessa cartella del documento principale):
+%   paper/sezioni/fase3_bai_wang/fig_bw_tau_std.png   -> Figure fig:bw-tau-std
+%   paper/sezioni/fase3_bai_wang/fig_bw_tau_nostd.png -> Figure fig:bw-tau-nostd
 % =====================================================================
-\input{sezioni/fase3_bai_wang/numeri.tex}
 
 \section{Bai and Wang (2026)}\label{sec:bw}
 
@@ -122,28 +126,49 @@ frozen with the tag \texttt{scelte-congelate-2026-10-28} on commit \texttt{075f6
 We report the standardised version, which is the main one. Table~\ref{tab:bw-total-std} gives the
 summary for \texttt{TOTAL} and Figure~\ref{fig:bw-tau-std} the monthly path. All effects are on monthly
 inflation, in percentage points per month. We do not use Bai and Wang for the cumulative effect on the
-price level: in the cross-validation its minimum detectable effect at 36 months is \bwMdeTrentasei{}
+price level: in the cross-validation its minimum detectable effect at 36 months is 11.4
 points.
 
-\input{sezioni/fase3_bai_wang/tab_totale_std.tex}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Estimate & s.e. & 95\% CI & Statistic & $p$-value \\
+\midrule
+Average effect over 36 months, $\bar\tau^*$ & 0.113 & 0.063 & [\ensuremath{-}0.009, 0.236] & $z = 1.81$ & 0.070 \\
+Constant shift, $\hat a(1) - \hat a(0)$ & 0.157 & 0.057 & [0.044, 0.269] & $t = 2.73$ & 0.006 \\
+Chow test, break in Jan.~2023, $F(3, 246)$ & -- & -- & -- & $F = 2.73$ & 0.045 \\
+Constant-only version, post dummy & 0.122 & 0.056 & [0.011, 0.232] & $z = 2.16$ & 0.031 \\
+\midrule
+$k = 1$: average effect over 36 months & 0.068 & -- & -- & -- & -- \\
+$k = 1$: constant shift, $\hat a(1) - \hat a(0)$ & 0.113 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Bai and Wang, \texttt{TOTAL}, standardised version: effects on monthly inflation (percentage points per month), divisions panel, $k = 2$. Pre: Jan.~2005--Dec.~2022 (216 months); post: Jan.~2023--Dec.~2025 (36 months). Standard errors: Newey--West (Bartlett) HAC, $L = 4$ (pre), $3$ (post), $4$ (full sample, constant-only version); for $\bar\tau^*$ they include the factor-estimation term. 95\% intervals and $p$-values from the normal distribution, except the Chow test ($F$ distribution). Constant-only version: one regression over Jan.~2005--Dec.~2025 of $y_t$ on $(1, \hat f_t, \mathbf{1}\{t \ge \text{Jan.~2023}\})$. $k = 1$: robustness, point estimates only.}
+\label{tab:bw-total-std}
+\end{table}
 
-\paragraph{\texttt{TOTAL}.} The average effect over the 36 post months is \bwAvgStd{} (s.e.\
-\bwAvgSeStd{}, 95\% interval \bwAvgCiStd{}, $p = \bwAvgPStd$): it is not significant at 5\%. The shift
-in the constant, $\hat a(1) - \hat a(0) = \bwDaStd$, is significant at 5\% ($t = \bwDaTStd$,
-$p = \bwDaPStd$), and so is the Chow test for a break in January 2023 ($F = \bwChowFStd$,
-$p = \bwChowPStd$). The constant-only version gives \bwScStd{} ($p = \bwScPStd$), significant at 5\%.
-With $k = 1$ the average effect is \bwKoneAvgStd{} and the constant shift \bwKoneDaStd{} (point estimates
-only). In the variance of the average effect the factor term is \bwVfStd{}, against \bwVregStd{} for the
+\paragraph{\texttt{TOTAL}.} The average effect over the 36 post months is 0.113 (s.e.\
+0.063, 95\% interval [\ensuremath{-}0.009, 0.236], $p = 0.070$): it is not significant at 5\%. The shift
+in the constant, $\hat a(1) - \hat a(0) = 0.157$, is significant at 5\% ($t = 2.73$,
+$p = 0.006$), and so is the Chow test for a break in January 2023 ($F = 2.73$,
+$p = 0.045$). The constant-only version gives 0.122 ($p = 0.031$), significant at 5\%.
+With $k = 1$ the average effect is 0.068 and the constant shift 0.113 (point estimates
+only). In the variance of the average effect the factor term is \ensuremath{7.2 \times 10^{-6}}, against 0.00391 for the
 regression term.
 
-\paragraph{Monthly path.} $\hat\tau^*_t$ ranges from \bwTauMinStd{} to \bwTauMaxStd{}. The 95\% interval
-lies above zero in \bwMesiPosStd{} of the 36 months and below zero in \bwMesiNegStd{}. Panel~(b) of
+\paragraph{Monthly path.} $\hat\tau^*_t$ ranges from \ensuremath{-}0.149 to 0.241. The 95\% interval
+lies above zero in 14 of the 36 months and below zero in 0. Panel~(b) of
 Figure~\ref{fig:bw-tau-std} splits $\hat\tau^*_t$ into the constant part, the same in every month, and the
 loadings part.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{sezioni/fase3_bai_wang/fig_tau_std.pdf}
+% GRAFICO: carica fig_bw_tau_std.png nella stessa cartella del documento principale.
+% Su GitHub: paper/sezioni/fase3_bai_wang/fig_bw_tau_std.png
+\includegraphics[width=\textwidth]{fig_bw_tau_std.png}
 \caption{Bai and Wang, \texttt{TOTAL}, standardised version, January 2023 -- December 2025. (a)
 Systematic effect $\hat\tau^*_t$ on monthly inflation with its 95\% interval (Proposition~1, HAC standard
 errors). (b) Decomposition of $\hat\tau^*_t$ into the constant part $\hat a(1) - \hat a(0)$ and the
@@ -153,13 +178,27 @@ loadings part $[\hat\lambda(1) - \hat\lambda(0)]'\hat f_t$. Percentage points pe
 
 \paragraph{Impact test.} The main impact test uses FarmTreat; Table~\ref{tab:bw-impact} repeats it with
 the Bai and Wang counterfactual $\hat a(0) + \hat\lambda(0)'\hat f_t$ in January 2023, as a robustness
-check. For \texttt{TOTAL} the effect is \bwImpTotal{} points, below the threshold of \bwImpSogliaTotal{}
-in absolute value ($t = \bwImpTTotal$, empirical $p = \bwImpPTotal$): not significant at 5\%. For
-\texttt{CP111} the effect is \bwImpCp{} points, above the threshold of \bwImpSogliaCp{}
-($t = \bwImpTCp$, empirical $p = \bwImpPCp$, the smallest attainable value with 60 errors): significant at
+check. For \texttt{TOTAL} the effect is \ensuremath{-}0.409 points, below the threshold of 0.455
+in absolute value ($t = \ensuremath{-}1.76$, empirical $p = 0.113$): not significant at 5\%. For
+\texttt{CP111} the effect is 1.901 points, above the threshold of 0.658
+($t = 5.66$, empirical $p = 0.016$, the smallest attainable value with 60 errors): significant at
 5\%.
 
-\input{sezioni/fase3_bai_wang/tab_impatto.tex}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Series & Observed & Counterfactual & Effect & RMSE$_{\text{CV}}$ (errors) & Threshold & $t$ & Empirical $p$ \\
+\midrule
+\texttt{TOTAL} & 0.406 & 0.815 & \ensuremath{-}0.409 & 0.232 (61) & 0.455 & \ensuremath{-}1.76 & 0.113 $= 7/62$ \\
+\texttt{CP111} & 3.090 & 1.190 & 1.901 & 0.336 (60) & 0.658 & 5.66 & 0.016 $= 1/61$ \\
+\bottomrule
+\end{tabular}
+\caption{Impact test with Bai and Wang, January 2023, standardised version: robustness of the main impact test, which uses FarmTreat. Counterfactual $\hat a(0) + \hat\lambda(0)'\hat f_t$ (for \texttt{CP111} the pre regression includes the January 2017 impulse); effect = observed $-$ counterfactual, in percentage points. RMSE$_{\text{CV}}$: root mean squared error at $h = 1$ of the Phase~2 cross-validation of Bai and Wang (\texttt{CP111} without the window containing January 2017). Threshold $= 1.96 \times \text{RMSE}_{\text{CV}}$; $t$ = effect / RMSE$_{\text{CV}}$; empirical $p = (1 + \#\{|e| \ge |\text{effect}|\}) / (n + 1)$ over the $n$ cross-validation errors.}
+\label{tab:bw-impact}
+\end{table}
 
 \subsection{Non-standardised version (comparison)}\label{sec:bw-nostd}
 
@@ -171,19 +210,40 @@ same. Table~\ref{tab:bw-total-nostd} has the same layout as Table~\ref{tab:bw-to
 Figure~\ref{fig:bw-tau-nostd} shows the monthly path. Effects are on monthly inflation, in percentage
 points per month.
 
-\input{sezioni/fase3_bai_wang/tab_totale_nostd.tex}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Estimate & s.e. & 95\% CI & Statistic & $p$-value \\
+\midrule
+Average effect over 36 months, $\bar\tau^*$ & 0.198 & 0.069 & [0.062, 0.334] & $z = 2.85$ & 0.004 \\
+Constant shift, $\hat a(1) - \hat a(0)$ & 0.232 & 0.065 & [0.104, 0.360] & $t = 3.54$ & \ensuremath{<}0.001 \\
+Chow test, break in Jan.~2023, $F(3, 246)$ & -- & -- & -- & $F = 8.97$ & \ensuremath{<}0.001 \\
+Constant-only version, post dummy & 0.199 & 0.072 & [0.058, 0.341] & $z = 2.76$ & 0.006 \\
+\midrule
+$k = 1$: average effect over 36 months & 0.195 & -- & -- & -- & -- \\
+$k = 1$: constant shift, $\hat a(1) - \hat a(0)$ & 0.193 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Bai and Wang, \texttt{TOTAL}, non-standardised version: effects on monthly inflation (percentage points per month), divisions panel, $k = 2$. Pre: Jan.~2005--Dec.~2022 (216 months); post: Jan.~2023--Dec.~2025 (36 months). Standard errors: Newey--West (Bartlett) HAC, $L = 4$ (pre), $3$ (post), $4$ (full sample, constant-only version); for $\bar\tau^*$ they include the factor-estimation term. 95\% intervals and $p$-values from the normal distribution, except the Chow test ($F$ distribution). Constant-only version: one regression over Jan.~2005--Dec.~2025 of $y_t$ on $(1, \hat f_t, \mathbf{1}\{t \ge \text{Jan.~2023}\})$. $k = 1$: robustness, point estimates only.}
+\label{tab:bw-total-nostd}
+\end{table}
 
-Compared with the standardised version, the average effect rises from \bwAvgStd{} to \bwAvgNostd{}
-(95\% interval \bwAvgCiNostd{}, $p = \bwAvgPNostd$) and becomes significant at 5\%. The constant shift
-rises from \bwDaStd{} to \bwDaNostd{} ($p = \bwDaPNostd$), the Chow statistic from \bwChowFStd{} to
-\bwChowFNostd{} ($p = \bwChowPNostd$) and the constant-only version from \bwScStd{} to \bwScNostd{}
-($p = \bwScPNostd$): all three are significant at 5\% in both versions. The monthly effect varies more,
-from \bwTauMinNostd{} to \bwTauMaxNostd{}; its 95\% interval lies above zero in \bwMesiPosNostd{} months
-and below zero in \bwMesiNegNostd{}. The factor term of the variance of the average effect is \bwVfNostd{}.
+Compared with the standardised version, the average effect rises from 0.113 to 0.198
+(95\% interval [0.062, 0.334], $p = 0.004$) and becomes significant at 5\%. The constant shift
+rises from 0.157 to 0.232 ($p = \ensuremath{<}0.001$), the Chow statistic from 2.73 to
+8.97 ($p = \ensuremath{<}0.001$) and the constant-only version from 0.122 to 0.199
+($p = 0.006$): all three are significant at 5\% in both versions. The monthly effect varies more,
+from \ensuremath{-}0.675 to 0.785; its 95\% interval lies above zero in 15 months
+and below zero in 2. The factor term of the variance of the average effect is \ensuremath{4.7 \times 10^{-4}}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{sezioni/fase3_bai_wang/fig_tau_nostd.pdf}
+% GRAFICO: carica fig_bw_tau_nostd.png nella stessa cartella del documento principale.
+% Su GitHub: paper/sezioni/fase3_bai_wang/fig_bw_tau_nostd.png
+\includegraphics[width=\textwidth]{fig_bw_tau_nostd.png}
 \caption{Bai and Wang, \texttt{TOTAL}, non-standardised version, January 2023 -- December 2025. (a)
 Systematic effect $\hat\tau^*_t$ on monthly inflation with its 95\% interval. (b) Decomposition into the
 constant part and the loadings part. Percentage points per month.}
@@ -203,12 +263,12 @@ benchmark (step 3.6--3.7), con le frasi fissate in \texttt{scelte\_cv.md}.}
 % - Output usati: output/fase3_stime/bai_wang_sintesi.csv,
 %   bai_wang_mensile.csv (e bai_wang_coefficienti.csv nel report);
 %   effetto minimo rilevabile a 36 mesi da output/fase2_cv/tabelle/mde.csv.
-% - Tabelle, figure e numeri del testo (macro \bw...) in
-%   paper/sezioni/fase3_bai_wang/, generati da
-%   paper/sezioni/genera_fase3_bai_wang.R: se cambiano i CSV, si rilancia lo
-%   script, non si correggono i numeri a mano.
+% - Tabelle e numeri del testo presi dai CSV con
+%   paper/sezioni/genera_fase3_bai_wang.R, che scrive anche i due PNG e una
+%   copia delle tabelle (tab_*.tex) e dei numeri (numeri.tex) in
+%   paper/sezioni/fase3_bai_wang/. Se cambiano i CSV: rilanciare lo script e
+%   aggiornare qui tabelle e numeri da quei file, non a mano.
 % - Pacchetti richiesti: amsmath, amssymb, booktabs, float, graphicx, xcolor.
-%   I percorsi (\input, \includegraphics) sono relativi alla cartella paper/.
 % - "Perde gran parte del vantaggio" nella sottosezione nostd: memorandum
 %   Sez. 5.6 (Bai e Wang a 36 mesi: RMSE relativo 1,04 std contro 1,49 nostd).
 % - "Section 5.3 of the paper" = spostamento di costante di Bai e Wang (2026),

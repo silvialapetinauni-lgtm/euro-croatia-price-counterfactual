@@ -11,7 +11,10 @@
 # Output: paper/sezioni/fase3_bai_wang/
 #           tab_totale_std.tex, tab_totale_nostd.tex, tab_impatto.tex,
 #           numeri.tex (macro \bw... usate nel testo),
-#           fig_tau_std.pdf, fig_tau_nostd.pdf
+#           fig_bw_tau_std.png, fig_bw_tau_nostd.png
+#         Le tabelle e i numeri sono scritti per esteso in fase3_bai_wang.tex
+#         (file autonomo, senza \input); i file .tex generati qui servono da
+#         riferimento per ricontrollarli o aggiornarli se cambiano i CSV.
 # Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
 # =====================================================================
 
@@ -147,7 +150,8 @@ col_tau <- "#2a78d6"; col_banda <- "#cde2fb"; col_cost <- "#eb6834"
 ink <- "#3d3d3a"; muted <- "#8a8984"; grid <- "#e6e5e0"
 figura <- function(v) {
   x <- m[versione == v][order(mese)]
-  pdf(file.path(out_dir, sprintf("fig_tau_%s.pdf", v)), width = 7, height = 6.2, pointsize = 10)
+  png(file.path(out_dir, sprintf("fig_bw_tau_%s.png", v)), width = 7, height = 6.2, units = "in",
+      res = 200, pointsize = 10)
   par(mfrow = c(2, 1), mar = c(3, 4.2, 2.4, 1), mgp = c(2.6, 0.6, 0), tcl = -0.25,
       col.axis = ink, col.lab = ink, fg = muted, las = 1)
   tick <- seq(as.Date("2023-01-01"), as.Date("2025-10-01"), by = "3 months")
