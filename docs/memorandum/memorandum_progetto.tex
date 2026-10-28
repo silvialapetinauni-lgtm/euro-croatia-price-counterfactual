@@ -19,11 +19,22 @@
 
 \title{MEMORANDUM DI PROGETTO}
 \author{}
-\date{Versione 2.14 --- 24 ottobre 2026}
+\date{Versione 2.15 --- 28 ottobre 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.5cm}
+
+\nota{\textbf{Cosa cambia nella v2.15} (28 ottobre). \textbf{Fase 2 chiusa} (PR \#13--\#19) e scelte della CV approvate dal gruppo il 28 ottobre, \emph{prima di guardare qualsiasi stima della Fase 3}; elenco completo in \texttt{docs/scelte\_cv.md}.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Bai e Ng nella CV} (PR \#15): tre scelte di implementazione e un limite. Coincide con Bai e Wang fino alle origini di giugno 2018; dopo, il 2° fattore del blocco tall (inflazione 2021--2022) non esiste nel blocco wide (Assunzione C) e la previsione a 36 mesi peggiora (Sezione~\ref{sec:baing}).
+  \item \textbf{Regola per Bai e Ng nella Fase 3:} prima di ogni stima sulla Croazia si calcola $\rho_2$; Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ (Sezione~\ref{sec:rho2}).
+  \item \textbf{$k = 14$ (standardizzato) e $k = 21$ (non standardizzato)} per PCR e FarmTreat, griglia allargata a 40 (PR \#17; Sezione~\ref{sec:cvris}).
+  \item \textbf{Stagionalità di \texttt{CP111}: due blocchi} (deciso il 28 ottobre), per coerenza con \texttt{TOTAL} e con la regola della v2.12; il confronto con le altre stagionalità resta in appendice (Sezione~\ref{sec:trasf}).
+  \item \textbf{\texttt{CP111}: solo un test secondario all'impatto} (gennaio 2023), con la lettura dei risultati fissata prima (Sezione~\ref{sec:esiti}); il cumulato è descrittivo.
+  \item \textbf{Risultati della CV della Fase 2} (Sezione~\ref{sec:cvris}) e \textbf{nuovo effetto minimo rilevabile} (Tabella~\ref{tab:mde}); Bai e Wang e Bai e Ng non si usano per il cumulato a dicembre 2025.
+  \item \textbf{Tolto Diebold--Mariano:} i metodi si confrontano solo con l'RMSE della CV, con il sottocampione fino a giugno 2018 come controllo di stabilità.
+\end{enumerate}}
 
 \nota{\textbf{Cosa cambia nella v2.14} (24 ottobre, sera). Nessuna scelta di metodo nuova: si registra il lavoro della Fase 2 fatto da Giulia (step 2.1--2.3) e tre evidenze che servono agli step successivi.
 \begin{enumerate}[leftmargin=*]
@@ -406,7 +417,7 @@ Sottoclasse & \texttt{CP01111} & voce ancora più fine & molte \\
   \item \textbf{Errori idiosincratici indipendenti tra unità (Assunzione A.3).} Ai gruppi le voci ``sorelle'' dello stesso paese e della stessa divisione hanno residui correlati (0,13 contro 0,06 tra paesi diversi, Tabella~\ref{tab:livelli-struttura}; confermato nelle diagnostiche della Fase 1b, anche con $k = 2$, 3 e 4); alle divisioni questa correlazione a blocchi sparisce. È la stessa logica con cui Ahn e Luciani (2024, Sez.~2.1) aggregano le serie costruite dalla stessa fonte: correlazione idiosincratica ``fittizia'' viene scambiata per comunanza e distorce la stima (Boivin e Ng, 2006; Luciani, 2014).
   \item \textbf{Fattori forti e pochi.} La regressione post di Bai e Wang stima $k+1$ coefficienti su 36 mesi: servono pochi fattori ben separati. Alle divisioni lo scree plot ha un gomito chiaro dopo il 2° fattore e i criteri quasi coincidono (1 e 2); ai gruppi c'è un solo fattore forte e poi una curva piatta, e i criteri non sono d'accordo (1 e 3).
   \item \textbf{Fattori interpretabili.} Alle divisioni il 2° fattore è quasi tutto trasporti (carburanti): lo shock energetico ha un fattore suo. Ai gruppi, con 3 fattori, un pezzo di energia resta fuori e il lasso lo deve ``rattoppare'' (Tabella~\ref{tab:livelli-lasso}): Bai e Wang, che non ha il lasso, lo perderebbe.
-  \item \textbf{Il controfattuale pre è anche più preciso a 12 mesi} (\texttt{TOTAL} 1,06 contro 1,29; \texttt{CP111} 1,09 contro 1,10). A 36 mesi su \texttt{TOTAL} va peggio (4,07 contro 3,42): va detto.
+  \item \textbf{Il controfattuale pre è anche più preciso a 12 mesi} (\texttt{TOTAL} 1,06 contro 1,29; \texttt{CP111} 1,09 contro 1,10). A 36 mesi su \texttt{TOTAL} va peggio (4,07 contro 3,42): va detto. \textbf{(v2.15)} Numeri della v2.8, che hanno motivato l'opzione B; la CV della Fase 2 ritrova esattamente quelli di \texttt{TOTAL} alle divisioni con $k = 2$ (1,06 e 4,07).
 \end{enumerate}
 
 \paragraph{Perché ai gruppi per PCR e FarmTreat: le ipotesi del paper.}
@@ -488,7 +499,7 @@ Serie & Modello & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
  & Bai e Wang pre, $k$ di Bai e Ng (3 / 2) & 0,32 & 1,10 & 2,09 & 0,33 & 1,09 & 2,27 \\
 \bottomrule
 \end{tabular}
-\caption{RMSE della CV sul livello dei prezzi (punti percentuali), $k$ della CV = 14 (gruppi) e 15 (divisioni). \texttt{CP111} senza le finestre con gennaio 2017 (IVA), con la stagionalità della v2.8 (un solo set + gradino): \textbf{da ricalcolare con i due blocchi della v2.11}. Il benchmark non dipende dal livello dei controlli.}
+\caption{RMSE della CV sul livello dei prezzi (punti percentuali), $k$ della CV = 14 (gruppi) e 15 (divisioni). \texttt{CP111} senza le finestre con gennaio 2017 (IVA), con la stagionalità della v2.8 (un solo set + gradino): \textbf{v2.15:} confronto della v2.8 che ha motivato l'opzione B, non ricalcolato (i pannelli incrociati sono una robustezza in appendice). I numeri della Fase 2 sono nelle Tabelle~\ref{tab:cv-fase2-total} e~\ref{tab:cv-fase2-cp111}. Il benchmark non dipende dal livello dei controlli.}
 \label{tab:livelli-cv}
 \end{table}
 
@@ -540,13 +551,13 @@ $k$ & gruppi & divisioni & gruppi & divisioni \\
 14 & 0,4 & 0 & 1,2 & 0,1 \\
 \bottomrule
 \end{tabular}
-\caption{Numero medio di serie di controllo selezionate dal lasso di FarmTreat nella CV (BIC su modelli con al massimo $n/4$ serie). Per \texttt{TOTAL} ai gruppi con $k = 1$ il lasso riduce l'errore a 12 mesi da 1,25 a 1,05; con $k = 3$ da 1,29 a 1,22; da $k = 5$ in su FarmTreat e PCR coincidono.}
+\caption{v2.8: numero medio di serie di controllo selezionate dal lasso di FarmTreat nella CV (BIC su modelli con al massimo $n/4$ serie). Per \texttt{TOTAL} ai gruppi con $k = 1$ il lasso riduce l'errore a 12 mesi da 1,25 a 1,05; con $k = 3$ da 1,29 a 1,22; da $k = 5$ in su FarmTreat e PCR coincidono.}
 \label{tab:livelli-lasso}
 \end{table}
 
 \noindent Con pochi fattori ai gruppi il lasso recupera soprattutto carburanti (Lituania, Cipro): un pezzo di shock energetico che 3 fattori non catturano. Alle divisioni non trova mai nulla per \texttt{TOTAL}. Per \texttt{CP111} 0--2 serie senza legame economico e nessun miglioramento: la previsione di Luciani (2014) per le serie disaggregate, da noi, non si verifica.
 
-\nota{I numeri di struttura di questa sezione (varianza spiegata, criteri per $k$, correlazione dei residui, quote 72\% e 50\%) sono stati riprodotti in R nelle diagnostiche della Fase 1b (\texttt{docs/fase1\_dati/diagnostiche\_fattori.md}). I numeri della CV vengono dal calcolo del 15 ottobre e \textbf{vanno rifatti nella Fase 2}, con la stagionalità a due blocchi per \texttt{CP111} e affiancati dalla versione non standardizzata (Sezione~\ref{sec:standard}).}
+\nota{I numeri di struttura di questa sezione (varianza spiegata, criteri per $k$, correlazione dei residui, quote 72\% e 50\%) sono stati riprodotti in R nelle diagnostiche della Fase 1b (\texttt{docs/fase1\_dati/diagnostiche\_fattori.md}). I numeri della CV di questa sezione vengono dal calcolo del 15 ottobre (v2.8) e restano come motivazione dell'opzione B. \textbf{v2.15:} la CV è stata rifatta nella Fase 2 con le scelte attuali, anche senza standardizzazione (Sezione~\ref{sec:cvris}); il lasso al $k$ scelto è nella Sezione~\ref{sec:farmtreat}.}
 
 \subsection{Serie complete: la regola per paese $\times$ voce}\label{sec:completezza}
 \begin{itemize}
@@ -579,7 +590,7 @@ Per ogni serie si sottrae a ogni mese la media del suo mese di calendario:
 
 \flag{tutto il gruppo}{\textbf{Onestà sulla data.} Il 2013 è stato trovato \emph{prima} nei dati (test $F$ cercando la data) e solo \emph{dopo} lo abbiamo collegato all'ingresso nell'UE. Nel paper va scritto così: ``la data è suggerita dai dati e ha una spiegazione istituzionale'', non ``scelta a priori per l'adesione''. All'orale è la risposta giusta a ``non l'avete cercata nei dati?''. Il valore critico del test resta quello con la data cercata (circa 2,5--2,7).}
 
-\paragraph{Conseguenza per \texttt{CP111}: il gradino del 2013 si toglie.} Le medie del secondo blocco hanno per costruzione la media del 2013--2022, quindi tolgono già lo spostamento dell'inflazione media dei ristoranti: il gradino della v2.8 diventerebbe (quasi) collineare e si elimina. Ora \texttt{CP111} e \texttt{TOTAL} hanno lo stesso trattamento, più semplice da spiegare. Differenza sottile da sapere: il gradino toglieva solo lo spostamento \emph{non spiegato dai fattori}, le medie a blocchi tolgono tutto lo spostamento croato. Per \texttt{CP111} il test $F$ sul cambio di \emph{forma} della stagionalità non è significativo ($F = 1{,}53$ al netto dei fattori): i due blocchi costano 12 parametri in più ma la CV dirà se l'errore peggiora. \textbf{Da rifare in CV} (Sezione~\ref{sec:cvris}). \textbf{v2.14:} la CV della Fase 2 dice che l'errore peggiora (Tabella~\ref{tab:cv-cp111}); la scelta si rivede nello step 2.7.
+\paragraph{Conseguenza per \texttt{CP111}: il gradino del 2013 si toglie.} Le medie del secondo blocco hanno per costruzione la media del 2013--2022, quindi tolgono già lo spostamento dell'inflazione media dei ristoranti: il gradino della v2.8 diventerebbe (quasi) collineare e si elimina. Ora \texttt{CP111} e \texttt{TOTAL} hanno lo stesso trattamento, più semplice da spiegare. Differenza sottile da sapere: il gradino toglieva solo lo spostamento \emph{non spiegato dai fattori}, le medie a blocchi tolgono tutto lo spostamento croato. Per \texttt{CP111} il test $F$ sul cambio di \emph{forma} della stagionalità non è significativo ($F = 1{,}53$ al netto dei fattori): i due blocchi costano 12 parametri in più ma la CV dirà se l'errore peggiora. \textbf{Da rifare in CV} (Sezione~\ref{sec:cvris}). \textbf{v2.14:} la CV della Fase 2 dice che l'errore peggiora (Tabella~\ref{tab:cv-cp111}). \textbf{v2.15, deciso il 28 ottobre 2026: si tengono i due blocchi}, per restare coerenti con \texttt{TOTAL} e con la regola della v2.12 (nessuna scelta presa guardando \texttt{CP111}). Si accetta una CV di \texttt{CP111} più debole a 12 e 36 mesi; a $h = 1$, l'unico orizzonte del test di \texttt{CP111}, le tre stagionalità danno quasi lo stesso errore. Il confronto resta in appendice, senza stime della Fase 3 con il gradino.
 
 \paragraph{Procedura, passo per passo.}
 \begin{enumerate}
@@ -640,6 +651,8 @@ Data & IVA sulla ristorazione & Gennaio di \texttt{CP111} \\
 \end{enumerate}
 
 \paragraph{Cosa può cambiare nelle previsioni, e perché non è scontato.} Non standardizzare non è per forza peggio per il controfattuale: se le serie volatili (energia) sono proprio quelle che muovono l'inflazione croata, un fattore dominato da loro può prevedere bene \texttt{TOTAL}. Per \texttt{CP111} ci aspettiamo il contrario. È una domanda empirica, ed è per questo che il prof vuole il confronto. Nelle simulazioni di Bai e Ng (2021, Tab.~1--2) i dati solo centrati danno errori leggermente più bassi di quelli standardizzati, ma in un caso diverso (medie e deviazioni stimate su pochi dati per i buchi); con i nostri pannelli completi questo argomento non vale. Ahn e Luciani (2024) non standardizzano ma stimano con verosimiglianza (algoritmo EM) con una varianza idiosincratica diversa per ogni serie, che pesa meno le serie rumorose: è un terzo modo di risolvere lo stesso problema, fuori dal nostro perimetro (niente EM e Kalman, Sezione~\ref{sec:perche-statico}).
+
+\paragraph{Esito nella CV (v2.15).} Per \texttt{TOTAL} la standardizzazione è giustificata: con il proprio $k$ (21) la PCR non standardizzata ha un RMSE relativo al benchmark di 0,89 a 12 mesi e 1,02 a 36, contro 0,45 e 0,23 della versione standardizzata, e sottostima i prezzi di 3,4 punti a 36 mesi. Anche Bai e Wang e Bai e Ng peggiorano a 36 mesi (1,48--1,49). Per \texttt{CP111} a 36 mesi tutti i metodi non standardizzati sono molto peggio del benchmark (Tabelle~\ref{tab:cv-fase2-total} e~\ref{tab:cv-fase2-cp111}).
 
 \flag{chi scrive il codice}{Due trappole pratiche. (1) \texttt{glmnet} \textbf{standardizza per default} (\texttt{standardize = TRUE}): nella versione ``non standardizzata'' del lasso di FarmTreat va messo \texttt{standardize = FALSE}, altrimenti le due versioni del lasso coincidono. \textbf{Attenzione:} la funzione \texttt{lasso\_bic} di \texttt{R/fase1\_scelte\_trasformazioni/05\_cv\_dummy\_standardizzazione.R} non lo fa; va corretta quando si riusa nella Fase 2. (2) \texttt{prcomp} non standardizza per default (\texttt{scale. = FALSE}): nella versione principale va messo \texttt{scale. = TRUE}. Le regressioni OLS della serie croata e il benchmark non cambiano: la serie croata resta sempre in punti percentuali, così l'effetto si legge in punti percentuali.}
 
@@ -1068,7 +1081,7 @@ Meccanicamente è una \textbf{PCR fatta due volte} (Libro §8.4; ISLR 6.3.1): la
 
 \paragraph{Le componenti idiosincratiche servono?} Si riportano quante e quali serie seleziona il lasso e l'RMSE di FarmTreat contro PCR nella CV.
 
-\paragraph{Esito nella CV (v2.8).} Con $k = 14$ il lasso non seleziona nulla per \texttt{TOTAL} e 1--4 serie senza legame economico per \texttt{CP111} nel 34\% delle origini; RMSE di FarmTreat e PCR quasi uguali. Nel paper va detto che il controfattuale di FarmTreat è di fatto quello della PCR. \textbf{Correzione (v2.14, CV della Fase 2):} per \texttt{TOTAL}, versione standardizzata, il lasso seleziona almeno una serie in 20 origini su 61 (quasi sempre \texttt{ES\_CP073}, servizi di trasporto in Spagna), ma la previsione si sposta in media di meno di 0,01 punti al mese e l'RMSE resta quello della PCR (0,41 a $h = 12$): la conclusione non cambia. Per \texttt{CP111} seleziona 1--7 serie nel 33\% delle origini.
+\paragraph{Esito nella CV (v2.15, Fase 2, $k$ scelto).} Il lasso seleziona raramente, e serie senza legame economico. Per \texttt{TOTAL}, versione standardizzata ($k = 14$), almeno una serie in 20 origini su 61, quasi sempre \texttt{ES\_CP073} (Spagna, servizi di trasporto passeggeri); la previsione si sposta in media di 0,008 punti al mese dalla PCR (al massimo 0,35 punti sul livello a 36 mesi, in una sola origine) e l'RMSE resta quello della PCR (0,41 a $h = 12$). Nella versione non standardizzata ($k = 21$) non seleziona mai nulla. Per \texttt{CP111} (standardizzato) 1--7 serie nel 33\% delle origini, senza legame con ristoranti e bar (per esempio giornali in Grecia, utensili in Belgio), e diverse da un'origine all'altra; non standardizzato, 2 serie in 9 origini. \textbf{Il controfattuale di FarmTreat è di fatto quello della PCR}, e nel paper va detto così. Dettagli in \texttt{docs/fase2\_cv/controlli\_11\_lasso\_mde.md}; i nomi delle voci ECOICOP sono una traduzione nostra, da verificare.
 
 \paragraph{Ipotesi.} Controlli non trattati (Assunzione~1); stazionarietà e dipendenza debole nel tempo (Assunzione~3).
 
@@ -1119,6 +1132,24 @@ Il paper prevede anche covariate $x_{it}$ con un primo passo a effetti fissi int
 
 \paragraph{Cosa entra nella CV.} Il controfattuale tall-wide (con e senza ristima) entra nella CV come gli altri, con le due versioni (standardizzata e no). Nelle simulazioni del paper (Tab.~1--2) la ristima riduce sempre l'errore.
 
+\paragraph{Scelte di implementazione (v2.15, PR \#15).} Tre scelte che il paper non fissa per il nostro caso:
+\begin{enumerate}
+  \item \textbf{La serie croata è trattata come i controlli} nella PCA del blocco largo: standardizzata con media e deviazione standard fino all'origine nella versione standardizzata, solo centrata in quella non standardizzata; il controfattuale si riporta poi in punti percentuali. Il paper tratta il pannello in modo uniforme.
+  \item \textbf{Gennaio 2017 di \texttt{CP111} è una cella mancante}: fuori dal blocco largo e riempito nella ristima. È l'equivalente dell'impulso degli altri metodi (un impulso in OLS equivale a togliere l'osservazione).
+  \item \textbf{La costante rende nulla la media del residuo croato nel pre}, come l'intercetta di Bai e Wang: i fattori del blocco alto sono centrati su tutti i mesi, non sul solo pre, e rimettere soltanto la media croata sposterebbe la previsione di un livello costante.
+\end{enumerate}
+Controlli: la variante a proiezione coincide esattamente con Bai e Wang pre; con i dati croati dopo l'origine sostituiti da numeri casuali le previsioni non cambiano.
+
+\paragraph{Cosa trova la CV (v2.15).} \textbf{Fino alle origini di giugno 2018 Bai e Ng coincide con Bai e Wang}, come previsto: a 36 mesi l'RMSE di \texttt{TOTAL} è 3,58 contro 3,59 (\texttt{CP111}: 3,18 contro 3,17). \textbf{Dalle origini di luglio 2018 si stacca e la previsione a 36 mesi peggiora} (\texttt{TOTAL} 5,81 contro 5,03; \texttt{CP111} 7,61 contro 4,53). Il motivo: il blocco alto arriva fino a luglio 2021 e oltre e contiene l'inflazione 2021--2022, che crea un 2° fattore forte; il blocco largo si ferma all'origine e quel fattore non lo contiene. Il primo fattore si riallinea sempre (1ª correlazione canonica tra fattori alti e larghi $\ge 0{,}99$), il secondo no (2ª correlazione canonica 0,05--0,30 dalle origini di novembre 2018, contro 0,89 in media prima). Non è uno scambio tra i fattori, che la rotazione correggerebbe: è l'\textbf{Assunzione C} (fattori forti in ogni blocco) che non regge. La ristima recupera circa un quarto della distanza, solo a 36 mesi. Nell'applicazione vera il blocco largo arriva a dicembre 2022 e contiene già il 2021--2022: la CV è probabilmente più severa della stima finale. Dettagli in \texttt{docs/fase2\_cv/controlli\_07\_cv\_previsioni.md}.
+
+\paragraph{Regola per la Fase 3 (v2.15, decisa il 28 ottobre 2026).}\label{sec:rho2} \textbf{Prima di qualsiasi stima sulla Croazia} si calcolano le correlazioni canoniche $\rho_1 \ge \rho_2$ tra i due fattori della PCA alta (solo i controlli delle divisioni, 2005--2025) e quelli della PCA larga (controlli e Croazia, 2005--2022), sui mesi pre. \textbf{Bai e Ng ($k = 2$) si usa nel testo solo se $\rho_2 \ge 0{,}71$} ($= 1/\sqrt{2}$, cioè $\rho_2^2 \ge 0{,}5$).
+\begin{itemize}
+  \item \textbf{Motivazione.} $\rho_2^2$ è l'$R^2$ della direzione meno condivisa tra le due PCA: chiediamo che almeno metà della sua variazione sia comune, così che la rotazione tra PCA alta e larga sia affidabile (Assunzione C). È una regola decisionale fissata in anticipo, non un test statistico.
+  \item \textbf{Nella CV la soglia è prudente:} in tutte le 41 origini con $\rho_2 \ge 0{,}71$ Bai e Ng resta entro 0,15 punti da Bai e Wang sul livello a 36 mesi (\texttt{TOTAL}, standardizzato); delle 20 origini sotto soglia, in 8 la rotazione fallisce (distanza oltre 0,5 punti, fino a 1,7), le altre sarebbero andate bene. Non ha mai accettato una rotazione che fallisce, ma ne scarta alcune che funzionano.
+  \item \textbf{Se $\rho_2 \ge 0{,}71$:} Bai e Ng si usa come previsto, anche come ponte tra Bai e Wang e FarmTreat. \textbf{Se $\rho_2 < 0{,}71$:} Bai e Ng va in appendice e nel testo l'effetto medio si presenta con Bai e Wang e FarmTreat, senza altre versioni di Bai e Ng (nessun metodo da cui si legge un risultato nel testo, né un suo sostituto, si usa senza essere stato valutato nella CV).
+  \item Si applica alla specificazione principale (\texttt{TOTAL}, standardizzato). \textbf{Si riportano sempre $\rho_1$ e $\rho_2$} e l'$R^2$ della rotazione per fattore, non solo l'esito della regola; per \texttt{CP111} e per la versione non standardizzata come descrittivi.
+\end{itemize}
+
 \nota{\textbf{Frase per l'orale:} ``Bai e Ng vedono il controfattuale come un problema di completamento di matrice: la Croazia senza euro dopo il 2022 è un blocco mancante del pannello. A differenza del matrix completion del machine learning, non serve che le celle manchino a caso, ed è il nostro caso, perché l'euro arriva per tutti i mesi alla fine. Con una sola serie trattata il controfattuale è vicino alla PCR, e lo verifichiamo; il guadagno è un intervallo analitico per l'effetto medio osservato meno controfattuale, che non dipende dalla regressione sui soli 36 mesi post.''}
 
 %---------------------------------------------------------------------
@@ -1141,7 +1172,7 @@ Correzione idiosincratica & no & sì (lasso) & no \\
 Ipotesi chiave & errori indipendenti tra unità (A.3); fattori invariati dall'euro; $T_0$, $T_1$ grandi & fattori + residui sparsi; stazionarietà; $T_0$ grande & fattori forti in ogni blocco; stazionarietà a blocchi; $N_0$, $T_0$ grandi; nessuna ipotesi sui dati mancanti \\
 Inferenza & analitica mese per mese (Prop.~1); cumulato con placebo & blocchi di residui del pre & analitica per l'effetto medio (Sez.~5.2), se $\rho_2 \ge 0{,}71$ (v2.15); mese per mese solo con rumore normale \\
 Domande a cui risponde & effetto medio, spostamento della costante & impatto a gennaio 2023, percorso mensile, persistenza & effetto medio sui 36 mesi con intervallo; verifica del controfattuale \\
-Punto debole da noi & $T_1 = 36$; un cambio di regime post-2021 diventa ``effetto'' & effetto mensile rumoroso; $\hat\theta \approx 0$, quindi di fatto PCR & con un solo trattato è quasi una PCR \\
+Punto debole da noi & $T_1 = 36$; un cambio di regime post-2021 diventa ``effetto'' & effetto mensile rumoroso; $\hat\theta \approx 0$, quindi di fatto PCR & con un solo trattato è quasi una PCR; la rotazione fallisce se un fattore del post manca nel pre (CV: origini da metà 2018) \\
 Corso & PCR (Libro §8.4) & PCR + lasso (Libro §11) & PCA, fattori (Slides 4) \\
 \bottomrule
 \end{tabularx}
@@ -1206,18 +1237,30 @@ Synthetic control & 1 & 2 & 3 & 3 & --- \\
 \end{itemize}
 Un risultato nullo ben presentato è un buon risultato: dimostra che sappiamo misurare quanto il nostro metodo può vedere.
 
-\paragraph{2. \texttt{CP111}: la domanda secondaria ``leggera''.} Ristoranti e bar, per il meccanismo dell'arrotondamento: prezzi unitari bassi, esposti nei menu, arrotondati dopo la conversione da kune a euro (Hobijn, Ravenna e Tambalotti, 2006, per il 2002). Perché vale la pena tenerla:
+\paragraph{2. \texttt{CP111}: test secondario all'impatto (v2.15).} Ristoranti e bar, per il meccanismo dell'arrotondamento: prezzi unitari bassi, esposti nei menu, arrotondati dopo la conversione da kune a euro (Hobijn, Ravenna e Tambalotti, 2006, per il 2002). Perché vale la pena tenerla:
 \begin{itemize}
   \item \textbf{è l'unica serie dove si può vedere un effetto}: l'effetto plausibile nei ristoranti è più grande che sul totale (\textbf{da verificare} quanto fossero grandi i salti dei ristoranti nei changeover precedenti), e l'effetto minimo rilevabile all'impatto è circa 0,9 punti;
   \item \textbf{racconta il meccanismo}: un effetto su \texttt{CP111} e non su \texttt{TOTAL} è coerente con l'arrotondamento, che riguarda poche voci;
   \item \textbf{costa poco}: dati già pronti (colonna \texttt{HR\_CP111}, \texttt{benchmark\_CP111\_destag}, impulso di gennaio 2017), stessi script con un'altra $y$; nessun paniere da costruire.
 \end{itemize}
 
-\paragraph{Cosa vuol dire ``leggera''.}
+\paragraph{Il test di \texttt{CP111} (v2.15, deciso il 28 ottobre 2026).} \texttt{TOTAL} resta l'analisi principale e completa (percorso mensile, cumulato, effetto medio). Per \texttt{CP111} il risultato principale è \textbf{solo l'impatto a gennaio 2023} ($h = 1$):
+\begin{enumerate}
+  \item \textbf{controfattuale:} FarmTreat, $k = 14$, versione standardizzata, stimato fino a dicembre 2022;
+  \item \textbf{effetto} = osservato meno previsto a gennaio 2023, in punti sul livello dei prezzi;
+  \item \textbf{significatività}, in due modi: $t$ = effetto / RMSE a $h = 1$ della CV di \texttt{CP111} (0,334), soglia 1,96; e il \textbf{p-value empirico} a due code $p = (1 + \#\{|e| \ge |\text{effetto}|\})/61$, sui 60 errori della CV a $h = 1$ (senza la finestra con gennaio 2017), contando l'effetto vero come uno dei 61 casi (minimo $1/61 \approx 0{,}016$);
+  \item \textbf{robustezza:} lo stesso test con il benchmark OLS e con Bai e Wang, ciascuno con i propri errori della CV.
+\end{enumerate}
+Il cumulato di \texttt{CP111} a 12 e 36 mesi va in appendice, solo descrittivo. Restano: lo stesso $k$ scelto su \texttt{TOTAL}, nessuna robustezza specifica per \texttt{CP111}, nessuna scelta presa guardando \texttt{CP111}, i placebo nel tempo per l'argomento della tempistica (Sezione~\ref{sec:minacce}).
+
+\paragraph{Come si legge il risultato di \texttt{CP111} (fissato prima delle stime).}
 \begin{itemize}
-  \item \textbf{Si fa:} gli stessi tre metodi e il benchmark; la stessa CV, con lo stesso $k$ scelto su \texttt{TOTAL}; il percorso mese per mese di FarmTreat; i placebo nel tempo, che servono per l'argomento della tempistica (Sezione~\ref{sec:minacce}).
-  \item \textbf{Non si fa:} nessuna robustezza specifica per \texttt{CP111}, nessun test in più, nessuna scelta presa guardando \texttt{CP111}. Le uniche specificità sono già nei dati: l'impulso di gennaio 2017 (IVA) e l'esclusione di quel mese dalle medie stagionali.
+  \item \textbf{0,65 punti} (FarmTreat; 0,72 con il benchmark, 0,66 con Bai e Wang) è la \textbf{soglia di significatività sull'effetto stimato} ($|t| \ge 1{,}96$). \textbf{0,9 punti} è l'\textbf{effetto minimo rilevabile}: riguarda l'effetto \emph{vero} e descrive la potenza del test (un effetto vero di 0,9 punti si trova significativo l'80\% delle volte); non è una soglia sul risultato.
+  \item \textbf{Significativo e positivo:} ``aumento significativo dei prezzi dei ristoranti all'impatto''.
+  \item \textbf{Significativo e negativo:} ``diminuzione significativa dei prezzi dei ristoranti all'impatto''. Il meccanismo atteso del cambio di moneta (arrotondamenti, costi di cambio dei listini) predice aumenti: un effetto negativo va discusso come risultato inatteso, considerando prima altre spiegazioni (altri shock croati di gennaio 2023, problemi di misura), e non attribuito all'euro senza ulteriori verifiche.
+  \item \textbf{Non significativo:} ``escludiamo effetti dell'ordine di 0,9 punti o più, che avremmo visto con buona probabilità; effetti più piccoli restano possibili''. \textbf{Mai} ``l'euro non ha avuto effetto''.
 \end{itemize}
+Dal 1° gennaio 2023 la Croazia è entrata anche in Schengen: l'effetto stimato include tutto ciò che è successo alla Croazia in quel mese; l'euro è il candidato principale (Sezione~\ref{sec:minacce}).
 
 \nota{\textbf{Attenzione ai test multipli.} Con due serie aumentano le occasioni di trovare un risultato ``significativo'' per caso. Per questo la gerarchia va fissata \emph{prima} delle stime e rispettata nel paper: il risultato principale è quello su \texttt{TOTAL}; un effetto su \texttt{CP111} si presenta come evidenza sul meccanismo, non come ``il'' risultato del progetto. Il turismo del 2023 colpisce proprio i ristoranti: per \texttt{CP111} è la minaccia più seria (Sezione~\ref{sec:minacce}).}
 
@@ -1332,67 +1375,100 @@ Bai e Ng con ristima & rel. & rel. & rel. & rel. & rel. & rel. \\
 
 \subsection{Usi}
 \begin{enumerate}
-  \item \textbf{Scelta di $k$} per PCR e FarmTreat: RMSE di \texttt{TOTAL} a $h = 12$ (v2.12: prima era la media di \texttt{TOTAL} e \texttt{CP111}). Lo stesso $k$ si usa poi anche per \texttt{CP111}, che non entra in nessuna scelta. Nella v2.8 il minimo era comunque guidato da \texttt{TOTAL} ($k = 14$): va controllato che resti 14.
+  \item \textbf{Scelta di $k$} per PCR e FarmTreat: RMSE di \texttt{TOTAL} a $h = 12$ (v2.12: prima era la media di \texttt{TOTAL} e \texttt{CP111}). Lo stesso $k$ si usa poi anche per \texttt{CP111}, che non entra in nessuna scelta. \textbf{Risultato (v2.15, PR \#17):} $k = 14$ nella versione standardizzata e $k = 21$ in quella non standardizzata, uguale per PCR e FarmTreat; la griglia è stata allargata da 20 a 40 ($40 = 120/3$: circa 3 mesi per parametro nella finestra più corta) perché nella versione non standardizzata il minimo era sul bordo. In quella standardizzata $k = 14$ è un minimo stretto ($k = 13$: +20\%, $k = 15$: +7\% di RMSE a 12 mesi), ma tutta la zona tra 14 e 22 batte nettamente il benchmark: va letto come ``una dozzina abbondante di fattori'', non come un numero esatto. In quella non standardizzata la curva è piatta ($k$ tra 10 e 26 entro il 5\% del minimo).
   \item \textbf{Confronto dei metodi e delle due versioni} (standardizzata e no).
   \item \textbf{Serie selezionate dal lasso.}
   \item \textbf{Effetto minimo rilevabile}: circa $2{,}8\,\text{RMSE}_{s,h}$ (potenza 80\%, test al 5\%).
 \end{enumerate}
 
-\subsection{Risultati (v2.8, 12 ottobre 2026) e cosa va rifatto}\label{sec:cvris}
+\subsection{Risultati della CV della Fase 2 (v2.15)}\label{sec:cvris}
 
-\flag{chi lancia la CV}{\textbf{Da rifare con le scelte della v2.11} (Fase 2, script in \texttt{R/fase2\_cv/}, numerazione da \texttt{07\_}): (1) \texttt{CP111} con i due blocchi stagionali e senza gradino; (2) Bai e Wang alle divisioni con $k = 2$ (i numeri sotto per le divisioni vengono dal confronto del 15 ottobre); (3) Bai e Ng; (4) tutto anche senza standardizzazione. I numeri di \texttt{TOTAL} ai gruppi non cambiano (aveva già i due blocchi). Il motore della CV esiste già in \texttt{R/fase1\_scelte\_trasformazioni/05\_cv\_dummy\_standardizzazione.R} (61 origini, due versioni, PCR e FarmTreat): va portato nella Fase 2 leggendo i file \texttt{\_inflazione\_grezza}, aggiungendo benchmark, Bai e Wang pre e Bai e Ng, e correggendo \texttt{standardize = FALSE} in \texttt{glmnet} (Sezione~\ref{sec:standard}).}
+\nota{\textbf{Fase 2 (v2.14--v2.15, PR \#13--\#19).} Script in \texttt{R/fase2\_cv/}: \texttt{07} previsioni della CV (benchmark OLS, Bai e Wang pre, PCR e FarmTreat con $k = 1, \dots, 40$, Bai e Ng con e senza ristima, versione standardizzata e non; medie stagionali e standardizzazione ricalcolate a ogni origine dai file grezzi); \texttt{08} errori sul livello e RMSE; \texttt{10} scelta di $k$; \texttt{09} tabelle; \texttt{11} lasso ed effetto minimo rilevabile; \texttt{12} stagionalità di \texttt{CP111}. Report in \texttt{docs/fase2\_cv/}, scelte in \texttt{docs/scelte\_cv.md}. Per \texttt{TOTAL} la CV ritrova esattamente i numeri della v2.8.}
 
-\nota{\textbf{Fase 2, step 2.1--2.3 (v2.14, Giulia, PR \#13).} Fatto quanto sopra tranne Bai e Ng: \texttt{R/fase2\_cv/07\_cv\_previsioni.R} legge i file \texttt{\_inflazione\_grezza}, ricalcola a ogni origine medie stagionali (croate fino all'origine, controlli e benchmark fino a origine + 36) e standardizzazione, e salva le previsioni mese per mese di benchmark, Bai e Wang pre, PCR e FarmTreat ($k = 1, \dots, 20$), nelle due versioni, con \texttt{glmnet(\dots, standardize = standardizza)}. Controlli superati: date delle origini, benchmark identico nelle due versioni, PCR e FarmTreat diversi, dati croati dopo l'origine sostituiti con numeri casuali senza effetto sulle previsioni. Per \texttt{TOTAL} i numeri della tabella sotto si ritrovano esattamente; con la stagionalità della v2.8 si ritrovano anche quelli di \texttt{CP111}. Report: \texttt{docs/fase2\_cv/controlli\_07\_cv\_previsioni.md}. Da fare (Silvia): Bai e Ng nello stesso ciclo e gli step 2.4--2.7.}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Standardizzato (principale)} & \multicolumn{3}{c}{Non standardizzato} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metodo & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+Benchmark OLS & 0,26 (+0,06) & 0,92 (+0,70) & 3,93 (+3,43) & \multicolumn{3}{c}{(uguale)} \\
+Bai e Wang pre & 0,88 (+0,08) & 1,16 (+0,87) & 1,04 (+3,81) & 0,99 (+0,07) & 1,21 (+0,53) & 1,49 (+4,55) \\
+PCR, $k$ della CV & 0,91 (+0,00) & 0,45 ($-$0,05) & 0,23 (+0,23) & 0,93 (+0,06) & 0,89 (+0,62) & 1,02 (+3,41) \\
+FarmTreat, $k$ della CV & 0,91 (+0,00) & 0,45 ($-$0,05) & 0,23 (+0,24) & 0,93 (+0,06) & 0,89 (+0,62) & 1,02 (+3,41) \\
+Bai e Ng tall-wide & 0,88 (+0,08) & 1,15 (+0,84) & 1,11 (+3,98) & 1,03 (+0,06) & 1,21 (+0,51) & 1,48 (+4,47) \\
+Bai e Ng con ristima & 0,88 (+0,08) & 1,16 (+0,87) & 1,08 (+3,93) & 1,00 (+0,07) & 1,21 (+0,53) & 1,49 (+4,53) \\
+\bottomrule
+\end{tabular}
+\caption{CV della Fase 2, \texttt{TOTAL}, tutte le origini (61, 61, 61 origini a $h = 1, 12, 36$). Bai e Wang pre e Bai e Ng alle divisioni con $k = 2$, PCR e FarmTreat ai gruppi. Benchmark: RMSE sul livello dei prezzi (punti percentuali); altri metodi: RMSE relativo al benchmark (sotto 1 il metodo lo batte). Tra parentesi l'errore medio sul livello, osservato meno previsto (positivo: il metodo sottostima i prezzi). $k$ di PCR e FarmTreat scelto dalla CV (RMSE di \texttt{TOTAL} a $h = 12$): $k = 14$ nella versione standardizzata, $k = 21$ in quella non standardizzata.}
+\label{tab:cv-fase2-total}
+\end{table}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Standardizzato (principale)} & \multicolumn{3}{c}{Non standardizzato} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metodo & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+Benchmark OLS & 0,37 (+0,01) & 1,19 ($-$0,20) & 2,15 (+0,18) & \multicolumn{3}{c}{(uguale)} \\
+Bai e Wang pre & 0,92 (+0,08) & 0,97 (+0,51) & 1,82 (+3,23) & 0,91 (+0,07) & 0,98 (+0,39) & 2,95 (+4,50) \\
+PCR, $k$ della CV & 0,91 (+0,08) & 1,04 (+0,55) & 1,26 (+1,62) & 0,92 (+0,09) & 0,98 (+0,63) & 2,06 (+3,72) \\
+FarmTreat, $k$ della CV & 0,91 (+0,08) & 1,03 (+0,51) & 1,25 (+1,58) & 0,92 (+0,09) & 0,98 (+0,64) & 2,06 (+3,72) \\
+Bai e Ng tall-wide & 0,92 (+0,08) & 0,96 (+0,53) & 2,72 (+4,31) & 0,91 (+0,07) & 0,98 (+0,38) & 2,95 (+4,48) \\
+Bai e Ng con ristima & 0,92 (+0,08) & 0,98 (+0,52) & 2,49 (+4,07) & 0,91 (+0,07) & 0,98 (+0,38) & 2,95 (+4,49) \\
+\bottomrule
+\end{tabular}
+\caption{CV della Fase 2, \texttt{CP111}, tutte le origini (60, 49, 36 origini a $h = 1, 12, 36$, senza le finestre che contengono gennaio 2017). Bai e Wang pre e Bai e Ng alle divisioni con $k = 2$, PCR e FarmTreat ai gruppi. Benchmark: RMSE sul livello dei prezzi (punti percentuali); altri metodi: RMSE relativo al benchmark (sotto 1 il metodo lo batte). Tra parentesi l'errore medio sul livello, osservato meno previsto (positivo: il metodo sottostima i prezzi). $k$ di PCR e FarmTreat scelto dalla CV (RMSE di \texttt{TOTAL} a $h = 12$): $k = 14$ nella versione standardizzata, $k = 21$ in quella non standardizzata.}
+\label{tab:cv-fase2-cp111}
+\end{table}
+
+\paragraph{Cosa dicono le tabelle.} Le 61 origini non sono indipendenti (nota sopra): si confrontano gli RMSE, senza test, e il sottocampione fino a giugno 2018 serve come controllo di stabilità.
+\begin{enumerate}
+  \item \textbf{L'alta dimensione serve su \texttt{TOTAL}} (la risposta a Barigozzi): PCR e FarmTreat con 14 fattori ai gruppi sbagliano meno della metà del benchmark a 12 mesi (0,45) e circa un quarto a 36 (0,23), e sono quasi senza distorsione (errore medio $+0{,}23$ punti a 36 mesi, contro $+3{,}43$ del benchmark). Il risultato regge sul sottocampione (0,32 e 0,26). Per \texttt{CP111} no: a 12 mesi FarmTreat è a 1,03, a 36 mesi nessun metodo batte il benchmark (FarmTreat 1,25), che per \texttt{CP111} è anche l'unico quasi senza distorsione.
+  \item \textbf{I modelli a 2 fattori (Bai e Wang, Bai e Ng) battono il benchmark solo a 1 mese} (0,88 su \texttt{TOTAL}); a 12 e 36 mesi no (1,04--1,16). È coerente con il ruolo di Bai e Wang: serve per l'effetto sistematico e per l'inferenza, non per avere il controfattuale più preciso. Va detto apertamente nel paper.
+  \item \textbf{Con pochi fattori \texttt{TOTAL} è sottostimato} (verificato alle divisioni con $k = 2$: errore medio di Bai e Wang $+0{,}87$ punti a 12 mesi e $+3{,}81$ a 36). Un effetto positivo di Bai e Wang e Bai e Ng su \texttt{TOTAL} a lungo orizzonte va letto con cautela.
+  \item \textbf{Bai e Ng coincide con Bai e Wang fino alle origini di giugno 2018} e se ne stacca dopo (Sezione~\ref{sec:baing}); la ristima aiuta solo dove la rotazione fallisce (\texttt{TOTAL} a 36 mesi da 1,11 a 1,08; \texttt{CP111} da 2,72 a 2,49).
+  \item \textbf{Il lasso di FarmTreat non aggiunge quasi nulla} (Sezione~\ref{sec:farmtreat}) e \textbf{la standardizzazione è giustificata} (Sezione~\ref{sec:standard}).
+\end{enumerate}
 
 \begin{table}[H]
 \centering
 \small
 \begin{tabular}{llccc}
 \toprule
-Stagionalità di \texttt{CP111} & Metodo & $h=1$ & $h=12$ & $h=36$ \\
+Stagionalità & Metodo & $h=1$ & $h=12$ & $h=36$ \\
 \midrule
-due blocchi (v2.11, attuale) & benchmark OLS & 0,37 & 1,19 & 2,15 \\
- & Bai e Wang pre, divisioni, $k=2$ & 0,34 & 1,15 & 3,91 \\
- & PCR, gruppi, $k=14$ & 0,33 & 1,24 & 2,71 \\
+due blocchi (scelta) & benchmark OLS (RMSE) & 0,37 & 1,19 & 2,15 \\
+ & Bai e Wang pre & 0,92 & 0,97 & 1,82 \\
+ & PCR, $k = 14$ & 0,91 & 1,04 & 1,26 \\
+ & FarmTreat, $k = 14$ & 0,91 & 1,03 & 1,25 \\
+ & Bai e Ng tall-wide & 0,92 & 0,96 & 2,72 \\
+ & Bai e Ng con ristima & 0,92 & 0,98 & 2,49 \\
 \midrule
-un set di medie & benchmark OLS & 0,37 & 1,21 & 2,07 \\
- & Bai e Wang pre & 0,33 & 1,01 & 2,89 \\
- & PCR, $k=14$ & 0,32 & 1,12 & 2,30 \\
+un set di medie & benchmark OLS (RMSE) & 0,37 & 1,21 & 2,07 \\
+ & Bai e Wang pre & 0,88 & 0,83 & 1,40 \\
+ & PCR, $k = 14$ & 0,87 & 0,92 & 1,11 \\
+ & FarmTreat, $k = 14$ & 0,88 & 0,92 & 1,11 \\
+ & Bai e Ng tall-wide & 0,89 & 0,82 & 2,51 \\
+ & Bai e Ng con ristima & 0,88 & 0,84 & 2,24 \\
 \midrule
-un set + gradino 2013 (v2.8) & benchmark OLS & 0,37 & 1,31 & 2,19 \\
- & Bai e Wang pre & 0,33 & 1,09 & 2,27 \\
- & PCR, $k=14$ & 0,32 & 1,02 & 2,02 \\
+un set + gradino 2013 (v2.8) & benchmark OLS (RMSE) & 0,37 & 1,31 & 2,19 \\
+ & Bai e Wang pre & 0,88 & 0,83 & 1,04 \\
+ & PCR, $k = 14$ & 0,86 & 0,78 & 0,92 \\
+ & FarmTreat, $k = 14$ & 0,86 & 0,78 & 0,92 \\
+ & Bai e Ng tall-wide & 0,88 & 0,82 & 2,04 \\
+ & Bai e Ng con ristima & 0,88 & 0,85 & 1,77 \\
 \bottomrule
 \end{tabular}
-\caption{v2.14: RMSE sul livello di \texttt{CP111} nella CV della Fase 2 con tre stagionalità, versione standardizzata, senza le finestre che contengono gennaio 2017 (60, 49 e 36 origini). Con i due blocchi nessun metodo batte il benchmark a 12 e 36 mesi; con la stagionalità della v2.8 la PCR lo batte. Provvisorio: la scelta si fa nello step 2.7.}
+\caption{v2.15: \texttt{CP111} nella CV della Fase 2 con tre stagionalità, versione standardizzata, senza le finestre che contengono gennaio 2017 (60, 49 e 36 origini). Benchmark: RMSE sul livello; altri metodi: RMSE relativo al benchmark della stessa stagionalità. Si tengono i due blocchi (deciso il 28 ottobre 2026, Sezione~\ref{sec:trasf}); la tabella va in appendice come documentazione, senza stime della Fase 3 con il gradino. Bai e Ng con il gradino usa un primo passo (coefficiente stimato come in Bai e Wang) solo per questo confronto. Script \texttt{R/fase2\_cv/12\_stagionalita\_cp111.R}.}
 \label{tab:cv-cp111}
 \end{table}
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{llccccc}
-\toprule
-Serie & Metodo & $k$ & $h=1$ & $h=12$ & $h=36$ & Relativo a $h=1, 12, 36$ \\
-\midrule
-\texttt{TOTAL} & benchmark OLS & -- & 0,26 & 0,92 & 3,93 & 1 \\
- & Bai e Wang pre, divisioni & 2 & 0,23 & 1,06 & 4,07 & 0,88 -- 1,15 -- 1,04 \\
- & PCR = FarmTreat, gruppi & 14 & 0,24 & 0,41 & 0,90 & 0,91 -- \textbf{0,45} -- \textbf{0,23} \\
-\midrule
-\texttt{CP111} & benchmark OLS & -- & 0,37 & 1,31 & 2,19 & 1 \\
-(senza IVA) & Bai e Wang pre, divisioni & 2 & 0,33 & 1,09 & 2,27 & 0,89 -- 0,83 -- 1,04 \\
- & PCR = FarmTreat, gruppi & 14 & 0,32 & 1,02 & 2,02 & 0,86 -- 0,78 -- 0,92 \\
-\bottomrule
-\end{tabular}
-\caption{RMSE sul livello dei prezzi (punti percentuali), serie standardizzate. \texttt{CP111} con la stagionalità della v2.8 e senza le finestre che contengono gennaio 2017 (60, 49 e 36 origini a $h = 1, 12, 36$).}
-\end{table}
-
-\paragraph{Cosa dice la tabella.}
-\begin{enumerate}
-  \item \textbf{L'alta dimensione serve} (la risposta a Barigozzi): per \texttt{TOTAL} con 14 fattori ai gruppi l'errore a 12 e 36 mesi è meno della metà del benchmark; per \texttt{CP111} il guadagno è 14--22\% a 1 e 12 mesi.
-  \item \textbf{Il controfattuale di Bai e Wang, con 2 fattori, non batte il benchmark su \texttt{TOTAL} a 12 e 36 mesi.} È coerente con il suo ruolo: Bai e Wang serve per l'effetto sistematico e per l'inferenza, non per avere il controfattuale più preciso. Va detto apertamente nel paper.
-  \item \textbf{Con pochi fattori \texttt{TOTAL} è sottostimato} (v2.8 ai gruppi con $k = 3$: errore medio $+0{,}7$ punti a 12 mesi e $+2{,}8$ a 36). Da verificare alle divisioni con $k = 2$: se resta, un effetto positivo di Bai e Wang e Bai e Ng su \texttt{TOTAL} a lungo orizzonte va letto con cautela.
-\end{enumerate}
 
 \begin{table}[H]
 \centering
@@ -1429,7 +1505,7 @@ Serie & Specificazione & Impatto ($h=1$) & Dic.~2023 ($h=12$) & Dic.~2025 ($h=36
 
 \begin{table}[H]
 \centering
-\small
+\footnotesize
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}}
 \toprule
 Scelta & Motivo & Effetto sulla stima \\
@@ -1466,7 +1542,7 @@ Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ ($\rho_2^2 \ge 0{,}5$), calcolato
 
 \subsection{Robustezza (versione ridotta)}
 \begin{itemize}
-  \item Numero di fattori $\pm 1$; per Bai e Wang anche $k = 1$; per FarmTreat $k = 13$ e $15$.
+  \item Numero di fattori $\pm 1$; per Bai e Wang anche $k = 1$; per FarmTreat $k = 13$ e $15$ (versione non standardizzata: 20 e 22).
   \item Pannelli incrociati (opzione B con gruppi e divisioni scambiati).
   \item \textbf{(v2.11)} Tutte le stime \textbf{senza standardizzazione}.
   \item \textbf{(v2.11)} Stagionalità croata con un solo set di medie; confine dei blocchi a luglio 2013.
@@ -1475,6 +1551,7 @@ Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ ($\rho_2^2 \ge 0{,}5$), calcolato
   \item \texttt{TOTAL} senza i mesi da giugno a settembre.
   \item \textbf{(v2.12)} Tutte le robustezze di questa lista si fanno su \texttt{TOTAL}. Per \texttt{CP111} (domanda ``leggera'') nessuna robustezza specifica: tolta anche quella con gennaio 2017 incluso.
   \item \textbf{(v2.11)} Bai e Ng ai gruppi ($k = 3$) e senza ristima.
+  \item \textbf{(v2.15) Come si leggono.} Le robustezze in appendice non richiedono la CV: servono a verificare se segno e ordine di grandezza cambiano con una scelta, e non se ne interpreta la significatività né l'effetto minimo rilevabile. Per questo restano anche quelle non valutate nella CV (Bai e Wang con $k = 1$, Bai e Ng ai gruppi con $k = 3$, pannelli incrociati). La CV è richiesta solo per i metodi da cui si legge un risultato nel testo e per i loro sostituti: per questo Bai e Ng con $k = 1$, mai valutato, non si usa (Sezione~\ref{sec:rho2}).
 \end{itemize}
 
 \subsection{Limiti discussi nel testo, senza stime}
@@ -1530,7 +1607,7 @@ Anticipazione & doppia esposizione dei prezzi da settembre 2022 & pre che finisc
 \paragraph{Perché non si ``controllano'' con delle variabili.} Euro, Schengen e (in parte) il boom turistico arrivano tutti a gennaio 2023, tutti solo in Croazia. Una variabile ``Schengen'' sarebbe una dummy identica a quella dell'euro: il modello non potrebbe separarli. Queste minacce si trattano con l'ipotesi H3, con la tempistica dell'effetto e con i placebo (caso (c) della Sezione~\ref{sec:ovb}). Vale per \texttt{TOTAL} e \texttt{CP111} allo stesso modo.
 
 \begin{enumerate}
-  \item \textbf{Schengen (H3).} Ingresso lo stesso giorno, 1° gennaio 2023. Tocca soprattutto chi attraversa il confine in auto, cioè i flussi turistici: l'eventuale effetto sui prezzi arriverebbe nella stagione turistica, non a gennaio. Effetto probabilmente piccolo, da citare.
+  \item \textbf{Schengen (H3).} Ingresso lo stesso giorno, 1° gennaio 2023: l'effetto stimato a gennaio 2023 include tutto ciò che è successo alla Croazia in quel mese, e l'euro è il candidato principale (v2.15, vale in particolare per il test di \texttt{CP111} all'impatto). Tocca soprattutto chi attraversa il confine in auto, cioè i flussi turistici: l'eventuale effetto sui prezzi arriverebbe nella stagione turistica, non a gennaio. Effetto probabilmente piccolo, da citare.
   \item \textbf{Turismo (H3).} Il 2023 è stato un anno molto forte per il turismo: la minaccia più seria per \texttt{CP111}. Il donor pool contiene i ristoranti dei paesi turistici (Grecia, Italia, Spagna, Portogallo), quindi la domanda turistica \emph{europea} è nei fattori; resta scoperto solo un boom \emph{solo croato}, che verrebbe attribuito all'euro.
   \item \textbf{Tetti ai prezzi e misure fiscali croate 2022--2023 (H3).} Nessun cambio dell'IVA sulla ristorazione a gennaio 2023; le riduzioni dell'IVA del 2022 riguardano alimentari ed energia (toccano \texttt{TOTAL}, non \texttt{CP111}). La tabella delle misure (\texttt{docs/fase1\_dati/misure\_politica\_croate.md}) non entra in nessuna stima: \textbf{si compila nella Fase 5}, quando si scrive questa sezione del paper (v2.13).
   \item \textbf{Ricadute sui controlli (H1).} Implausibili: la Croazia è un'economia piccola.
@@ -1571,10 +1648,10 @@ L'effetto aggregato potrebbe risultare piccolo e non significativo. Va bene: è 
 \textbf{Nel testo principale} & \textbf{In appendice} \\
 \midrule
 \texttt{TOTAL}; ogni metodo sul suo pannello (opzione B); versione standardizzata & tutte le altre combinazioni \\
-CV: una tabella con benchmark, PCR/FarmTreat, Bai e Wang, Bai e Ng (RMSE relativi a $h = 1, 12, 36$) & CV non standardizzata; CV con i pannelli scambiati; scree plot e diagnostiche \\
-Effetto minimo rilevabile & placebo di gennaio (descrittivo) \\
+CV: una tabella con benchmark, PCR/FarmTreat, Bai e Wang, Bai e Ng (RMSE relativi a $h = 1, 12, 36$) & CV non standardizzata; CV con i pannelli scambiati; CV di \texttt{CP111} con le tre stagionalità (v2.15); diagnostica della rotazione di Bai e Ng; scree plot e diagnostiche \\
+Effetto minimo rilevabile & effetto minimo rilevabile non standardizzato; placebo di gennaio (descrittivo) \\
 Risultati: grafico del percorso mensile di FarmTreat con l'effetto cumulato; tabella con i tre numeri di sintesi per i tre metodi & scomposizione dell'effetto di Bai e Wang mese per mese \\
-\texttt{CP111}: un paragrafo e una riga in più nella tabella dei risultati & grafico del percorso di \texttt{CP111} \\
+\texttt{CP111}: un paragrafo con il test all'impatto (v2.15) & grafico del percorso e cumulato a 12 e 36 mesi di \texttt{CP111}, descrittivi \\
 Placebo tra paesi: un grafico & placebo nel tempo \\
 Robustezza: una frase con il rimando & \textbf{una sola tabella} con tutte le robustezze (righe) e i tre numeri di sintesi (colonne) \\
 Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\rho_2 \ge 0{,}71$ (v2.15) & confronto tall-wide, con e senza ristima, a proiezione; Bai e Ng intero se $\rho_2 < 0{,}71$ \\
@@ -1594,8 +1671,8 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
 \begin{enumerate}
   \item \textbf{In gruppo:} approvare la v2.12. \textbf{Fatto.}
   \item \textbf{Codice:} aggiungere \texttt{benchmark\_TOTAL\_inflazione\_grezza} allo script dei dati. \textbf{Fatto} (PR \#9).
-  \item \textbf{Rifare la CV} con tutte le scelte nuove: è il passo che dice se le scelte reggono. Fino ad allora i numeri delle tabelle sono provvisori (v2.8). \textbf{In corso:} step 2.1--2.3 fatti (PR \#13); restano Bai e Ng e gli step 2.4--2.7.
-  \item \textbf{Fissare le scelte} in \texttt{docs/scelte\_cv.md}, con la data.
+  \item \textbf{Rifare la CV} con tutte le scelte nuove. \textbf{Fatto} (PR \#13--\#18).
+  \item \textbf{Fissare le scelte} in \texttt{docs/scelte\_cv.md}, con la data. \textbf{Fatto} (28 ottobre 2026, PR \#19); memorandum v2.15 e scaletta aggiornati (passo H).
   \item \textbf{Solo dopo:} stime finali, placebo e robustezze, scrittura.
 \end{enumerate}
 
@@ -1606,17 +1683,17 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
   \texttt{R/fase1\_dati/01\_download\_hicp.R}, \texttt{R/fase1\_dati/02\_verifica\_dati.R}; 27 controlli su 27 (\texttt{docs/fase1\_dati/verifica\_dati.md}).
   \item[Fase 1b --- Dati: preparazione e diagnostiche (fatta)]
   \texttt{R/fase1\_dati/03\_trasforma\_dati.R} con i file in \texttt{data/processed/} (serie croate a due blocchi, pannelli gruppi e divisioni standardizzati e non, file grezzi per la CV, calendario), più \texttt{benchmark\_TOTAL\_inflazione\_grezza} (PR \#9, 17 controlli su 17); verifica sul rumore delle serie croate e numero di fattori (PR \#10); fonte e test sull'ingresso nell'UE (PR \#10); diagnostiche sui fattori con \texttt{R/fase1\_dati/06\_diagnostiche\_fattori.R} (PR \#11). La verifica della stagionalità con Macroeconometria è stata tolta; la tabella delle misure croate è rimandata alla Fase 5.
-  \item[Fase 2 --- Cross-validation e scelte (in corso)]
-  \textbf{Fatto (Giulia, step 2.1--2.3, PR \#13):} \texttt{R/fase2\_cv/07\_cv\_previsioni.R}, previsioni di benchmark, Bai e Wang pre, PCR e FarmTreat nelle due versioni in \texttt{output/fase2\_cv/}. \textbf{Da fare (Silvia):} Bai e Ng nello stesso ciclo e gli step 2.4--2.7. Programma completo: rifare la CV in R in \texttt{R/fase2\_cv/} (numerazione da \texttt{07\_}), partendo dai file grezzi e ricalcolando medie e standardizzazione a ogni origine: benchmark OLS; Bai e Wang pre alle divisioni ($k = 2$); PCR e FarmTreat ai gruppi ($k$ scelto sul solo \texttt{TOTAL}); Bai e Ng tall-wide con e senza ristima; tutto anche non standardizzato, con $k$ scelto con la stessa regola; \texttt{CP111} con lo stesso $k$. Errori salvati origine per origine. Ricalcolare la tabella dell'effetto minimo rilevabile. Fissare le scelte in \texttt{docs/scelte\_cv.md}.
+  \item[Fase 2 --- Cross-validation e scelte (chiusa)]
+  Fatto (PR \#13--\#19): \texttt{R/fase2\_cv/07}--\texttt{12} (previsioni, errori, tabelle, scelta di $k$, lasso ed effetto minimo rilevabile, stagionalità di \texttt{CP111}); scelte approvate il 28 ottobre 2026 in \texttt{docs/scelte\_cv.md}. Giulia: step 2.1--2.3; Silvia: Bai e Ng e step 2.4--2.7. Risultati nella Sezione~\ref{sec:cvris}.
   \item[Fase 3 --- Stime principali]
-  Prima \texttt{TOTAL}, poi \texttt{CP111} con gli stessi script, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi; la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}).
+  \textbf{Primo passo, prima di qualsiasi stima sulla Croazia:} la diagnostica della rotazione di Bai e Ng ($\rho_1$, $\rho_2$ e regola $\rho_2 \ge 0{,}71$, Sezione~\ref{sec:rho2}). Poi \texttt{TOTAL}, analisi completa, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng secondo la regola (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi (cumulato solo con FarmTreat); la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}). Su \texttt{CP111} solo il test all'impatto (Sezione~\ref{sec:esiti}).
   \item[Fase 4 --- Placebo e robustezza]
   Come nella Sezione~\ref{sec:placebo}.
   \item[Fase 5 --- Scrittura]
   Paper in inglese da \texttt{claude/paper\_croazia.tex}, con la divisione testo/appendice della Sezione~\ref{sec:paper}. Da aggiungere: Bai e Ng nei metodi, tabella dei tre metodi, sezione sulla standardizzazione, motivazione dei pannelli con le ipotesi dei paper, Ahn e Luciani nella letteratura, sezione sulla persistenza, e la sezione sulle minacce all'identificazione con la tabella delle misure croate (Sezione~\ref{sec:minacce}).
 \end{description}
 
-\nota{\textbf{Divisione dei compiti.} Memi: Bai e Wang e la difesa del modello statico. Sara: diagnostiche sui fattori (fatte). Silvia e Giulia: Fase 2, in sequenza, con un solo passaggio di consegne tra le due. Giulia: step 2.1--2.3 (schema rolling, metodi senza Bai e Ng, due versioni), fatti. Silvia: Bai e Ng e step 2.4--2.7 (errori, scelta di $k$, effetto minimo rilevabile, \texttt{docs/scelte\_cv.md}). Il resto da decidere insieme.}
+\nota{\textbf{Divisione dei compiti.} Memi: Bai e Wang e la difesa del modello statico. Sara: diagnostiche sui fattori (fatte). Silvia e Giulia: Fase 2, in sequenza, con un solo passaggio di consegne tra le due. Giulia: step 2.1--2.3 (schema rolling, metodi senza Bai e Ng, due versioni), fatti. Silvia: Bai e Ng e step 2.4--2.7 (errori, scelta di $k$, effetto minimo rilevabile, \texttt{docs/scelte\_cv.md}), fatti; memorandum v2.15 e scaletta (passo H). Il resto da decidere insieme.}
 
 \subsection*{Cosa riusiamo dal memorandum sull'eccezione iberica}
 Schema di cross-validation rolling-origin; logica dei placebo tra unità; sezione su Bai e Wang; struttura del paper.
