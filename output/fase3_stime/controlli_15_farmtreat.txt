@@ -1,0 +1,28 @@
+=== Controlli di 15_farmtreat.R (2026-10-31 22:08) ===
+
+0. Data finta (fine del pre a dicembre 2019 = origine 61 della CV)
+ serie versione  k diff_max
+ TOTAL      std 14        0
+ TOTAL    nostd 21        0
+ CP111      std 14        0
+ CP111    nostd 21        0
+   esito: OK (coincide con la CV) 
+
+1. Blocchi: 181 finestre di 36 mesi (attese 181 x 36)
+   residui del pre: media 0.0023 (std; deve essere circa 0)
+
+2. Scala dei residui del pre (blocchi) contro l'errore della CV, TOTAL std, sul livello
+  h rms_blocchi rmse_cv
+  1       0.252   0.239
+ 12       0.906   0.411
+ 36       0.970   0.893
+   (i blocchi coprono 2005-2022, gli errori della CV solo 2015-2022)
+
+3. RMSE a h = 1 ricalcolato dagli errori della CV = rmse_cv.csv: OK (61 errori TOTAL, 60 CP111)
+
+4. Lasso sul pre vero (TOTAL)
+ serie versione  k lambda n_selezionate serie_selezionate coefficiente
+ TOTAL      std 14 0.0627             1          CY_CP072       0.0234
+ TOTAL    nostd 21 0.1917             0              <NA>           NA
+
+Sintesi: 0 = TRUE | 1 = TRUE 
