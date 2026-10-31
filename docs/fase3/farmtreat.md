@@ -49,6 +49,10 @@ t = effetto / RMSE a h = 1 della CV di FarmTreat; p empirico = (1 + #{|e| ≥ |e
 
 Banda al 95% e p-value dai 181 blocchi del pre (`scelte_cv.md`, sezione 7; minimo p = 1/182 = 0,005).
 
+**Come si scrive il p-value.** I 181 blocchi si sovrappongono: in 216 mesi ci sono solo 6 periodi di 36 mesi
+che non si toccano. Un p = 0,005 non va scritto come "p = 0,005", ma come: "il cumulato è più grande di
+quello di qualunque periodo di 36 mesi del pre (2005–2022)". Lo stesso vale per le bande vicino al minimo.
+
 | Quantità | Versione | Stima | Banda 95% | p (blocchi) |
 |---|---|---|---|---|
 | **Cumulato a dicembre 2023** | std | **2,17** | [0,10; 3,84] | 0,027 |
@@ -65,6 +69,6 @@ dicembre 2023, 2,5 a dicembre 2025.
 
 ![FarmTreat, TOTAL](../../output/fase3_stime/figure/farmtreat_TOTAL.png)
 
-Valori mese per mese, con le bande, in `output/fase3_stime/farmtreat_mensile.csv`. Mesi con p (blocchi) <
-0,05 per l'effetto mensile, versione std: giugno 2023 (1,04), luglio 2023 (0,69), settembre 2023 (−0,58),
-luglio 2024 (0,66), ottobre 2024 (0,63), luglio 2025 (0,70).
+Valori mese per mese, con le bande, in `output/fase3_stime/farmtreat_mensile.csv`. I test mese per mese
+non fanno parte dei test decisi: il percorso si legge dal grafico, senza contare i mesi "significativi"
+(con 36 mesi al 5% un paio lo sarebbe per caso).

@@ -317,7 +317,9 @@ esecuzione dello script, quindi non prima di vedere le stime come le sezioni 1�
    97,5% e 2,5% del residuo in posizione h nei 181 blocchi; per il cumulato, lo stesso con la somma dei
    primi h residui di ogni blocco.
 4. **p-value a due code:** p = (1 + numero di blocchi con |residuo| ≥ |effetto|) / 182, come il p-value
-   empirico delle sezioni 4 e 5. Il minimo è 1/182 (circa 0,005).
+   empirico delle sezioni 4 e 5. Il minimo è 1/182 (circa 0,005). **Nel testo** un p al minimo si scrive
+   "più grande di qualunque periodo di 36 mesi del pre", non "p = 0,005": i blocchi si sovrappongono e
+   i periodi di 36 mesi che non si toccano sono solo 6.
 5. **Effetto medio sui 36 mesi** = cumulato a dicembre 2025 / 36, con banda e p-value del cumulato.
 6. **Uso:** percorso mensile, cumulato a dicembre 2023 e 2025, effetto medio. **Il test sull'impatto
    resta quello delle sezioni 4 e 5** (errori della CV), non quello a blocchi.
