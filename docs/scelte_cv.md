@@ -301,3 +301,105 @@ Notazione: b(d) = (a(d), λ(d)')' per d = 0 (pre) e 1 (post), c_t = (1, f_t')', 
    gennaio 2005 – dicembre 2025 di y su (1, f_t, 1{t ≥ gennaio 2023}), con λ comune ai due periodi;
    l'effetto è il coefficiente della dummy, con errore HAC su 252 mesi (L = 4). È distinta dallo
    "spostamento di costante" della Sez. 5.3 del paper.
+
+## 7. Bai e Ng nella Fase 3: versione principale e varianza dell'effetto medio (proposta del 6 novembre 2026)
+
+**Stato: proposta, da approvare con il merge della PR, prima di qualsiasi stima di Bai e Ng sulla
+Croazia.** Le scelte delle sezioni 1–6 non cambiano. Presupposto: ρ₂ = 0,998 ≥ 0,71 (`TOTAL`, std;
+`docs/fase3/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
+Sez. 9.4, 9.5, 9.9; scaletta 3.3; Bai e Ng (2021), Sez. 3.1, 4.1 e 5.2. Nelle formule: T₀ = 216 mesi pre,
+T₁ = 36 mesi post, T = 252. La formula del punto 2 è quella del memorandum (Sez. 9.4), ricontrollata sul
+paper (Sez. 5.2) il 6 novembre 2026: è corretta.
+
+### 7.1 Versione principale: tall-wide con ristima
+
+- **Principale: tall-wide con ristima, una sola iterazione** (passo 5 della Sez. 9.4 del memorandum: si
+  riempie la cella croata mancante con il tall-wide, si rifà una sola PCA sul pannello completo e si
+  ricalcola la parte comune croata). È la versione che il paper raccomanda (Sez. 4.1).
+- **Accanto, nella stessa tabella: tall-wide semplice.** Stessi output (effetto medio, intervallo,
+  impatto come confronto), senza gerarchia di test: è un controllo, non un secondo test.
+- Entrambe sono nella CV (`BaiNg_ristima`, `BaiNg_tw`), quindi la regola "nessun metodo nel testo senza
+  la CV" è rispettata. Le tre scelte di implementazione della sezione 1 (Croazia trattata come i
+  controlli, gennaio 2017 di `CP111` come cella mancante, costante con residuo pre a media zero) valgono
+  per tutte e due.
+
+**La ristima nella CV è mai stata peggiore? Sì, ma di poco.** RMSE sul livello
+(`output/fase2_cv/errori_cv.csv`, righe `usata`), ristima − semplice:
+
+| Serie | Versione | h = 1 | h = 12 | h = 36 |
+|---|---|---|---|---|
+| **`TOTAL`** | **std** | −0,001 (−0,3%) | **+0,008 (+0,7%)** | −0,098 (−2,3%) |
+| `TOTAL` | nostd | −0,007 (−2,7%) | −0,005 (−0,5%) | **+0,028 (+0,5%)** |
+| `CP111` | std | −0,000 (−0,0%) | **+0,020 (+1,7%)** | −0,476 (−8,2%) |
+| `CP111` | nostd | −0,000 (−0,0%) | −0,001 (−0,0%) | **+0,004 (+0,1%)** |
+
+- Su tutte le origini la ristima è peggiore in 4 celle su 12, **al massimo dell'1,7%** (0,03 punti);
+  dove migliora, il guadagno è più grande (fino a −8,2% per `CP111` std a 36 mesi), ed è il caso in cui
+  la rotazione falliva (origini da luglio 2018: `TOTAL` std a 36 mesi da 5,81 a 5,51).
+- **Nelle origini fino a giugno 2018** (la rotazione funziona, ρ₂ alto, come nella stima vera) la ristima
+  è peggiore quasi ovunque, ma sempre **entro l'1,9%** (al massimo +0,06 punti: `TOTAL` nostd a 36 mesi,
+  3,22 contro 3,16; `TOTAL` std a 36 mesi 3,62 contro 3,58). Lì le due versioni sono di fatto uguali.
+- Origine per origine (`TOTAL` std, a 36 mesi), l'errore assoluto della ristima è più grande in 39
+  origini su 61: guadagna poco spesso, ma molto dove serve.
+- Lettura (sezione 1: niente vittorie da differenze piccole): **la ristima non è mai stata peggiore in
+  modo rilevante.** La scelta della principale segue il paper, non la CV; la CV dice solo che non la
+  contraddice.
+
+### 7.2 Varianza dell'effetto medio sui 36 mesi
+
+**Stima.** θ̂ = (1/T₁) Σ_{t>T₀} θ̂_t, con θ̂_t = y_t − ŷ_t(0) (osservato meno controfattuale, punti
+percentuali al mese).
+
+**Formula del paper (Sez. 5.2; memorandum Sez. 9.4).** Normalità asintotica al tasso min(√T₀, √T₁), con
+
+    V_θ ≈ (1/T₀) · F̄' (F'F/T)⁻¹ Φ (F'F/T)⁻¹ F̄  +  (1/T₁) · σ²_ε
+
+- **primo termine: errore sul caricamento croato** (stimato sul pre, quindi con T₀ mesi), proiettato sui
+  fattori medi del post F̄ = (1/T₁) Σ_{t>T₀} F_t;
+- **secondo termine: rumore croato mediato sui 36 mesi**; σ²_ε è la varianza dell'errore idiosincratico
+  croato;
+- **Φ** è la varianza di lungo periodo di F_t ε_t nei mesi in cui si stima il caricamento:
+  Φ = lim Var( T₀^(−1/2) Σ_{t≤T₀} F_t ε_t ) = lim (1/T₀) Σ_{t≤T₀} Σ_{s≤T₀} E(F_t F_s' ε_t ε_s)
+  (la stessa Φ_i della distribuzione dei caricamenti in Bai, 2003). Con errori non correlati nel tempo
+  si riduce a E(F_t F_t' ε_t²);
+- l'errore di stima dei fattori nel post entra a un ordine più piccolo (si media su N₀ = 325 serie e sui
+  36 mesi) e nella formula non c'è.
+
+**Come la calcoliamo** (per ciascuna versione, ristima e semplice, con i suoi fattori, il suo caricamento
+e i suoi residui; `TOTAL` std principale, nostd confronto):
+
+1. **Base dei fattori:** quella del controfattuale di ciascuna versione. Tall-wide semplice: fattori del
+   blocco tall F̃_t, con caricamento croato ruotato H̃_miss λ̃_wide,HR; ristima: fattori e caricamento della
+   PCA sul pannello completo. Scale in punti percentuali (si moltiplica per la sd croata del pre nella
+   versione std).
+2. **Costante inclusa:** c_t = (1, F_t')' al posto di F_t, c̄ = (1, F̄')', perché la costante del
+   controfattuale è stimata anch'essa sul pre (terza scelta di implementazione della sezione 1).
+3. **Matrice dei momenti sul pre:** Q = (1/T₀) Σ_{t≤T₀} c_t c_t' (al posto di F'F/T: i fattori PCA sono
+   normalizzati su tutti i 252 mesi, ma il caricamento croato si stima sui 216 del pre).
+4. **Residui croati del pre:** ε̂_t = y_t − ŷ_t(0), t ≤ T₀ (con la costante della scelta 3 hanno media zero).
+5. **Φ̂** = Newey–West di c_t ε̂_t sul pre: Γ̂_j = (1/T₀) Σ_t c_t ε̂_t ε̂_{t−j} c_{t−j}',
+   Φ̂ = Γ̂₀ + Σ_{j=1..L} (1 − j/(L+1)) (Γ̂_j + Γ̂_j').
+6. **σ²_ε sostituito da Ω̂_ε**, varianza di lungo periodo HAC di ε̂_t sul pre: stessa formula del punto 5
+   con lo scalare ε̂_t al posto di c_t ε̂_t.
+7. **Lag:** come in Bai e Wang (sezione 6): kernel di Bartlett, L = floor(4·(T/100)^(2/9)) con T = T₀ = 216,
+   quindi **L = 4**; nessuna correzione per i gradi di libertà.
+8. **V̂ = (1/T₀) c̄' Q⁻¹ Φ̂ Q⁻¹ c̄ + (1/T₁) Ω̂_ε**; intervallo al 95% θ̂ ± 1,96 √V̂; si riportano anche i due
+   termini separati.
+
+**Cosa è del paper e cosa è nostro.**
+
+| Elemento | Origine |
+|---|---|
+| Stimatore θ̂ come media dei 36 θ̂_t, tasso min(√T₀, √T₁), struttura in due termini (caricamento + rumore), Φ, F̄, F'F/T | **paper** (Sez. 5.2) |
+| Ristima con una sola iterazione come principale, tall-wide semplice accanto | **paper** (Sez. 4.1) |
+| σ²_ε sostituito da una varianza di lungo periodo HAC (Ω̂_ε); Φ stimata con Newey–West | **nostro** (il paper assume errori debolmente dipendenti; memorandum Sez. 9.4) |
+| Kernel di Bartlett, L = floor(4·(T/100)^(2/9)) = 4, niente correzione per i gradi di libertà | **nostro**, ripreso da Bai e Wang (sezione 6) |
+| Costante inclusa in c_t (terzo coefficiente nel termine del caricamento) | **nostro**, conseguenza della scelta 3 della sezione 1 |
+| Q calcolata sui mesi del pre invece di F'F/T su tutto il campione | **nostro** (interpretazione: il caricamento si stima sul pre) |
+| Ω̂_ε stimata sui residui del pre (non sul post, dove ε_t non si separa da θ_t senza supporre θ_t costante) | **nostro** (implicitamente si assume la stazionarietà a blocchi del paper, Assunzione D) |
+| Il paper stima σ²_e dai residui delle altre unità nello stesso mese (σ² = 1/(N−1) Σ_{i≠j} e_it², assumendo rumore uguale tra unità); noi usiamo i residui della sola Croazia nel pre, con HAC, perché il rumore croato può essere diverso da quello dei controlli e autocorrelato | **nostro** |
+| Stessa formula applicata anche al tall-wide semplice | **nostro** (stessa asintotica: la ristima non cambia l'ordine degli errori) |
+
+**Cosa non si fa** (già deciso nelle sezioni 1 e 4–5): niente cumulato a dicembre 2023 o 2025 con Bai e
+Ng; niente intervalli mese per mese (valgono solo con rumore normale: sarebbero intervalli di
+previsione); per `CP111` niente effetto medio (sezione 4).
