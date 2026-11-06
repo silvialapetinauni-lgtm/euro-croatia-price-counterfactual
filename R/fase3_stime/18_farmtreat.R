@@ -1,5 +1,5 @@
 # =====================================================================
-# 17_farmtreat.R
+# 18_farmtreat.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
 # Fase 3, step 3.2: FarmTreat (Fan, Masini e Medeiros, 2022) su TOTAL
@@ -37,7 +37,7 @@
 #         output/fase3_stime/farmtreat_sintesi.csv   (impatto, cumulati dic 2023 / dic 2025, media)
 #         output/fase3_stime/farmtreat_lasso.csv     (serie scelte dal lasso)
 #         output/fase3_stime/figure/farmtreat_TOTAL.png
-#         output/fase3_stime/controlli_17_farmtreat.txt
+#         output/fase3_stime/controlli_18_farmtreat.txt
 # Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
 # =====================================================================
 
@@ -99,8 +99,8 @@ D_di <- list(TOTAL = NULL, CP111 = imp17)
 prev_cv <- as.data.table(readRDS(file.path(path_output, "fase2_cv", "previsioni_cv.rds")))[
   metodo == "FarmTreat" & ((versione == "std" & k == k_ft["std"]) | (versione == "nostd" & k == k_ft["nostd"]))]
 
-sink(file.path(out_dir, "controlli_17_farmtreat.txt"), split = TRUE)
-cat("=== Controlli di 17_farmtreat.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
+sink(file.path(out_dir, "controlli_18_farmtreat.txt"), split = TRUE)
+cat("=== Controlli di 18_farmtreat.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
 
 # --- 0. Controllo con la data finta: fine del pre a dicembre 2019 ----------------------------
 # Come all'origine 61 della CV: controlli destagionalizzati (e standardizzati) su
