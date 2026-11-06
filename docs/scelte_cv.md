@@ -418,7 +418,8 @@ esecuzione dello script, quindi non prima di vedere le stime come le sezioni 1�
 3. **Banda al 95%**, mese per mese (h = 1, …, 36): per il percorso mensile, effetto_h meno i quantili
    97,5% e 2,5% del residuo in posizione h nei 181 blocchi; per il cumulato, lo stesso con la somma dei
    primi h residui di ogni blocco.
-4. **p-value a due code:** p = (1 + numero di blocchi con |residuo| ≥ |effetto|) / 182, come il p-value
+4. **p-value a due code, solo per il cumulato** (il percorso mensile si legge dalle bande, senza test mese
+   per mese): p = (1 + numero di blocchi con |residuo cumulato| ≥ |cumulato|) / 182, come il p-value
    empirico delle sezioni 4 e 5. Il minimo è 1/182 (circa 0,005). **Nel testo** un p al minimo si scrive
    "più grande di qualunque periodo di 36 mesi del pre", non "p = 0,005": i blocchi si sovrappongono e
    i periodi di 36 mesi che non si toccano sono solo 6.
