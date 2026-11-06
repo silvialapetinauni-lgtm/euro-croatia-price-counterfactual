@@ -1,0 +1,34 @@
+=== Controlli di 15_bai_ng.R (2026-11-06 14:40) ===
+
+A. Data finta (fine del pre a dicembre 2019 = origine 61 della CV)
+ serie versione  diff_tw diff_ristima diff_proiezione_gruppi14_pcr
+ TOTAL      std 1.11e-16     1.33e-15                            0
+ TOTAL    nostd 5.55e-17     1.44e-15                            0
+ CP111      std 2.78e-17     1.67e-16                            0
+ CP111    nostd 6.94e-18     0.00e+00                            0
+   esito: OK (coincide con la CV) 
+
+B. Dati croati dopo dicembre 2022 sostituiti da numeri casuali
+ serie versione diff_tw diff_ristima diff_proiezione diff_varianza
+ TOTAL      std       0            0               0             0
+ TOTAL    nostd       0            0               0             0
+ CP111      std       0            0               0             0
+ CP111    nostd       0            0               0             0
+   esito: OK (il controfattuale non cambia) 
+
+C. Variante a proiezione (divisioni, k = 2) = controfattuale pre di Bai e Wang (step 3.1)
+ serie versione diff_ols_esatto diff_csv_step31
+ TOTAL      std        6.66e-16        4.55e-07
+ TOTAL    nostd        2.78e-17        4.56e-07
+ CP111      std        4.44e-16              NA
+ CP111    nostd        9.02e-17              NA
+   CP111 std, gennaio 2023, contro bai_wang_sintesi.csv (4 decimali): 4.33e-05 
+   esito: OK 
+
+D. y(0) = c_t' coef nella base di ciascuna versione: differenza massima 2.22e-16 
+E. rho_1, rho_2, R^2 contro diagnostica_rho.csv (4 decimali): differenza massima 4.24e-05 
+F. (1/T0) cbar' Q^-1 Phi Q^-1 cbar = cbar' (C'C)^-1 S (C'C)^-1 cbar: differenza 6.51e-19 
+   media dei residui croati del pre (scelta 3): 8.69e-18 
+G. Proiezione ai gruppi (k = 14) = PCR (OLS su 1 e 14 fattori, pre): differenza massima 1.55e-15 
+
+Sintesi: A = TRUE | B = TRUE | C = TRUE | D = TRUE | E = TRUE | F = TRUE | G = TRUE 
