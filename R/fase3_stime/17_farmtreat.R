@@ -1,10 +1,10 @@
 # =====================================================================
-# 15_farmtreat.R
+# 17_farmtreat.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
 # Fase 3, step 3.2: FarmTreat (Fan, Masini e Medeiros, 2022) su TOTAL
 # (memorandum v2.15, Sez. 9.3 e 9.10; scelte in docs/scelte_cv.md,
-# sezioni 1, 5 e 7).
+# sezioni 1, 5 e 8).
 #
 #   1. Fattori dai controlli ai GRUPPI (file destag, 1.113 serie), PCA su
 #      gen 2005 - dic 2025; k = 14 (std, principale) e k = 21 (nostd, confronto).
@@ -14,7 +14,7 @@
 #   4. Controfattuale = (1, f_t)' b + theta' u_t; effetto mensile = osservato -
 #      controfattuale; effetto cumulato sul livello = somma degli effetti
 #      mensili (come gli errori sul livello della CV, script 08).
-#   5. Inferenza a blocchi (scelte_cv.md, sezione 7): i residui del pre
+#   5. Inferenza a blocchi (scelte_cv.md, sezione 8): i residui del pre
 #      (osservato - controfattuale, gen 2005 - dic 2022) si tagliano in 181
 #      blocchi di 36 mesi consecutivi; per ogni h la distribuzione dei residui
 #      (mensili e cumulati) sui 181 blocchi da' la banda al 95% e il p-value.
@@ -36,7 +36,7 @@
 #         output/fase3_stime/farmtreat_sintesi.csv   (impatto, cumulati dic 2023 / dic 2025, media)
 #         output/fase3_stime/farmtreat_lasso.csv     (serie scelte dal lasso)
 #         output/fase3_stime/figure/farmtreat_TOTAL.png
-#         output/fase3_stime/controlli_15_farmtreat.txt
+#         output/fase3_stime/controlli_17_farmtreat.txt
 # Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
 # =====================================================================
 
@@ -98,8 +98,8 @@ D_di <- list(TOTAL = NULL, CP111 = imp17)
 prev_cv <- as.data.table(readRDS(file.path(path_output, "fase2_cv", "previsioni_cv.rds")))[
   metodo == "FarmTreat" & ((versione == "std" & k == k_ft["std"]) | (versione == "nostd" & k == k_ft["nostd"]))]
 
-sink(file.path(out_dir, "controlli_15_farmtreat.txt"), split = TRUE)
-cat("=== Controlli di 15_farmtreat.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
+sink(file.path(out_dir, "controlli_17_farmtreat.txt"), split = TRUE)
+cat("=== Controlli di 17_farmtreat.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
 
 # --- 0. Controllo con la data finta: fine del pre a dicembre 2019 ----------------------------
 # Come all'origine 61 della CV: controlli destagionalizzati (e standardizzati) su

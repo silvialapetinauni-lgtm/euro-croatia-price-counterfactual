@@ -1,4 +1,4 @@
-=== Controlli di 15_farmtreat.R (2026-10-31 22:08) ===
+=== Controlli di 17_farmtreat.R (2026-11-06 19:17) ===
 
 0. Data finta (fine del pre a dicembre 2019 = origine 61 della CV)
  serie versione  k diff_max

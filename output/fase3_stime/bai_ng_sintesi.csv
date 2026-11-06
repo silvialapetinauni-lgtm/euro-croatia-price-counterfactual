@@ -1,0 +1,45 @@
+serie,versione,metodo,quantita,stima,se,ic_inf,ic_sup,statistica,p_value,nota
+TOTAL,std,ristima,effetto_medio_36_mesi,0.11322,0.046831,0.021434,0.205007,2.417649,0.015621,var_caricamento = 0.000715944; var_rumore = 0.00147717; Omega = 0.0531782; sigma2 pre = 0.0653405; L = 4; T0 = 216; T1 = 36
+TOTAL,std,ristima,var_caricamento,0.000716,,,,,,""
+TOTAL,std,ristima,var_rumore,0.001477,,,,,,""
+TOTAL,std,tw,effetto_medio_36_mesi,0.114805,0.0482,0.020335,0.209275,2.381847,0.017226,var_caricamento = 0.000768757; var_rumore = 0.00155447; Omega = 0.0559608; sigma2 pre = 0.0681305; L = 4; T0 = 216; T1 = 36
+TOTAL,std,tw,var_caricamento,0.000769,,,,,,""
+TOTAL,std,tw,var_rumore,0.001554,,,,,,""
+TOTAL,nostd,ristima,effetto_medio_36_mesi,0.197763,0.109311,-0.016483,0.412009,1.809178,0.070423,var_caricamento = 0.00171394; var_rumore = 0.010235; Omega = 0.368459; sigma2 pre = 0.144356; L = 4; T0 = 216; T1 = 36
+TOTAL,nostd,ristima,var_caricamento,0.001714,,,,,,""
+TOTAL,nostd,ristima,var_rumore,0.010235,,,,,,""
+TOTAL,nostd,tw,effetto_medio_36_mesi,0.197122,0.109269,-0.017041,0.411285,1.804005,0.071231,var_caricamento = 0.00170289; var_rumore = 0.0102368; Omega = 0.368525; sigma2 pre = 0.144426; L = 4; T0 = 216; T1 = 36
+TOTAL,nostd,tw,var_caricamento,0.001703,,,,,,""
+TOTAL,nostd,tw,var_rumore,0.010237,,,,,,""
+TOTAL,std,ristima,gen2023_osservato_meno_controfattuale,-0.415507,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale 0.8215"
+TOTAL,std,tw,gen2023_osservato_meno_controfattuale,-0.40329,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale 0.8093"
+TOTAL,std,proiezione,gen2023_osservato_meno_controfattuale,-0.408794,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale 0.8148"
+TOTAL,nostd,ristima,gen2023_osservato_meno_controfattuale,0.44354,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale -0.0376"
+TOTAL,nostd,tw,gen2023_osservato_meno_controfattuale,0.441493,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale -0.0355"
+TOTAL,nostd,proiezione,gen2023_osservato_meno_controfattuale,0.443291,,,,,,"descrittivo, nessun test; osservato 0.4060; controfattuale -0.0373"
+CP111,std,ristima,gen2023_osservato_meno_controfattuale,1.887668,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 1.2025"
+CP111,std,tw,gen2023_osservato_meno_controfattuale,1.920544,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 1.1696"
+CP111,std,proiezione,gen2023_osservato_meno_controfattuale,1.900581,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 1.1895"
+CP111,nostd,ristima,gen2023_osservato_meno_controfattuale,3.032893,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 0.0572"
+CP111,nostd,tw,gen2023_osservato_meno_controfattuale,3.023098,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 0.0670"
+CP111,nostd,proiezione,gen2023_osservato_meno_controfattuale,3.033753,,,,,,"descrittivo, nessun test; osservato 3.0901; controfattuale 0.0564"
+TOTAL,std,appendice,gruppi_k3_effetto_medio_ristima,0.009973,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_effetto_medio_tw,0.012842,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k14_effetto_medio_proiezione,0.222348,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k14_effetto_medio_pcr,0.222348,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k14_diff_max_proiezione_pcr,0,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_rho1,0.998847,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_rho2,0.971096,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_r2_f1,0.956783,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_r2_f2,0.777707,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,std,appendice,gruppi_k3_r2_f3,0.887418,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_effetto_medio_ristima,0.193036,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_effetto_medio_tw,0.193399,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k14_effetto_medio_proiezione,0.219076,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k14_effetto_medio_pcr,0.219076,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k14_diff_max_proiezione_pcr,0,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_rho1,0.999019,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_rho2,0.996642,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_r2_f1,0.94852,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_r2_f2,0.89628,,,,,,robustezza in appendice: solo stima puntuale
+TOTAL,nostd,appendice,gruppi_k3_r2_f3,0.990586,,,,,,robustezza in appendice: solo stima puntuale
