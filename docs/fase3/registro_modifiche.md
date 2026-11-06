@@ -7,3 +7,4 @@ qui.
 
 | Data | Script | Cosa è cambiato | Perché | PR | Prima o dopo aver visto le stime |
 |---|---|---|---|---|---|
+| 6 novembre 2026 | `15_bai_ng.R` | Tolte due parentesi in più (controllo D e tabella di sintesi) | Errore di sintassi (due parentesi), corretto prima che venisse stampata o salvata qualsiasi stima; il primo lancio si era fermato dopo i controlli A–C. I controfattuali erano già calcolati in memoria (servono ai controlli B e C), ma non mostrati; l'effetto medio non era ancora calcolato | #29 | prima |
