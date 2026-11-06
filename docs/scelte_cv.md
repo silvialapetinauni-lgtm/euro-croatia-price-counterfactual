@@ -403,3 +403,25 @@ e i suoi residui; `TOTAL` std principale, nostd confronto):
 **Cosa non si fa** (già deciso nelle sezioni 1 e 4–5): niente cumulato a dicembre 2023 o 2025 con Bai e
 Ng; niente intervalli mese per mese (valgono solo con rumore normale: sarebbero intervalli di
 previsione); per `CP111` niente effetto medio (sezione 4).
+
+## 8. Inferenza a blocchi di FarmTreat (31 ottobre 2026, da approvare dal gruppo)
+
+Dettaglio tecnico della riga del memorandum "inferenza con blocchi di 36 mesi di residui del pre (181
+blocchi)" (Sez. 9.3), scritto con lo step 3.2 (Giulia). Non aggiunge scelte nuove: lunghezza dei blocchi e
+uso dei residui del pre erano già fissati; il resto segue il paper (Fan, Masini e Medeiros, 2022) e il
+p-value empirico delle sezioni 4 e 5. **Va approvato dal gruppo**: è stato scritto insieme alla prima
+esecuzione dello script, quindi non prima di vedere le stime come le sezioni 1–6.
+
+1. **Residui:** v_t = osservato − controfattuale di FarmTreat nei 216 mesi del pre (gennaio 2005 –
+   dicembre 2022), con lo stesso modello della stima (fattori, OLS e lasso stimati sul pre).
+2. **Blocchi:** tutte le finestre di 36 mesi consecutivi del pre, sovrapposte: 216 − 36 + 1 = 181.
+3. **Banda al 95%**, mese per mese (h = 1, …, 36): per il percorso mensile, effetto_h meno i quantili
+   97,5% e 2,5% del residuo in posizione h nei 181 blocchi; per il cumulato, lo stesso con la somma dei
+   primi h residui di ogni blocco.
+4. **p-value a due code:** p = (1 + numero di blocchi con |residuo| ≥ |effetto|) / 182, come il p-value
+   empirico delle sezioni 4 e 5. Il minimo è 1/182 (circa 0,005). **Nel testo** un p al minimo si scrive
+   "più grande di qualunque periodo di 36 mesi del pre", non "p = 0,005": i blocchi si sovrappongono e
+   i periodi di 36 mesi che non si toccano sono solo 6.
+5. **Effetto medio sui 36 mesi** = cumulato a dicembre 2025 / 36, con banda e p-value del cumulato.
+6. **Uso:** percorso mensile, cumulato a dicembre 2023 e 2025, effetto medio. **Il test sull'impatto
+   resta quello delle sezioni 4 e 5** (errori della CV), non quello a blocchi.
