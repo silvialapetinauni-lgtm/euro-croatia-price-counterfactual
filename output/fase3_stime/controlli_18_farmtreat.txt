@@ -1,0 +1,16 @@
+=== Controlli di 18_farmtreat.R (2026-11-06 19:36) ===
+
+0. Data finta (fine del pre a dicembre 2019 = origine 61 della CV)
+ serie versione  k diff_max
+ TOTAL      std 14        0
+ TOTAL    nostd 21        0
+ CP111      std 14        0
+ CP111    nostd 21        0
+   esito: OK (coincide con la CV) 
+
+1. RMSE a h = 1 ricalcolato dagli errori della CV = rmse_cv.csv: OK (61 errori TOTAL, 60 CP111)
+
+2. Lasso sul pre vero (TOTAL)
+ serie versione  k lambda n_selezionate serie_selezionate coefficiente
+ TOTAL      std 14 0.0627             1          CY_CP072       0.0234
+ TOTAL    nostd 21 0.1917             0              <NA>           NA
