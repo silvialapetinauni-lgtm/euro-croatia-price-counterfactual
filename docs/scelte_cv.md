@@ -308,9 +308,8 @@ Notazione: b(d) = (a(d), λ(d)')' per d = 0 (pre) e 1 (post), c_t = (1, f_t')', 
 Croazia.** Le scelte delle sezioni 1–6 non cambiano. Presupposto: ρ₂ = 0,998 ≥ 0,71 (`TOTAL`, std;
 `docs/fase3/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
 Sez. 9.4, 9.5, 9.9; scaletta 3.3; Bai e Ng (2021), Sez. 3.1, 4.1 e 5.2. Nelle formule: T₀ = 216 mesi pre,
-T₁ = 36 mesi post, T = 252. **Il PDF del paper non è nel repository:** la formula del punto 2 è quella del
-memorandum (Sez. 9.4, verificata sul paper il 16 ottobre 2026) e va ricontrollata sul testo prima di
-scrivere lo script.
+T₁ = 36 mesi post, T = 252. La formula del punto 2 è quella del memorandum (Sez. 9.4), ricontrollata sul
+paper (Sez. 5.2) il 6 novembre 2026: è corretta.
 
 ### 7.1 Versione principale: tall-wide con ristima
 
@@ -398,6 +397,7 @@ e i suoi residui; `TOTAL` std principale, nostd confronto):
 | Costante inclusa in c_t (terzo coefficiente nel termine del caricamento) | **nostro**, conseguenza della scelta 3 della sezione 1 |
 | Q calcolata sui mesi del pre invece di F'F/T su tutto il campione | **nostro** (interpretazione: il caricamento si stima sul pre) |
 | Ω̂_ε stimata sui residui del pre (non sul post, dove ε_t non si separa da θ_t senza supporre θ_t costante) | **nostro** (implicitamente si assume la stazionarietà a blocchi del paper, Assunzione D) |
+| Il paper stima σ²_e dai residui delle altre unità nello stesso mese (σ² = 1/(N−1) Σ_{i≠j} e_it², assumendo rumore uguale tra unità); noi usiamo i residui della sola Croazia nel pre, con HAC, perché il rumore croato può essere diverso da quello dei controlli e autocorrelato | **nostro** |
 | Stessa formula applicata anche al tall-wide semplice | **nostro** (stessa asintotica: la ristima non cambia l'ordine degli errori) |
 
 **Cosa non si fa** (già deciso nelle sezioni 1 e 4–5): niente cumulato a dicembre 2023 o 2025 con Bai e
