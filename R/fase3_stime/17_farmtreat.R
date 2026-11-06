@@ -16,8 +16,9 @@
 #      mensili (come gli errori sul livello della CV, script 08).
 #   5. Inferenza a blocchi (scelte_cv.md, sezione 8): i residui del pre
 #      (osservato - controfattuale, gen 2005 - dic 2022) si tagliano in 181
-#      blocchi di 36 mesi consecutivi; per ogni h la distribuzione dei residui
-#      (mensili e cumulati) sui 181 blocchi da' la banda al 95% e il p-value.
+#      blocchi di 36 mesi consecutivi; per ogni h la distribuzione degli errori
+#      (mensili e cumulati) sui 181 blocchi da' la banda al 95%, e per il
+#      cumulato anche il p-value.
 #   6. Test all'impatto (gen 2023, scelte_cv.md, sezioni 4 e 5): t = effetto /
 #      RMSE a h = 1 della CV di FarmTreat, p empirico (1 + #{|e| >= |effetto|})
 #      / (n + 1). Solo std. TOTAL (test principale) e CP111 (per lo step 3.5).
@@ -146,40 +147,29 @@ if (!ok0) { sink(); stop("Controllo con la data finta non superato: nessuna stim
 # --- 1-5. Stima su TOTAL, std e nostd ----------------------------------------------------------
 # Blocchi: i 216 residui del pre in 181 finestre di 36 mesi consecutivi (righe = blocchi)
 blocchi <- function(v) t(sapply(seq_len(length(v) - T1 + 1), function(s) v[s:(s + T1 - 1)]))
-p_blocchi <- function(stat, B) (1 + colSums(abs(B) >= rep(abs(stat), each = nrow(B)))) / (nrow(B) + 1)
+q <- function(M, p) apply(M, 2, quantile, probs = p, names = FALSE)
 
 stime <- lapply(names(k_ft), function(v) {
   ft  <- farmtreat(Z[[v]], y_hr$TOTAL, pre, k_ft[[v]], v == "std")
-  eff <- y_hr$TOTAL[post] - ft$cf[post]
-  cum <- cumsum(eff)
-  B   <- blocchi(y_hr$TOTAL[pre] - ft$cf[pre])               # 181 x 36, residui mensili
-  Bc  <- t(apply(B, 1, cumsum))                              # 181 x 36, residui cumulati
-  q   <- function(M, p) apply(M, 2, quantile, probs = p, names = FALSE)
-  list(ft = ft, B = B, Bc = Bc, mensile = data.table(
+  eff <- y_hr$TOTAL[post] - ft$cf[post]                     # effetto mensile
+  cum <- cumsum(eff)                                        # effetto cumulato sul livello
+  B   <- blocchi(y_hr$TOTAL[pre] - ft$cf[pre])              # 181 x 36, errori mensili del pre
+  Bc  <- t(apply(B, 1, cumsum))                             # 181 x 36, errori cumulati
+  stopifnot(dim(B) == c(181, 36))
+  list(ft = ft, mensile = data.table(
     serie = "TOTAL", versione = v, k = k_ft[[v]], mese = date[post], h = seq_len(T1),
     osservato = y_hr$TOTAL[post], controfattuale = ft$cf[post], effetto = eff,
-    # banda al 95%: effetto meno i quantili 97,5% e 2,5% dei residui dei blocchi
-    banda_inf = eff - q(B, 0.975), banda_sup = eff - q(B, 0.025), p_blocchi = p_blocchi(eff, B),
+    # banda al 95%: effetto meno i quantili 97,5% e 2,5% degli errori dei blocchi
+    banda_inf = eff - q(B, 0.975), banda_sup = eff - q(B, 0.025),
     cumulato = cum, cum_banda_inf = cum - q(Bc, 0.975), cum_banda_sup = cum - q(Bc, 0.025),
-    cum_p_blocchi = p_blocchi(cum, Bc)))
+    # p-value: quota di blocchi con |errore cumulato| >= |cumulato|, contando anche il nostro
+    cum_p_blocchi = (1 + colSums(abs(Bc) >= rep(abs(cum), each = nrow(Bc)))) / (nrow(Bc) + 1)))
 })
 names(stime) <- names(k_ft)
 mensile <- rbindlist(lapply(stime, `[[`, "mensile"))
 
-cat("1. Blocchi:", nrow(stime$std$B), "finestre di", ncol(stime$std$B), "mesi (attese 181 x 36)\n")
-cat("   residui del pre: media", format(mean(stime$std$B[, 1]), digits = 2),
-    "(std; deve essere circa 0)\n\n")
-ok1 <- nrow(stime$std$B) == 181
-
-cat("2. Scala dei residui del pre (blocchi) contro l'errore della CV, TOTAL std, sul livello\n")
-rmse_cv <- fread(file.path(path_output, "fase2_cv", "rmse_cv.csv"))[metodo == "FarmTreat" & k == 14 & versione == "std"]
-print(data.table(h = c(1, 12, 36),
-                 rms_blocchi = apply(stime$std$Bc[, c(1, 12, 36)], 2, function(x) sqrt(mean(x^2))),
-                 rmse_cv = rmse_cv[serie == "TOTAL"][match(c(1, 12, 36), h), rmse]),
-      row.names = FALSE, digits = 3)
-cat("   (i blocchi coprono 2005-2022, gli errori della CV solo 2015-2022)\n\n")
-
 # --- 6. Test all'impatto, gennaio 2023, solo std ------------------------------------------------
+rmse_cv <- fread(file.path(path_output, "fase2_cv", "rmse_cv.csv"))[metodo == "FarmTreat" & k == 14 & versione == "std"]
 impatto <- rbindlist(lapply(c("TOTAL", "CP111"), function(s) {
   ft  <- if (s == "TOTAL") stime$std$ft else farmtreat(Z$std, y_hr$CP111, pre, k_ft[["std"]], TRUE, imp17)
   eff <- y_hr[[s]][post[1]] - ft$cf[post[1]]
@@ -196,7 +186,7 @@ impatto <- rbindlist(lapply(c("TOTAL", "CP111"), function(s) {
              p_value = (1 + sum(abs(e) >= abs(eff))) / (length(e) + 1), n_errori = length(e),
              metodo_p = "empirico sulla CV")
 }))
-cat("3. RMSE a h = 1 ricalcolato dagli errori della CV = rmse_cv.csv: OK (61 errori TOTAL, 60 CP111)\n\n")
+cat("1. RMSE a h = 1 ricalcolato dagli errori della CV = rmse_cv.csv: OK (61 errori TOTAL, 60 CP111)\n\n")
 
 # --- Sintesi: impatto, cumulato a dic 2023 e dic 2025, effetto medio sui 36 mesi --------------
 cumulati <- rbindlist(lapply(names(stime), function(v) {
@@ -220,11 +210,9 @@ lasso <- rbindlist(lapply(names(stime), function(v) {
              serie_selezionate = if (length(th)) names(th) else NA_character_,
              coefficiente = if (length(th)) unname(th) else NA_real_)
 }))
-cat("4. Lasso sul pre vero (TOTAL)\n")
+cat("2. Lasso sul pre vero (TOTAL)\n")
 print(lasso, row.names = FALSE, digits = 3)
-cat("\nSintesi: 0 =", ok0, "| 1 =", ok1, "\n")
 sink()
-stopifnot(ok0, ok1)
 
 # --- Salvataggio --------------------------------------------------------------------------------
 arrotonda <- function(d) {
