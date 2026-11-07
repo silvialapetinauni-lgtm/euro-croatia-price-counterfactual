@@ -1,0 +1,108 @@
+% =====================================================================
+% Results (Phase 3, steps 3.0-3.5). Replaces the \todo of \section{Results}.
+% Numbers from output/fase3_stime/ (scripts 13-19 in R/fase3_stime/),
+% standardised version. Packages: booktabs.
+% Block inference for FarmTreat: docs/scelte_cv.md, section 8 (to be
+% approved by the group).
+% =====================================================================
+
+\section{Results}\label{sec:results}
+
+All estimates use the standardised control panels, a pre-treatment period from January 2005 to December
+2022 and a post-treatment period from January 2023 to December 2025 (36 months). We report two units. The
+\emph{impact} and \emph{cumulated} effects are in percentage points of the price level: the cumulated
+effect at month $t$ is the sum of the monthly effects from January 2023 to $t$. The \emph{average} effect
+over the 36 months is in percentage points of monthly inflation (pp/month); an average of 0.11 pp/month
+corresponds to about 4 points on the price level after 36 months. Before any estimate on Croatia we
+checked the rotation condition of Bai and Ng: the canonical correlations between the factors of the
+tall and wide panels are $\rho_1 = 0.999$ and $\rho_2 = 0.998$, above the threshold of 0.71 fixed in
+advance, so Bai and Ng is used as planned.
+
+\subsection{Impact in January 2023}\label{sec:res-impact}
+
+The impact is the gap between observed and counterfactual inflation in January 2023, the first month
+after the changeover. The main counterfactual is FarmTreat ($k = 14$). Significance is assessed in two
+ways, both based on the rolling cross-validation (CV) of the pre-treatment period: $t$ = effect / RMSE of
+the one-month-ahead CV errors, with threshold $|t| \ge 1.96$; and an empirical two-sided p-value,
+$p = (1 + \#\{|e| \ge |\text{effect}|\})/(n + 1)$, where the $n$ CV errors are 61 for \texttt{TOTAL} and 60
+for \texttt{CP111} (excluding the window with the January 2017 VAT change). The benchmark OLS and Bai and
+Wang, each with its own CV errors, are robustness checks.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Series & Method & Effect & RMSE ($h=1$) & Threshold & $t$ & Empirical $p$ \\
+\midrule
+\texttt{TOTAL} & FarmTreat (main) & 0.41 & 0.24 & 0.47 & 1.73 & 0.113 \\
+ & Benchmark OLS & $-0.22$ & 0.26 & 0.51 & $-0.83$ & 0.452 \\
+ & Bai and Wang & $-0.41$ & 0.23 & 0.46 & $-1.76$ & 0.113 \\
+\midrule
+\texttt{CP111} & FarmTreat (main) & 2.82 & 0.33 & 0.65 & 8.44 & 0.016 \\
+ & Benchmark OLS & 2.44 & 0.37 & 0.72 & 6.65 & 0.016 \\
+ & Bai and Wang & 1.90 & 0.34 & 0.66 & 5.66 & 0.016 \\
+\bottomrule
+\end{tabular}
+\caption{Impact test, January 2023, percentage points of the price level. Threshold $= 1.96 \times$ RMSE.
+For \texttt{CP111}, $p = 1/61$ is the minimum attainable value: the estimated effect is larger than all 60
+CV errors.}
+\label{tab:res-impact}
+\end{table}
+
+For \texttt{TOTAL} the estimated impact is 0.41 points with FarmTreat ($t = 1.73$, $p = 0.11$), below the
+significance threshold of 0.47 points. The two robustness counterfactuals give negative and also
+insignificant values ($-0.22$ and $-0.41$); Bai and Ng, reported only as a comparison, gives $-0.42$. Following
+the reading fixed before the estimates, \emph{we can rule out effects of 0.7 points or more on impact,
+which we would have detected with high probability; smaller effects, such as the Eurostat estimates
+(0.04--0.18 points), remain compatible with the data}. The test has low power for effects of that size; the
+result is not evidence that the euro had no effect.
+
+For restaurants and cafés (\texttt{CP111}) the impact is 2.82 points with FarmTreat ($t = 8.44$), above the
+threshold of 0.65 points and above every CV error; the benchmark (2.44) and Bai and Wang (1.90) agree in
+sign and significance. This is a \emph{significant increase in restaurant prices on impact}. In line with
+the hierarchy fixed in advance, \texttt{TOTAL} is the main question and the \texttt{CP111} result is
+evidence on the rounding mechanism, not the headline result. Croatia also joined the Schengen area on
+1 January 2023, so the estimated impact includes everything that happened to Croatia in that month; the
+euro is the main candidate.
+
+\subsection{Average monthly effect over 36 months}\label{sec:res-average}
+
+Bai and Wang and Bai and Ng provide the average effect on monthly inflation with an analytical interval.
+With Bai and Wang the average is 0.113 pp/month (95\% CI $[-0.009, 0.236]$, $p = 0.070$); with Bai and Ng
+(re-estimation, the main version) it is 0.113 pp/month ($[0.021, 0.205]$, $p = 0.016$), and 0.115 without
+re-estimation. The point estimates coincide; the interval of Bai and Wang includes zero, that of Bai and
+Ng does not. In Bai and Wang the difference between the post- and pre-treatment constants is 0.157
+($p = 0.006$), and the Chow test rejects stability in January 2023 ($F = 2.73$, $p = 0.045$).
+
+\subsection{Cumulated effect on the price level}\label{sec:res-cumulated}
+
+The cumulated effect uses FarmTreat only: for Bai and Wang and Bai and Ng the minimum detectable effect of
+the cumulated level after 36 months is 11--12 points, against about 2.5 points for FarmTreat. Bands and
+p-values come from the 181 overlapping blocks of 36 consecutive pre-treatment residuals.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrcc}
+\toprule
+ & Cumulated effect & 95\% band & Block $p$ \\
+\midrule
+December 2023 (12 months) & 2.17 & $[0.10, 3.84]$ & 0.027 \\
+December 2025 (36 months) & 7.95 & $[5.72, 9.38]$ & 0.005 \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{TOTAL}, cumulated effect of FarmTreat on the price level, percentage points. The block
+$p$-value at December 2025 is the minimum attainable value (1/182).}
+\label{tab:res-cumulated}
+\end{table}
+
+The cumulated gap is 2.2 points after one year and 8.0 points after three years; at December 2025 it is
+larger than in any 36-month period of the pre-treatment sample (the blocks overlap, so this is not a
+p-value from 181 independent draws). Divided by 36, it corresponds to 0.22 pp/month, about twice the
+average effect of Bai and Wang and Bai and Ng. Two caveats apply to the reading of the cumulated effects.
+First, the Croatian series is deseasonalised with the monthly means of 2013--2022, so a persistent gap is
+an acceleration relative to the average Croatian inflation of that decade, not relative to zero. Second,
+Croatia's 2023 tourist season and other domestic shocks of the post-treatment period are not separated
+from the euro by the method; we discuss them with the threats to identification. For \texttt{CP111} the cumulated path is
+reported only descriptively, in the appendix.
