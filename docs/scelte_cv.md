@@ -404,13 +404,15 @@ e i suoi residui; `TOTAL` std principale, nostd confronto):
 Ng; niente intervalli mese per mese (valgono solo con rumore normale: sarebbero intervalli di
 previsione); per `CP111` niente effetto medio (sezione 4).
 
-## 8. Inferenza a blocchi di FarmTreat (31 ottobre 2026, da approvare dal gruppo)
+## 8. Inferenza a blocchi di FarmTreat (31 ottobre 2026, approvata dal gruppo il 7 novembre 2026)
 
 Dettaglio tecnico della riga del memorandum "inferenza con blocchi di 36 mesi di residui del pre (181
 blocchi)" (Sez. 9.3), scritto con lo step 3.2 (Giulia). Non aggiunge scelte nuove: lunghezza dei blocchi e
 uso dei residui del pre erano già fissati; il resto segue il paper (Fan, Masini e Medeiros, 2022) e il
-p-value empirico delle sezioni 4 e 5. **Va approvato dal gruppo**: è stato scritto insieme alla prima
-esecuzione dello script, quindi non prima di vedere le stime come le sezioni 1–6.
+p-value empirico delle sezioni 4 e 5. **Approvato dal gruppo il 7 novembre 2026.** Va detto che è stato
+scritto insieme alla prima esecuzione dello script e approvato dopo aver visto le stime, non prima come le
+sezioni 1–6; le parti che non vengono dal memorandum o dal paper (punti 3–5: quantili per le bande,
+formula del p, p solo per il cumulato, effetto medio = cumulato / 36) non sono state cambiate dopo le stime.
 
 1. **Residui:** v_t = osservato − controfattuale di FarmTreat nei 216 mesi del pre (gennaio 2005 –
    dicembre 2022), con lo stesso modello della stima (fattori, OLS e lasso stimati sul pre).

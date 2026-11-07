@@ -29,7 +29,7 @@
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Diagnostica della rotazione} (prima di ogni stima sulla Croazia): $\rho_1 = 0{,}999$, $\rho_2 = 0{,}998 \ge 0{,}71$, quindi \textbf{Bai e Ng nel testo} (Sezione~\ref{sec:rho2}).
   \item \textbf{Stime di Bai e Wang, FarmTreat, Bai e Ng e benchmark OLS} (\texttt{R/fase3\_stime/13}--\texttt{18}) e \textbf{tre numeri di sintesi} (\texttt{19\_tre\_numeri.R}, scritto ma \textbf{da eseguire in R}: i numeri vengono da un controllo indipendente sugli stessi CSV).
-  \item \textbf{Inferenza a blocchi di FarmTreat:} dettaglio tecnico nella sezione 8 di \texttt{docs/scelte\_cv.md} (bande al 95\% mese per mese; p-value solo per il cumulato), \textbf{da approvare dal gruppo}: è stata scritta insieme alla prima esecuzione dello script.
+  \item \textbf{Inferenza a blocchi di FarmTreat:} dettaglio tecnico nella sezione 8 di \texttt{docs/scelte\_cv.md} (bande al 95\% mese per mese; p-value solo per il cumulato), \textbf{approvato dal gruppo il 7 novembre 2026}, dopo aver visto le stime (era stato scritto insieme alla prima esecuzione dello script).
   \item \textbf{Controlli del 3.5:} errori della CV a $h = 1$: 61 per \texttt{TOTAL} e 60 per \texttt{CP111}, quindi i denominatori 62 e 61 tornano; soglie uguali a quelle fissate (Bai e Wang su \texttt{TOTAL}: 0,455, arrotondato a 0,46).
   \item \textbf{FarmTreat sul pre vero:} il lasso seleziona una sola serie (\texttt{CY\_CP072}, coefficiente 0,02; nessuna nella versione non standardizzata): il controfattuale resta di fatto quello della PCR (Sezione~\ref{sec:farmtreat}).
 \end{enumerate}}
@@ -1600,7 +1600,7 @@ Effetto medio, 36 mesi & punti al mese & Bai e Wang & 0,113 & $[-0{,}009;\ 0{,}2
  & & FarmTreat (cumulato / 36) & 0,221 & $[0{,}159;\ 0{,}260]$ (blocchi) \\
 \bottomrule
 \end{tabular}
-\caption{v2.16: \texttt{TOTAL}, cumulati ed effetto medio. Cumulati di FarmTreat con banda e p dai 181 blocchi di 36 mesi di residui del pre (\texttt{docs/scelte\_cv.md}, sezione 8, da approvare); un p al minimo si scrive ``più grande di qualunque periodo di 36 mesi del pre''. Bai e Wang: HAC (Proposizione 1); Bai e Ng: varianza della sezione 7.2 di \texttt{scelte\_cv.md}. Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11--12 punti, Tabella~\ref{tab:mde}).}
+\caption{v2.16: \texttt{TOTAL}, cumulati ed effetto medio. Cumulati di FarmTreat con banda e p dai 181 blocchi di 36 mesi di residui del pre (\texttt{docs/scelte\_cv.md}, sezione 8, approvata il 7 novembre 2026); un p al minimo si scrive ``più grande di qualunque periodo di 36 mesi del pre''. Bai e Wang: HAC (Proposizione 1); Bai e Ng: varianza della sezione 7.2 di \texttt{scelte\_cv.md}. Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11--12 punti, Tabella~\ref{tab:mde}).}
 \label{tab:ris3-cumulati}
 \end{table}
 
@@ -1755,7 +1755,7 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
   \item \textbf{Codice:} aggiungere \texttt{benchmark\_TOTAL\_inflazione\_grezza} allo script dei dati. \textbf{Fatto} (PR \#9).
   \item \textbf{Rifare la CV} con tutte le scelte nuove. \textbf{Fatto} (PR \#13--\#18).
   \item \textbf{Fissare le scelte} in \texttt{docs/scelte\_cv.md}, con la data. \textbf{Fatto} (28 ottobre 2026, PR \#19); memorandum v2.15 e scaletta aggiornati (passo H).
-  \item \textbf{Stime finali} (Fase 3, step 3.0--3.5). \textbf{Fatto} (PR \#24--\#35; Sezione~\ref{sec:ris3}); da eseguire in R \texttt{19\_tre\_numeri.R}; da approvare la sezione 8 di \texttt{scelte\_cv.md}.
+  \item \textbf{Stime finali} (Fase 3, step 3.0--3.5). \textbf{Fatto} (PR \#24--\#35; Sezione~\ref{sec:ris3}); da eseguire in R \texttt{19\_tre\_numeri.R}; sezione 8 di \texttt{scelte\_cv.md} approvata il 7 novembre 2026.
   \item \textbf{Poi:} step 3.6--3.7, placebo e robustezze, scrittura.
 \end{enumerate}
 
