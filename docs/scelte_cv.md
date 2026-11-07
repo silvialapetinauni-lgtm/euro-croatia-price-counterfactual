@@ -494,3 +494,26 @@ Deciso dal gruppo il 7 novembre 2026 (opzione A) e scritto **prima** di stimare 
 8. **Limite da dichiarare:** un paese grande (DE, FR, IT) trasmette i suoi shock agli altri paesi, quindi i
    controlli lo seguono meglio e il suo effetto placebo tende a essere più piccolo; per contrasto, la Croazia
    può sembrare più estrema. Non cambia la procedura.
+
+## 11. Placebo nello spazio sull'impatto di `CP111` (facoltativo; 7 novembre 2026, prima di stimarlo)
+
+**Stato: preparato, non usato.** Il gruppo ha chiesto di averlo pronto, senza deciderne l'uso. Va dichiarato
+che la decisione di farlo è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il
+memorandum lo prevedeva come facoltativo ("su `CP111` solo se il tempo lo permette"). Regola scritta prima
+di stimarlo.
+
+1. **Paesi, controlli, metodo:** come nella sezione 10. I finti trattati sono i 14 paesi UE da prima del 2004;
+   i controlli sono il pannello della stima vera senza le serie del paese, con la Croazia mai tra i controlli;
+   il metodo è FarmTreat, k = 14, versione std, stima fino a dicembre 2022.
+2. **Serie trattata:** `CP111` del paese (colonna `<paese>_CP111` di `controlli_gruppi_inflazione_grezza`),
+   destagionalizzata con un set di 12 medie del pre. Per gli altri paesi non c'è nessun impulso: l'impulso di
+   gennaio 2017 riguarda solo l'IVA croata. La Croazia è la stima della Fase 3, con il suo impulso.
+3. **Statistica letta: l'impatto normalizzato**, |effetto a gennaio 2023| / RMSE pre, dove RMSE pre è la
+   radice della media dei residui al quadrato sul pre. Per la Croazia il pre è senza gennaio 2017 (215 mesi),
+   come nel benchmark OLS. Si normalizza perché la volatilità dei prezzi dei ristoranti è molto diversa tra
+   paesi. Per `CP111` il risultato è solo l'impatto (sezione 4), quindi non si usa il rapporto tra RMSE post
+   e pre.
+4. **Lettura:** posizione della Croazia tra i 15 casi, in ordine decrescente della statistica; p = (1 + numero
+   di placebo con statistica ≥ quella croata) / 15, con minimo 1/15 ≈ 0,067. Si riporta come "posizione k su
+   15".
+5. **Descrittivi:** l'impatto grezzo (non normalizzato) di ogni paese.

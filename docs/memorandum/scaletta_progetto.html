@@ -325,13 +325,17 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>TOTAL, cumulato (7,9 con FarmTreat):</b> non anomalo (Croazia 11ª su 15; tre paesi senza cambio di moneta hanno scarti più grandi); nel periodo tranquillo FarmTreat non trova effetti. Nessuna prova solida di un aumento persistente dovuto all’euro.</li>
 <li><b>Effetto medio di Bai e Wang e Bai e Ng:</b> compare anche nel placebo del 2017, quindi non è specifico del cambio di moneta.</li>
 <li><b>Gerarchia invariata:</b> TOTAL principale, CP111 secondaria, ma il risultato dei ristoranti va messo in evidenza in abstract, introduzione e conclusioni.</li>
-<li><b>Da tenere presente (non fatto):</b> placebo nello spazio sull’impatto di CP111 (facoltativo; se si fa, dichiarare che la decisione è arrivata dopo i risultati di TOTAL).</li>
+<li><b>Placebo nello spazio sull’impatto di CP111: preparato, non usato</b> (<code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>, regola in <code>scelte_cv.md</code> sezione 11; nota <code>docs/fase4/placebo_spazio_cp111.md</code>). Croazia <b>1ª su 15</b> (|impatto| / RMSE pre 10,7; p = 1/15, il minimo). Se entra nel paper, dichiarare che la decisione è arrivata dopo i risultati di TOTAL.</li>
+<li><b>Robustezza già fatta da segnalare:</b> l’effetto medio di Bai e Ng dipende dal pannello e da k (gruppi k = 3: 0,010; divisioni k = 2: 0,113; gruppi k = 14: 0,222).</li>
+<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (anche in <code>paper/sezioni/fase4_placebo.zip</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4), <code>fase4_placebo_cp111_opzionale.tex</code> (facoltativo, commentato), figure.</li>
 </ul>
 
 <h3>4.5 Limiti</h3>
 <p>Nessuna stima (deciso il 7 novembre 2026): livello classi; Norvegia e Svizzera; COVID; tetti ai prezzi; trasformazioni annuale e trimestrale; fattori semi-forti; caricamenti che cambiano nel tempo; modelli dinamici.</p>
 
 <h2 class="fase">Fase 5 – Scrittura del paper</h2>
+<div class="box"><p><b>Da fare all’inizio della Fase 5 (7 novembre 2026):</b></p><ul><li><b>Il LaTeX della Fase 3 va un po’ aggiornato</b> (<code>paper/sezioni/fase3_bai_wang.tex</code>): la sottosezione “Reading” è ancora da scrivere (testo rosso “Da scrivere dopo…”); va scritta con la lettura dei placebo (l’effetto medio di Bai e Wang compare anche nel placebo del 2017 e dipende dal pannello e da k) e allineata a <code>paper/sezioni/results.tex</code>.</li><li>Scegliere se nel paper la parte su placebo e robustezze è la sottosezione breve di <code>results.tex</code> o la sezione completa di <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code> (non tutte e due).</li><li>Ricompilare il PDF del memorandum (v2.17).</li></ul></div>
+
 
 <h3>5.1 Base</h3>
 <ul><li>Paper in inglese, partendo da <code>paper_croazia.tex</code>.</li></ul>

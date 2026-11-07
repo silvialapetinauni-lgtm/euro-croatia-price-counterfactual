@@ -37,6 +37,7 @@
 #         output/fase3_stime/{farmtreat_sintesi,bai_wang_sintesi,tre_numeri_sintesi}.csv (stime vere, per il confronto)
 # Output: output/fase4_robustezza/placebo_tempo_sintesi.csv
 #         output/fase4_robustezza/placebo_tempo_mensile.csv
+#         output/fase4_robustezza/figure/placebo_tempo.png
 #         output/fase4_robustezza/controlli_21_placebo_tempo.txt
 # Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
 # =====================================================================
@@ -233,4 +234,23 @@ arrotonda <- function(d) {
 }
 fwrite(arrotonda(copy(sintesi)), file.path(out_dir, "placebo_tempo_sintesi.csv"))
 fwrite(arrotonda(copy(mensile)), file.path(out_dir, "placebo_tempo_mensile.csv"))
-cat("\nScritti placebo_tempo_sintesi.csv, placebo_tempo_mensile.csv, controlli_21_placebo_tempo.txt in", out_dir, "\n")
+
+# --- Figura: cumulato di FarmTreat, placebo (2017-2019) e stima vera (2023-2025) -----------------------
+dir.create(file.path(out_dir, "figure"), showWarnings = FALSE)
+vero <- fread(file.path(path_output, "fase3_stime", "farmtreat_mensile.csv"))[serie == "TOTAL" & versione == "std"][order(h)]
+blu <- "#2a78d6"; aran <- "#eb6834"; ink2 <- "#52514e"
+png(file.path(out_dir, "figure", "placebo_tempo.png"), width = 1500, height = 820, res = 160)
+par(mar = c(4.2, 4.5, 3, 1), col.axis = ink2, fg = ink2)
+yl <- range(mensile$cum_banda_inf, mensile$cum_banda_sup, vero$cum_banda_inf, vero$cum_banda_sup)
+plot(1:36, vero$cumulato, type = "n", ylim = yl, xlab = "months after (placebo) adoption",
+     ylab = "percentage points", main = "FarmTreat, TOTAL: cumulated effect, true and placebo",
+     adj = 0, font.main = 1, col.main = "#0b0b0b")
+polygon(c(1:36, 36:1), c(vero$cum_banda_inf, rev(vero$cum_banda_sup)), col = "#2a78d633", border = NA)
+polygon(c(1:36, 36:1), c(mensile$cum_banda_inf, rev(mensile$cum_banda_sup)), col = "#eb683433", border = NA)
+abline(h = 0, col = ink2)
+lines(1:36, vero$cumulato, col = blu, lwd = 2.4)
+lines(1:36, mensile$cumulato, col = aran, lwd = 2.4, lty = 2)
+legend("topleft", bty = "n", cex = 0.85, lwd = 2.4, lty = c(1, 2), col = c(blu, aran),
+       legend = c("true: euro in January 2023 (95% band)", "placebo: January 2017 (95% band)"))
+invisible(dev.off())
+cat("\nScritti placebo_tempo_sintesi.csv, placebo_tempo_mensile.csv, controlli_21_placebo_tempo.txt, figure/placebo_tempo.png in", out_dir, "\n")
