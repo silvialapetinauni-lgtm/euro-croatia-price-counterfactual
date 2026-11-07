@@ -1,0 +1,8 @@
+strumento,quantita,unita,stima,banda_inf,banda_sup,p_value,fonte
+FarmTreat,impatto_gen2023,punti sul livello,0.413372,,,0.112903,18_farmtreat.R (p empirico sulla CV)
+FarmTreat,cumulato_dic2023,punti sul livello,2.169605,0.100687,3.843325,0.027473,18_farmtreat.R (blocchi)
+FarmTreat,cumulato_dic2025,punti sul livello,7.947562,5.715178,9.375832,0.005495,18_farmtreat.R (blocchi)
+FarmTreat,effetto_medio_36_mesi,punti al mese,0.220766,0.158755,0.26044,0.005495,"18_farmtreat.R (cumulato / 36, blocchi)"
+Bai e Wang,diff_costante_a1_meno_a0,punti al mese,0.156622,0.044164,0.26908,0.00634,14_bai_wang.R (HAC)
+Bai e Wang,effetto_medio_36_mesi,punti al mese,0.113414,-0.009206,0.236034,0.06986,14_bai_wang.R (HAC)
+Bai e Ng (ristima),effetto_medio_36_mesi,punti al mese,0.11322,0.021434,0.205007,0.015621,15_bai_ng.R (sezione 7.2 di scelte_cv.md)

@@ -25,12 +25,13 @@
 \maketitle
 \vspace{-1.5cm}
 
-\nota{\textbf{Cosa cambia nella v2.16} (7 novembre). \textbf{Fase 3, step 3.0--3.5 fatti} (PR \#24--\#35): si registrano le stime principali, senza cambiare nessuna scelta di \texttt{docs/scelte\_cv.md}. Numeri nella nuova Sezione~\ref{sec:ris3}.
+\nota{\textbf{Cosa cambia nella v2.16} (7 novembre). \textbf{Fase 3, step 3.0--3.6 fatti} (PR \#24--\#38; step 3.7 tolto): si registrano le stime principali, senza cambiare nessuna scelta di \texttt{docs/scelte\_cv.md}. Numeri nella nuova Sezione~\ref{sec:ris3}.
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Diagnostica della rotazione} (prima di ogni stima sulla Croazia): $\rho_1 = 0{,}999$, $\rho_2 = 0{,}998 \ge 0{,}71$, quindi \textbf{Bai e Ng nel testo} (Sezione~\ref{sec:rho2}).
   \item \textbf{Stime di Bai e Wang, FarmTreat, Bai e Ng e benchmark OLS} (\texttt{R/fase3\_stime/13}--\texttt{18}) e \textbf{tre numeri di sintesi} (\texttt{19\_tre\_numeri.R}, scritto ma \textbf{da eseguire in R}: i numeri vengono da un controllo indipendente sugli stessi CSV).
   \item \textbf{Inferenza a blocchi di FarmTreat:} dettaglio tecnico nella sezione 8 di \texttt{docs/scelte\_cv.md} (bande al 95\% mese per mese; p-value solo per il cumulato), \textbf{approvato dal gruppo il 7 novembre 2026}, dopo aver visto le stime (era stato scritto insieme alla prima esecuzione dello script).
   \item \textbf{Controlli del 3.5:} errori della CV a $h = 1$: 61 per \texttt{TOTAL} e 60 per \texttt{CP111}, quindi i denominatori 62 e 61 tornano; soglie uguali a quelle fissate (Bai e Wang su \texttt{TOTAL}: 0,455, arrotondato a 0,46).
+  \item \textbf{Step 3.6, gradino o rampa} (\texttt{python/fase3\_stime/20\_persistenza.py}): confronto visivo e tabella con i soli numeri già prodotti, senza test nuovi (Sezione~\ref{sec:ris3}). \textbf{Step 3.7 tolto} (7 novembre 2026): i confronti tra i metodi si scrivono nelle conclusioni del paper.
   \item \textbf{FarmTreat sul pre vero:} il lasso seleziona una sola serie (\texttt{CY\_CP072}, coefficiente 0,02; nessuna nella versione non standardizzata): il controfattuale resta di fatto quello della PCR (Sezione~\ref{sec:farmtreat}).
 \end{enumerate}}
 
@@ -1558,7 +1559,7 @@ Bai e Ng nel testo solo se $\rho_2 \ge 0{,}71$ ($\rho_2^2 \ge 0{,}5$), calcolato
 \section{Risultati della Fase 3 (v2.16)}\label{sec:ris3}
 %=====================================================================
 
-\nota{\textbf{Fase 3, step 3.0--3.5} (PR \#24--\#35). Script in \texttt{R/fase3\_stime/}: \texttt{13} diagnostica $\rho_2$; \texttt{14} Bai e Wang; \texttt{15}--\texttt{16} Bai e Ng; \texttt{17} benchmark OLS; \texttt{18} FarmTreat; \texttt{19} tre numeri di sintesi (\textbf{da eseguire in R}). Report in \texttt{docs/fase3/}; correzioni in \texttt{docs/fase3/registro\_modifiche.md}. Versione standardizzata, salvo dove indicato. Nessuna scelta cambiata dopo aver visto le stime. Restano 3.6 (gradino o rampa) e 3.7 (confronti a coppie). La lettura dei risultati nel paper segue le frasi fissate nella Sezione~\ref{sec:esiti}.}
+\nota{\textbf{Fase 3, step 3.0--3.5} (PR \#24--\#35). Script in \texttt{R/fase3\_stime/}: \texttt{13} diagnostica $\rho_2$; \texttt{14} Bai e Wang; \texttt{15}--\texttt{16} Bai e Ng; \texttt{17} benchmark OLS; \texttt{18} FarmTreat; \texttt{19} tre numeri di sintesi (\textbf{da eseguire in R}). Report in \texttt{docs/fase3/}; correzioni in \texttt{docs/fase3/registro\_modifiche.md}. Versione standardizzata, salvo dove indicato. Nessuna scelta cambiata dopo aver visto le stime. Step 3.6 fatto (sotto); step 3.7 tolto, i confronti vanno nelle conclusioni del paper. La lettura dei risultati nel paper segue le frasi fissate nella Sezione~\ref{sec:esiti}.}
 
 \paragraph{Unità di misura.} Impatto e cumulati sono in \textbf{punti percentuali sul livello dei prezzi} (il cumulato al mese $t$ è la somma degli effetti mensili da gennaio 2023, Sezione~\ref{sec:livello}); l'effetto medio sui 36 mesi è in \textbf{punti percentuali al mese} (inflazione mensile). Un effetto medio di 0,11 al mese corrisponde a circa 4 punti sul livello in 36 mesi.
 
@@ -1609,6 +1610,8 @@ Effetto medio, 36 mesi & punti al mese & Bai e Wang & 0,113 & $[-0{,}009;\ 0{,}2
 \paragraph{Benchmark OLS.} $R^2$ sul pre 0,63 (\texttt{TOTAL}) e 0,61 (\texttt{CP111}); entra solo nel test all'impatto.
 
 \paragraph{Versione non standardizzata (confronto).} FarmTreat ($k = 21$): cumulato 3,77 a dicembre 2023 e 7,96 a dicembre 2025; Bai e Ng con ristima: effetto medio 0,198 (p = 0,070).
+
+\paragraph{Gradino o rampa (step 3.6, \texttt{python/fase3\_stime/20\_persistenza.py}).} Solo numeri già prodotti, nessun test nuovo. Figura \texttt{output/fase3\_stime/figure/persistenza\_TOTAL.png}: (A) inflazione mensile osservata e controfattuali dei quattro metodi; (B) effetto cumulato sul livello, FarmTreat con la banda dei blocchi, Bai e Ng, Bai e Wang ($\tau^*$) e OLS solo descrittivi (4,1--4,2 punti a dicembre 2025, senza bande). I tre strumenti della lettura congiunta (Sezione~\ref{sec:persistenza}): impatto di FarmTreat 0,41 (non significativo) e cumulato 2,17 a dicembre 2023 e 7,95 a dicembre 2025; $a(1) - a(0) = 0{,}157$ (p = 0,006); effetto medio di Bai e Ng 0,113 (p = 0,016). Nella tabella della lettura congiunta i numeri cadono nella riga ``rampa''; vale l'avvertenza sul gradino stagionale (accelerazione rispetto alla media croata 2013--2022).
 
 \paragraph{\texttt{CP111}, cumulato.} Solo descrittivo, in appendice: il percorso di FarmTreat si ottiene eseguendo \texttt{19\_tre\_numeri.R}.
 
@@ -1756,7 +1759,8 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
   \item \textbf{Rifare la CV} con tutte le scelte nuove. \textbf{Fatto} (PR \#13--\#18).
   \item \textbf{Fissare le scelte} in \texttt{docs/scelte\_cv.md}, con la data. \textbf{Fatto} (28 ottobre 2026, PR \#19); memorandum v2.15 e scaletta aggiornati (passo H).
   \item \textbf{Stime finali} (Fase 3, step 3.0--3.5). \textbf{Fatto} (PR \#24--\#35; Sezione~\ref{sec:ris3}); da eseguire in R \texttt{19\_tre\_numeri.R}; sezione 8 di \texttt{scelte\_cv.md} approvata il 7 novembre 2026.
-  \item \textbf{Poi:} step 3.6--3.7, placebo e robustezze, scrittura.
+  \item \textbf{Step 3.6} fatto; \textbf{3.7} tolto (i confronti vanno nelle conclusioni).
+  \item \textbf{Poi:} placebo e robustezze, scrittura.
 \end{enumerate}
 
 \begin{description}[style=nextline]
@@ -1768,8 +1772,8 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
   \texttt{R/fase1\_dati/03\_trasforma\_dati.R} con i file in \texttt{data/processed/} (serie croate a due blocchi, pannelli gruppi e divisioni standardizzati e non, file grezzi per la CV, calendario), più \texttt{benchmark\_TOTAL\_inflazione\_grezza} (PR \#9, 17 controlli su 17); verifica sul rumore delle serie croate e numero di fattori (PR \#10); fonte e test sull'ingresso nell'UE (PR \#10); diagnostiche sui fattori con \texttt{R/fase1\_dati/06\_diagnostiche\_fattori.R} (PR \#11). La verifica della stagionalità con Macroeconometria è stata tolta; la tabella delle misure croate è rimandata alla Fase 5.
   \item[Fase 2 --- Cross-validation e scelte (chiusa)]
   Fatto (PR \#13--\#19): \texttt{R/fase2\_cv/07}--\texttt{12} (previsioni, errori, tabelle, scelta di $k$, lasso ed effetto minimo rilevabile, stagionalità di \texttt{CP111}); scelte approvate il 28 ottobre 2026 in \texttt{docs/scelte\_cv.md}. Giulia: step 2.1--2.3; Silvia: Bai e Ng e step 2.4--2.7. Risultati nella Sezione~\ref{sec:cvris}.
-  \item[Fase 3 --- Stime principali (step 3.0--3.5 fatti, v2.16)]
-  \textbf{Fatto:} diagnostica $\rho_2$ (PR \#24), Bai e Wang (PR \#26), Bai e Ng (PR \#28--\#30), benchmark OLS (PR \#31), FarmTreat (PR \#33--\#34), tre numeri di sintesi (PR \#35; script da eseguire in R). Risultati nella Sezione~\ref{sec:ris3}. \textbf{Restano:} gradino o rampa (3.6) e confronti a coppie (3.7). \textbf{Programma iniziale.} \textbf{Primo passo, prima di qualsiasi stima sulla Croazia:} la diagnostica della rotazione di Bai e Ng ($\rho_1$, $\rho_2$ e regola $\rho_2 \ge 0{,}71$, Sezione~\ref{sec:rho2}). Poi \texttt{TOTAL}, analisi completa, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng secondo la regola (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi (cumulato solo con FarmTreat); la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}). Su \texttt{CP111} solo il test all'impatto (Sezione~\ref{sec:esiti}).
+  \item[Fase 3 --- Stime principali (step 3.0--3.6 fatti, 3.7 tolto; v2.16)]
+  \textbf{Fatto:} diagnostica $\rho_2$ (PR \#24), Bai e Wang (PR \#26), Bai e Ng (PR \#28--\#30), benchmark OLS (PR \#31), FarmTreat (PR \#33--\#34), tre numeri di sintesi (PR \#35; script da eseguire in R). Risultati nella Sezione~\ref{sec:ris3}. Gradino o rampa (3.6, PR \#38) fatto; confronti a coppie (3.7) tolti, vanno nelle conclusioni. \textbf{Programma iniziale.} \textbf{Primo passo, prima di qualsiasi stima sulla Croazia:} la diagnostica della rotazione di Bai e Ng ($\rho_1$, $\rho_2$ e regola $\rho_2 \ge 0{,}71$, Sezione~\ref{sec:rho2}). Poi \texttt{TOTAL}, analisi completa, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng secondo la regola (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi (cumulato solo con FarmTreat); la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}). Su \texttt{CP111} solo il test all'impatto (Sezione~\ref{sec:esiti}).
   \item[Fase 4 --- Placebo e robustezza]
   Come nella Sezione~\ref{sec:placebo}.
   \item[Fase 5 --- Scrittura]
