@@ -36,7 +36,7 @@
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Fase 4:</b> fatto 4.1 (placebo nel tempo). <b>Prossimo passo:</b> 4.2 (placebo nello spazio).</p>
+<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Fase 4:</b> fatti 4.1 e 4.2 (placebo nel tempo e nello spazio); nessuna robustezza nuova. <b>Prossimo passo:</b> Fase 5 (scrittura).</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -308,8 +308,8 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <h3>4.2 Placebo nello spazio</h3>
 <ul>
 <li><b>Cosa vuol dire:</b> ognuno dei 25 paesi, a turno, viene trattato come se avesse adottato l’euro a gennaio 2023. Se la Croazia ha un effetto molto più grande degli altri, è un buon segno.</li>
-<li><b>Cosa si fa:</b> solo <b>FarmTreat su TOTAL</b>, come controllo (non come test principale); rapporto RMSE post / RMSE pre; posizione della Croazia tra 26 (minimo 1/26 ≈ 0,04). Il paese “finto trattato” va destagionalizzato come la Croazia e tolto dai controlli.</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span>.</li>
+<li><b>Cosa si fa:</b> solo <b>FarmTreat su TOTAL</b>, come controllo (non come test principale). Finti trattati: i <b>14 paesi del pool nell’UE da prima del 2004</b> (destagionalizzazione a un blocco); controlli = pannello della stima vera senza le serie del paese, Croazia mai tra i controlli. Rapporto RMSE post / RMSE pre; posizione della Croazia tra 15 (minimo 1/15 ≈ 0,067). Regola in <code>scelte_cv.md</code>, sezione 10.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/22_placebo_spazio.R</code>; nota <code>docs/fase4/placebo_spazio.md</code>). <b>Croazia 11ª su 15</b> (rapporto 1,56; p = 0,73). Descrittivo: tre paesi hanno un cumulato a dic 2025 più grande di quello croato (ES 11,4, AT 10,9, BE 10,1).</li>
 </ul>
 
 <h3>4.3 Robustezze (solo su TOTAL): solo quelle già ottenute</h3>
