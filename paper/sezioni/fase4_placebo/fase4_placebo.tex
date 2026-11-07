@@ -1,0 +1,199 @@
+% =====================================================================
+% Phase 4: placebo tests and robustness
+% Numbers from output/fase4_robustezza/ (R/fase4_robustezza/21 and 22) and,
+% for the robustness table, output/fase3_stime/. Rules written before the
+% estimates: docs/scelte_cv.md, sections 9 and 10.
+% Packages: amsmath, booktabs, float, graphicx.
+% Figures (same folder): fig_placebo_tempo.png, fig_placebo_spazio.png.
+% =====================================================================
+
+\section{Placebo tests and robustness}\label{sec:placebo}
+
+The estimates of Section~\ref{sec:results} answer the question ``how far did Croatian prices move away from
+their counterfactual after January 2023?''. This section asks a different question: \emph{would our
+methods find a gap of that size also where nothing happened?} If they do, the gap cannot be attributed to
+the euro. We proceed in four steps. Each placebo uses exactly the methods of the main analysis, and its
+rules, including how to read the result, were written down before it was estimated.
+
+\begin{itemize}
+  \item \textbf{Step 1, placebo in time:} Croatia, but a fake changeover date in a quiet period.
+  \item \textbf{Step 2, placebo in space:} the true date, but other countries that did not change currency.
+  \item \textbf{Step 3, robustness:} the main estimates under alternative specifications already estimated.
+  \item \textbf{Step 4, reading:} what the three steps imply for the results.
+\end{itemize}
+All series refer to the overall index (\texttt{TOTAL}), standardised version. Impact and cumulated effects
+are in percentage points of the price level; average effects in percentage points per month (pp/month).
+
+% ---------------------------------------------------------------------
+\subsection{Step 1: placebo in time}\label{sec:placebo-time}
+
+\paragraph{Design.} We pretend that Croatia adopted the euro in January 2017. The pre-treatment period runs
+from January 2005 to December 2016 (144 months) and the fake post-treatment period from January 2017 to
+December 2019, 36 months as in the true analysis. No data after December 2019 are used, so the placebo
+reproduces the information available in the true exercise. Everything else is unchanged: the Croatian
+series is deseasonalised with the two blocks of monthly means computed on the pre-treatment months only,
+the controls are deseasonalised and standardised on January 2005 -- December 2019, and the methods are
+FarmTreat ($k = 14$), Bai and Wang ($k = 2$) and the benchmark OLS. These are exactly the conditions of
+the cross-validation origin of December 2016, and the placebo forecasts coincide with the cross-validation
+ones.
+
+\paragraph{Inference.} As in the main analysis: for the impact, $t$ = effect / RMSE of the one-month-ahead
+cross-validation errors and the empirical $p$-value, using the 60 cross-validation errors other than the
+one of December 2016, which is the placebo itself; for the cumulated effect of FarmTreat, the 109
+overlapping blocks of 36 pre-treatment residuals; for the average effect of Bai and Wang, its HAC interval.
+Bai and Ng is reported only descriptively, because its rotation condition fails at this date
+($\rho_2 = 0.68 < 0.71$). A placebo ``finds no effect'' if the corresponding test is not significant at 5\%.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llrlr}
+\toprule
+Method & Quantity & Placebo & Inference & True estimate \\
+\midrule
+FarmTreat & impact & $-0.43$ & $t = -1.85$, $p = 0.098$ & 0.41 \\
+Benchmark OLS & impact & $-0.14$ & $t = -0.53$, $p = 0.623$ & $-0.22$ \\
+Bai and Wang & impact & 0.07 & $t = 0.31$, $p = 0.754$ & $-0.41$ \\
+FarmTreat & cumulated, 12 months & 0.00 & band $[-1.69, 1.70]$, $p = 1.00$ & 2.17 \\
+FarmTreat & cumulated, 36 months & $-0.19$ & band $[-1.92, 2.60]$, $p = 0.88$ & 7.95 \\
+Bai and Wang & average, 36 months & \textbf{0.099} & CI $[0.031, 0.167]$, $p = 0.004$ & 0.113 \\
+Bai and Ng & average, 36 months & 0.099 & descriptive & 0.113 \\
+\bottomrule
+\end{tabular}
+\caption{Placebo in time: fake changeover in January 2017, \texttt{TOTAL}. ``True estimate'' is the same
+quantity for the true changeover (January 2023 -- December 2025).}
+\label{tab:placebo-time}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_placebo_tempo.png}
+\caption{FarmTreat, cumulated effect on the price level by month after the (placebo) changeover, with 95\%
+bands from the pre-treatment blocks.}
+\label{fig:placebo-time}
+\end{figure}
+
+\paragraph{Result.} FarmTreat finds no effect in the quiet period: its cumulated gap stays close to zero
+for all 36 months (Figure~\ref{fig:placebo-time}), while in the true period it reaches 7.9 points. No method
+finds a significant impact. Bai and Wang, instead, finds a significant average effect of 0.099 pp/month,
+almost as large as in the true period, and Bai and Ng gives the same value. January 2017 is also the month of
+a VAT increase on restaurants (from 13\% to 25\%), which enters \texttt{TOTAL} with a small weight.
+
+% ---------------------------------------------------------------------
+\subsection{Step 2: placebo in space}\label{sec:placebo-space}
+
+\paragraph{Design.} We keep the true date, January 2023, and apply FarmTreat to countries that did not change
+currency. Each of the 14 donor countries that were already in the EU before 2004 (Austria, Belgium, Denmark,
+Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, the Netherlands, Portugal, Spain and Sweden)
+is treated in turn as if it had adopted the euro. Its overall index is deseasonalised with one set of
+pre-treatment monthly means; we exclude the countries that joined the EU from 2004 onwards because their
+seasonal pattern would require breaks at different dates. The controls are the same panel used for Croatia,
+without the series of the placebo country; Croatia never enters the controls.
+
+\paragraph{Statistic and reading.} For each country we compute the ratio between the RMSE of the monthly
+gaps after January 2023 and the RMSE of the residuals before it (Abadie, Diamond and Hainmueller, 2010).
+We read the rank of Croatia among the 15 cases; the $p$-value is that rank divided by 15. Its minimum is
+$1/15 \approx 0.067$: this exercise can rank Croatia but cannot deliver significance at 5\%.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rlrrrr}
+\toprule
+Rank & Country & RMSE pre & RMSE post & Ratio & Cumulated, Dec.\ 2025 \\
+\midrule
+1 & Austria & 0.185 & 0.573 & 3.10 & 10.94 \\
+2 & Belgium & 0.241 & 0.652 & 2.71 & 10.07 \\
+3 & Denmark & 0.229 & 0.620 & 2.70 & 4.24 \\
+4 & France & 0.151 & 0.329 & 2.18 & 1.72 \\
+5 & Finland & 0.184 & 0.382 & 2.08 & $-1.28$ \\
+6 & Sweden & 0.241 & 0.497 & 2.07 & $-5.62$ \\
+7 & Ireland & 0.212 & 0.395 & 1.87 & 3.61 \\
+8 & Portugal & 0.304 & 0.537 & 1.76 & 3.11 \\
+9 & Spain & 0.305 & 0.528 & 1.73 & 11.36 \\
+10 & Italy & 0.276 & 0.474 & 1.71 & $-3.13$ \\
+\textbf{11} & \textbf{Croatia} & \textbf{0.249} & \textbf{0.387} & \textbf{1.56} & \textbf{7.95} \\
+12 & Netherlands & 0.388 & 0.599 & 1.54 & 1.26 \\
+13 & Germany & 0.227 & 0.342 & 1.51 & 1.31 \\
+14 & Luxembourg & 0.246 & 0.332 & 1.35 & 4.90 \\
+15 & Greece & 0.455 & 0.503 & 1.11 & 7.82 \\
+\bottomrule
+\end{tabular}
+\caption{Placebo in space, FarmTreat, \texttt{TOTAL}, ordered by the ratio of post- to pre-treatment RMSE.
+The cumulated gap is descriptive.}
+\label{tab:placebo-space}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_placebo_spazio.png}
+\caption{Placebo in space. (A) Cumulated gap on the price level for Croatia and the 14 placebo countries.
+(B) Ratio of post- to pre-treatment RMSE.}
+\label{fig:placebo-space}
+\end{figure}
+
+\paragraph{Result.} Croatia ranks 11th of 15 ($p = 0.73$). Three countries that did not change currency have
+a larger cumulated gap in December 2025 than Croatia (Spain, Austria and Belgium) and one a similar gap
+(Greece). Gaps of several points over 2023--2025 are therefore common in our sample, not specific to
+Croatia. One limitation: large countries transmit their own shocks to the other countries, so the controls
+track them better and their placebo gaps tend to be smaller; correcting for this would only move Croatia
+further down the ranking.
+
+% ---------------------------------------------------------------------
+\subsection{Step 3: robustness}\label{sec:placebo-robustness}
+
+We do not estimate new variants; we collect those already estimated in the main analysis. For each we look
+only at sign and order of magnitude, not at significance.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llr}
+\toprule
+Variant & Quantity & Estimate \\
+\midrule
+\emph{Main specification} & FarmTreat, cumulated, Dec.\ 2025 & 7.95 \\
+ & Bai and Wang, average (pp/month) & 0.113 \\
+ & Bai and Ng, average (pp/month) & 0.113 \\
+\midrule
+Not standardised & FarmTreat ($k = 21$), cumulated, Dec.\ 2025 & 7.96 \\
+ & Bai and Wang, average & 0.198 \\
+ & Bai and Ng, average & 0.198 \\
+Bai and Wang, $k = 1$ & average & 0.068 \\
+Bai and Wang, change in the constant only & average & 0.122 \\
+Bai and Ng, without re-estimation & average & 0.115 \\
+Bai and Ng, group panel, $k = 3$ & average & 0.010 \\
+Bai and Ng, group panel, $k = 14$ (= principal components) & average & 0.222 \\
+\bottomrule
+\end{tabular}
+\caption{Robustness, \texttt{TOTAL}: variants already estimated in the main analysis.}
+\label{tab:placebo-robustness}
+\end{table}
+
+The cumulated gap of FarmTreat does not depend on standardisation. The average effect of Bai and Wang and
+Bai and Ng keeps its sign in all variants, but its size depends on the panel and on the number of factors:
+from about zero (group panel, $k = 3$) to 0.11 (division panel, $k = 2$) and 0.22 (group panel, $k = 14$,
+the factors of FarmTreat).
+
+% ---------------------------------------------------------------------
+\subsection{Step 4: what the placebos tell us}\label{sec:placebo-reading}
+
+\begin{itemize}
+  \item \textbf{Impact on the overall index.} No method finds a significant impact, neither in January 2023
+    nor in the placebos. We can rule out a jump of 0.7 points or more; smaller effects, such as the
+    Eurostat estimates (0.04--0.18 points), remain compatible with the data.
+  \item \textbf{Cumulated gap on the overall index.} The 7.9-point gap of FarmTreat is not unusual: in the
+    quiet period FarmTreat finds nothing, but in 2023--2025 gaps of similar or larger size appear in EU
+    countries that did not change currency, and Croatia ranks 11th of 15. The block inference, based on
+    pre-treatment residuals of 2005--2022, probably understates the uncertainty of 2023--2025. We
+    therefore do not find robust evidence of a persistent increase in the Croatian price level due to the
+    euro.
+  \item \textbf{Average effect of Bai and Wang and Bai and Ng.} It appears with almost the same size in the
+    placebo period without any changeover, and it depends on the panel and the number of factors. It is
+    not specific to the euro.
+  \item \textbf{Restaurants and cafés.} The placebos above concern the overall index. The impact on
+    restaurant prices (2.8 points in January 2023, significant with all three methods and larger than
+    every cross-validation error) is the result they leave unaffected.
+\end{itemize}
+These statements follow the reading rules fixed before the estimates. They do not say that the euro had no
+effect on prices: they say which effects our data can and cannot detect.

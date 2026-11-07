@@ -1,4 +1,4 @@
-=== Controlli di 21_placebo_tempo.R (2026-11-07 15:24) ===
+=== Controlli di 21_placebo_tempo.R (2026-11-07 15:59) ===
 
                                controllo   valore
                                   <char>    <num>

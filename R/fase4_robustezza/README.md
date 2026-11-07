@@ -9,8 +9,9 @@ Decisioni del 7 novembre 2026:
 
 Output: `output/fase4_robustezza/`. Report: `docs/fase4/`.
 
-**Stato: Fase 4 chiusa** (PR #39–#40). Da tenere presente, non fatto: placebo nello spazio sull'impatto di
-`CP111` (facoltativo nel memorandum; se si fa, dichiarare che la decisione è arrivata dopo i risultati di `TOTAL`).
+**Stato: Fase 4 chiusa** (PR #39–#40). Placebo nello spazio sull'impatto di `CP111`:
+**preparato ma non usato** (`23_placebo_spazio_cp111.R`); se entra nel paper, va dichiarato che la decisione è arrivata dopo
+i risultati di `TOTAL`.
 
 ## Script
 
@@ -18,6 +19,7 @@ Output: `output/fase4_robustezza/`. Report: `docs/fase4/`.
 |---|---|---|
 | `21_placebo_tempo.R` | step 4.1: placebo nel tempo, data finta gennaio 2017, post finto gennaio 2017 – dicembre 2019, nessun dato dopo dicembre 2019; `TOTAL` std. Dati come all'origine di dicembre 2016 della CV. FarmTreat (k = 14): impatto (t e p con gli errori della CV senza quell'origine, n = 60), cumulato a 12 e 36 mesi ed effetto medio con i 109 blocchi del pre finto. Bai e Wang: impatto ed effetto medio con IC HAC. OLS: impatto. Bai e Ng solo descrittivo (ρ₂ = 0,683 < 0,71). Funzioni prese da 14 e 18 senza riscriverle. Controlli: previsioni = CV, Croazia vera = CV, dati tagliati, 109 blocchi; se uno fallisce si ferma | `output/fase4_robustezza/placebo_tempo_{sintesi,mensile}.csv`, `controlli_21_placebo_tempo.txt`; report in `docs/fase4/placebo_tempo.md` |
 | `22_placebo_spazio.R` | step 4.2: placebo nello spazio con FarmTreat (k = 14, std) su `TOTAL`, regola nella sezione 10 di `scelte_cv.md`. I 14 paesi del pool nell'UE da prima del 2004 fanno a turno il finto trattato a gennaio 2023: `TOTAL` del paese destagionalizzata con un set di medie del pre; controlli = pannello dei gruppi della stima vera senza le serie del paese (la Croazia mai tra i controlli). Statistica: RMSE post / RMSE pre; posizione della Croazia tra 15. Impatto e cumulato descrittivi. Controlli: Croazia = Fase 3, serie tolte, destagionalizzazione; se uno fallisce si ferma | `output/fase4_robustezza/placebo_spazio_{sintesi,mensile}.csv`, `figure/placebo_spazio.png`, `controlli_22_placebo_spazio.txt`; report in `docs/fase4/placebo_spazio.md` |
+| `23_placebo_spazio_cp111.R` | **facoltativo, preparato non usato** (sezione 11 di `scelte_cv.md`; deciso dopo aver visto i risultati di `TOTAL`): placebo nello spazio sull'impatto di `CP111` con FarmTreat, stessi 14 paesi e stessi controlli dello script 22. Statistica: \|impatto di gennaio 2023\| / RMSE pre; posizione della Croazia tra 15 | `output/fase4_robustezza/placebo_spazio_cp111_sintesi.csv`, `figure/placebo_spazio_cp111.png`, `controlli_23_placebo_spazio_cp111.txt`; nota in `docs/fase4/placebo_spazio_cp111.md` |
 
 ## Formato dei file di `21_placebo_tempo.R`
 
@@ -44,4 +46,10 @@ grande); `p_croazia` (solo nella riga `HR`: (1 + #placebo con rapporto ≥ Croaz
 
 **`placebo_spazio_mensile.csv`**: una riga per unità × mese del post (15 × 36): `unita`, `mese`, `h`,
 `effetto` (mensile), `cumulato`.
+
+## Formato di `placebo_spazio_cp111_sintesi.csv` (`23_placebo_spazio_cp111.R`)
+
+Una riga per unità (Croazia e 14 paesi), in ordine di posizione: `unita`, `impatto_gen2023` (punti sul
+livello, descrittivo), `rmse_pre` (Croazia: pre senza gennaio 2017), `impatto_normalizzato`
+(\|impatto\| / `rmse_pre`, la statistica letta), `n_lasso`, `posizione`, `p_croazia` (solo `HR`).
 
