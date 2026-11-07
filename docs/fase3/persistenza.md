@@ -47,3 +47,8 @@ per OLS.
 La lettura nel paper segue la tabella della lettura congiunta del memorandum, con l'avvertenza sul gradino
 stagionale: una rampa misurata qui è un'accelerazione rispetto alla media croata 2013–2022, non rispetto a
 zero.
+
+**Dopo la Fase 4 (7 novembre 2026).** I placebo non permettono di attribuire all'euro l'andamento a rampa:
+scarti cumulati simili compaiono in paesi senza cambio di moneta (`docs/fase4/placebo_spazio.md`) e
+l'effetto medio di Bai e Wang compare anche nel placebo del 2017 (`docs/fase4/placebo_tempo.md`). Lettura
+congiunta nel memorandum v2.17, sezione "Placebo e robustezza".
