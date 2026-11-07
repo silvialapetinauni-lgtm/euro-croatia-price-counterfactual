@@ -19,7 +19,6 @@ if (length(missing) > 0) install.packages(missing)
 invisible(lapply(packages, library, character.only = TRUE))
 
 source("R/config.R")
-source("R/utils.R")
 
 for (p in c(path_raw, path_processed, path_output)) {
   dir.create(p, showWarnings = FALSE, recursive = TRUE)
