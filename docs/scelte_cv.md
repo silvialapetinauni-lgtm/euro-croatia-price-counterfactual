@@ -427,3 +427,42 @@ formula del p, p solo per il cumulato, effetto medio = cumulato / 36) non sono s
 5. **Effetto medio sui 36 mesi** = cumulato a dicembre 2025 / 36, con banda e p-value del cumulato.
 6. **Uso:** percorso mensile, cumulato a dicembre 2023 e 2025, effetto medio. **Il test sull'impatto
    resta quello delle sezioni 4 e 5** (errori della CV), non quello a blocchi.
+
+## 9. Placebo nel tempo (Fase 4, step 4.1; deciso il 7 novembre 2026, prima di qualsiasi stima del placebo)
+
+Deciso dal gruppo il 7 novembre 2026 e scritto **prima** di stimare il placebo. Sostituisce i due placebo a
+24 mesi del memorandum (gennaio 2018 e gennaio 2021): **un solo placebo, con 36 mesi di post** come il
+risultato vero. Gennaio 2020 non si fa.
+
+1. **Data finta:** gennaio 2017. Pre gennaio 2005 – dicembre 2016 (144 mesi), post finto gennaio 2017 –
+   dicembre 2019 (36 mesi). **Nessun dato dopo dicembre 2019.**
+2. **Dati:** trattati come all'origine di dicembre 2016 della CV (origine 25). La Croazia è a due blocchi,
+   con le medie calcolate sui mesi fino a dicembre 2016 (il secondo blocco è 2013–2016) e applicate anche ai
+   mesi del post finto. I controlli hanno 12 medie stagionali e standardizzazione su gennaio 2005 – dicembre
+   2019, con la PCA sugli stessi 180 mesi. Solo `TOTAL`, versione std.
+3. **Metodi e quantità:** gli stessi della Fase 3, con le stesse regole.
+   - **Impatto a gennaio 2017:** FarmTreat (k = 14); robustezza con benchmark OLS e Bai e Wang (k = 2).
+     t = effetto / RMSE a h = 1 della CV del metodo; p empirico = (1 + #{|e| ≥ |effetto|}) / (n + 1). Gli
+     errori della CV a h = 1 sono **senza l'origine di dicembre 2016**, perché il suo errore è proprio il
+     placebo: n = 60, denominatore 61.
+   - **Cumulato di FarmTreat** a dicembre 2017 (12 mesi) e dicembre 2019 (36 mesi), con banda e p dai blocchi
+     di 36 mesi di residui del pre finto (sezione 8): 144 − 36 + 1 = **109 blocchi**,
+     p = (1 + #) / 110, minimo circa 0,009.
+   - **Effetto medio sui 36 mesi:** Bai e Wang con l'IC HAC della sezione 6; FarmTreat = cumulato / 36, con
+     i blocchi.
+   - **Bai e Ng:** si applica la regola della sezione 2. ρ₂ tra la PCA tall (controlli 2005–2019) e la wide
+     (controlli e Croazia 2005–2016) vale **0,683** (diagnostica della CV, origine 25, `TOTAL` std,
+     `output/fase2_cv/diagnostica_bai_ng.csv`), cioè meno di 0,71. Quindi Bai e Ng è **solo descrittivo**:
+     effetto medio e gennaio 2017 dalla CV, senza intervallo, e non entra nella lettura.
+4. **Lettura**, quantità per quantità. "Nessun effetto trovato" vuol dire:
+   - impatto: |t| < 1,96 e p ≥ 0,05;
+   - cumulato: p dei blocchi ≥ 0,05;
+   - effetto medio: IC al 95% che contiene lo zero.
+
+   Accanto si riportano le stime vere della Fase 3, per confrontare l'ordine di grandezza. Un effetto
+   significativo nel placebo si riporta così com'è: vuol dire che il metodo trova "effetti" in un periodo
+   senza euro, e va scritto accanto al risultato vero corrispondente. **Non cambia nessuna stima né scelta
+   della Fase 3.**
+5. **Avvertenza, fissata ora:** gennaio 2017 non è un mese "vuoto" per la Croazia. L'IVA su ristoranti e bar
+   sale dal 13% al 25% (è la ragione dell'impulso di `CP111`), e `TOTAL` la contiene con il peso di `CP111`.
+   Un impatto positivo a gennaio 2017 va letto con questa avvertenza.

@@ -5,10 +5,9 @@ Script: `R/fase3_stime/19_tre_numeri.R`. Output: `output/fase3_stime/tre_numeri_
 Scelte seguite: `docs/scelte_cv.md`, sezioni 1, 2, 4, 5, 7 e 8; memorandum v2.15, Sez. 9 ("Esiti croati",
 "Dall'effetto sull'inflazione all'effetto sul livello"); scaletta, step 3.5. Nessuna scelta cambiata.
 
-**Stato.** In questo ambiente R non è installato: lo script è scritto ma **non ancora eseguito**, e i file
-di output non ci sono ancora. I numeri qui sotto vengono da un controllo indipendente fatto sugli stessi
-CSV di input (Python, fuori dal repository) e lo script li deve ritrovare: lo verifica da solo con i
-controlli 4 e 5. Fa eccezione il percorso di `CP111`, che si ottiene solo eseguendo lo script.
+**Stato.** Script eseguito il 7 novembre 2026 (R 4.4.3, glmnet 5.0): tutti i controlli superati, numeri
+uguali a quelli del controllo indipendente fatto prima sugli stessi CSV. Il percorso di `CP111` (controllo 7)
+coincide con l'impatto dello script 18 (differenza 3·10⁻⁷).
 
 ## Cosa si fa
 
@@ -43,7 +42,7 @@ gruppo il 7 novembre 2026.
 | 4 | t e p all'impatto = quelli già salvati da 18 (FarmTreat) e 14 (Bai e Wang) | OK |
 | 5 | Cumulato di FarmTreat = somma degli effetti mensili (max differenza 3·10⁻⁶, arrotondamento); dicembre 2023 e 2025 = `farmtreat_sintesi.csv` | OK |
 | 6 | ρ₂ (`TOTAL` std) da `diagnostica_rho.csv` | 0,9981 ≥ 0,71: Bai e Ng come confronto |
-| 7 | `CP111`: gennaio 2023 del percorso ricalcolato = impatto dello script 18 | da verificare all'esecuzione |
+| 7 | `CP111`: gennaio 2023 del percorso ricalcolato = impatto dello script 18 | OK (differenza 3·10⁻⁷) |
 
 Nota sulla soglia di Bai e Wang per `TOTAL`: 1,96 × 0,2321 = 0,4550, che la scaletta arrotonda a 0,46.
 
@@ -88,6 +87,7 @@ pre", non "p = 0,005".
 Un p al minimo vuol dire che l'effetto è più grande di tutti i 60 errori della CV del metodo (il più grande è
 1,56 con FarmTreat, 1,36 con OLS, 1,57 con Bai e Wang).
 
-Il cumulato di `CP111` (appendice) è in `tre_numeri_cumulati.csv`, dopo l'esecuzione dello script.
+Cumulato di `CP111` (appendice, solo descrittivo, `tre_numeri_cumulati.csv`): 6,94 punti a dicembre 2023,
+17,19 a dicembre 2025.
 
 La lettura dei risultati nel paper segue la scaletta, step 5.4, e le sezioni 4 e 5 di `scelte_cv.md`.

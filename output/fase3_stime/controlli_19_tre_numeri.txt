@@ -1,0 +1,52 @@
+=== Controlli di 19_tre_numeri.R (2026-11-07 15:16) ===
+
+1-3. Errori della CV a h = 1 (std), RMSE e soglie
+Key: <serie, metodo>
+  serie        metodo n_errori_cv rmse_cv_h1 rmse_file soglia soglia_scaletta
+ <char>        <char>       <int>      <num>     <num>  <num>           <num>
+  CP111   BaiWang_pre          60     0.3358    0.3358 0.6582            0.66
+  CP111     FarmTreat          60     0.3339    0.3339 0.6544            0.65
+  CP111 OLS_benchmark          60     0.3666    0.3666 0.7185            0.72
+  TOTAL   BaiWang_pre          61     0.2321    0.2321 0.4550            0.46
+  TOTAL     FarmTreat          61     0.2387    0.2387 0.4678            0.47
+  TOTAL OLS_benchmark          61     0.2627    0.2627 0.5149            0.51
+ max_abs_err
+       <num>
+      1.5653
+      1.5639
+      1.3575
+      0.5487
+      0.5375
+      0.6018
+   esclusi dal filtro di gennaio 2017:
+  serie        metodo data_origine     mese_h
+ <char>        <char>       <IDat>     <IDat>
+  CP111   BaiWang_pre   2016-12-01 2017-01-01
+  CP111     FarmTreat   2016-12-01 2017-01-01
+  CP111 OLS_benchmark   2016-12-01 2017-01-01
+   1 (61 errori TOTAL, 60 CP111): TRUE | 2 (RMSE = rmse_cv.csv): TRUE | 3 (soglie = scaletta): TRUE 
+
+6. rho2 (TOTAL std, regola): 0.9981 -> Bai e Ng come confronto 
+
+4. t e p ricalcolati contro quelli di 18_farmtreat.R e 14_bai_wang.R
+Key: <serie, metodo>
+  serie      metodo        t   p_value t_salvato p_value_salvato
+ <char>      <char>    <num>     <num>     <num>           <num>
+  CP111 BaiWang_pre  5.65988 0.0163934   5.65988        0.016393
+  CP111   FarmTreat  8.44274 0.0163934   8.44274        0.016393
+  TOTAL BaiWang_pre -1.76106 0.1129032  -1.76106        0.112903
+  TOTAL   FarmTreat  1.73203 0.1129032   1.73203        0.112903
+   esito: TRUE 
+
+5. Cumulato di FarmTreat (TOTAL std): max |somma degli effetti - cumulato| = 3e-06 
+Key: <esito>
+            esito effetto  p_value   stima p_salvato
+           <char>   <num>    <num>   <num>     <num>
+ cumulato_dic2023 2.16960 0.027473 2.16960  0.027473
+ cumulato_dic2025 7.94756 0.005495 7.94756  0.005495
+   esito: TRUE 
+
+7. CP111, gennaio 2023 del percorso ricalcolato contro 18_farmtreat.R: differenza 3.1e-07 
+   esito: TRUE 
+
+Sintesi dei controlli: 1 = TRUE | 2 = TRUE | 3 = TRUE | 4 = TRUE | 5 = TRUE | 7 = TRUE 

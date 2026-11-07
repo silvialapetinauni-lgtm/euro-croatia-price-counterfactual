@@ -1,0 +1,236 @@
+# =====================================================================
+# 21_placebo_tempo.R
+# Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
+#
+# Fase 4, step 4.1: placebo nel tempo (regola in docs/scelte_cv.md, sezione 9,
+# scritta prima di questo script). TOTAL, versione std.
+#
+#   Data finta gennaio 2017: pre gen 2005 - dic 2016 (144 mesi), post finto
+#   gen 2017 - dic 2019 (36 mesi). Nessun dato dopo dicembre 2019. Dati trattati
+#   come all'origine di dicembre 2016 della CV (origine 25): Croazia a due blocchi
+#   con medie fino a dic 2016 applicate anche al post finto; controlli con 12 medie
+#   e standardizzazione su gen 2005 - dic 2019, PCA sugli stessi mesi.
+#
+#   - FarmTreat (k = 14, gruppi): impatto (t e p con gli errori della CV),
+#     cumulato a 12 e 36 mesi e effetto medio con i 109 blocchi di 36 mesi del pre.
+#   - Bai e Wang (k = 2, divisioni): impatto (osservato - controfattuale pre,
+#     come in 14_bai_wang.R) ed effetto medio con IC HAC.
+#   - Benchmark OLS: impatto, dalla CV (le sue previsioni all'origine 25 sono gia'
+#     questo placebo).
+#   - Bai e Ng: rho2 = 0,683 < 0,71 all'origine 25 -> solo descrittivo, dalla CV.
+#   Errori della CV a h = 1 senza l'origine di dicembre 2016 (n = 60).
+#
+# Le funzioni non si riscrivono: farmtreat() da 18_farmtreat.R; pca_bw(),
+# bai_wang() e le funzioni HAC da 14_bai_wang.R (si valutano solo le loro
+# definizioni, senza eseguire gli script).
+#
+# Controlli (se uno fallisce lo script si ferma):
+#   A. le 36 previsioni di FarmTreat e di Bai e Wang (controfattuale pre)
+#      coincidono con quelle della CV all'origine di dicembre 2016;
+#   B. la Croazia "vera" del post finto coincide con il "vero" della CV;
+#   C. nessun dato dopo dicembre 2019 entra nelle stime (matrici tagliate);
+#   D. 109 blocchi, 60 errori della CV per metodo, rho2 letto dalla diagnostica.
+#
+# Input:  data/processed/controlli_{gruppi,divisioni}/*_inflazione_grezza.rds
+#         data/processed/croazia/hr_inflazione_grezza.rds
+#         output/fase2_cv/{previsioni_cv.rds, errori_cv.csv, diagnostica_bai_ng.csv}
+#         output/fase3_stime/{farmtreat_sintesi,bai_wang_sintesi,tre_numeri_sintesi}.csv (stime vere, per il confronto)
+# Output: output/fase4_robustezza/placebo_tempo_sintesi.csv
+#         output/fase4_robustezza/placebo_tempo_mensile.csv
+#         output/fase4_robustezza/controlli_21_placebo_tempo.txt
+# Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
+# =====================================================================
+
+library(data.table)
+library(glmnet)
+source("R/config.R")
+
+out_dir <- file.path(path_output, "fase4_robustezza")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+leggi <- function(...) as.data.table(readRDS(file.path(path_processed, ...)))
+
+# --- Funzioni degli script 14 e 18 (solo le definizioni) ---------------------------
+definizioni <- function(file, nomi) {
+  env <- new.env()
+  for (x in parse(file, keep.source = FALSE)) {
+    if (is.call(x) && identical(x[[1]], as.name("<-")) && is.name(x[[2]]) &&
+        as.character(x[[2]]) %in% nomi) eval(x, envir = env)
+  }
+  stopifnot(all(nomi %in% ls(env)))
+  env
+}
+f14 <- definizioni("R/fase3_stime/14_bai_wang.R",
+                   c("z95", "lag_nw", "hac_vcov", "lrv_nw", "pca_bw", "ols", "regime",
+                     "controfattuale", "var_fattori", "bai_wang"))
+f18 <- definizioni("R/fase3_stime/18_farmtreat.R", c("farmtreat", "blocchi", "q"))
+T1 <- 36L
+assign("T1", T1, envir = f18)                       # blocchi() usa T1, come nello script 18
+k_ft <- 14L
+k_bw <- k_bai_wang
+
+# --- Dati, tagliati a dicembre 2019 ---------------------------------------------------------
+gr_g <- leggi("controlli_gruppi", "controlli_gruppi_inflazione_grezza.rds")
+gr_d <- leggi("controlli_divisioni", "controlli_divisioni_inflazione_grezza.rds")
+hr_g <- leggi("croazia", "hr_inflazione_grezza.rds")
+date <- as.Date(gr_g$time)
+stopifnot(identical(as.Date(gr_d$time), date), identical(as.Date(hr_g$time), date))
+
+o <- which(date == as.Date("2016-12-01"))           # ultimo mese del pre finto
+e <- o + T1                                         # dicembre 2019
+pre  <- 1:o
+post <- (o + 1):e
+stopifnot(o == 144, date[e] == as.Date("2019-12-01"), date[post[1]] == as.Date("2017-01-01"))
+mese  <- as.integer(format(date[1:e], "%m"))
+anno  <- as.integer(format(date[1:e], "%Y"))
+
+# Controlli: 12 medie sui mesi 1..e, poi standardizzazione sugli stessi mesi
+destag_ctrl <- function(X) {
+  X <- X[1:e, , drop = FALSE]
+  for (mm in 1:12) {
+    sel <- mese == mm
+    X[sel, ] <- sweep(X[sel, , drop = FALSE], 2, colMeans(X[sel, , drop = FALSE]))
+  }
+  scale(X)
+}
+Z_g <- destag_ctrl(as.matrix(gr_g[, -1]))
+Z_d <- destag_ctrl(as.matrix(gr_d[, -1]))
+# Croazia: due blocchi (fino al 2012, dal 2013), medie sui mesi del pre finto
+y_gr <- hr_g$HR_TOTAL[1:e]
+blocco <- ifelse(anno <= 2012, 1L, 2L)
+y <- y_gr
+for (b in 1:2) for (m in 1:12) {
+  sel <- blocco == b & mese == m
+  y[sel] <- y_gr[sel] - mean(y_gr[sel & seq_len(e) <= o])
+}
+
+prev_cv <- as.data.table(readRDS(file.path(path_output, "fase2_cv", "previsioni_cv.rds")))[
+  serie == "TOTAL" & versione == "std" & data_origine == as.Date("2016-12-01")]
+errori <- fread(file.path(path_output, "fase2_cv", "errori_cv.csv"))[
+  serie == "TOTAL" & versione == "std" & h == 1 & usata == TRUE]
+diag_bn <- fread(file.path(path_output, "fase2_cv", "diagnostica_bai_ng.csv"))[
+  serie == "TOTAL" & versione == "std" & as.Date(data_origine) == as.Date("2016-12-01")]
+prev_di <- function(m, kk = NULL) {
+  d <- prev_cv[metodo == m]
+  if (!is.null(kk)) d <- d[k == kk]
+  d[order(h)]
+}
+
+sink(file.path(out_dir, "controlli_21_placebo_tempo.txt"), split = TRUE)
+ferma <- function(msg) { sink(); stop(msg, call. = FALSE) }
+cat("=== Controlli di 21_placebo_tempo.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n\n", sep = "")
+
+# --- Stime ------------------------------------------------------------------------------------
+ft <- f18$farmtreat(Z_g, y, pre, k_ft, TRUE)
+bw <- f14$bai_wang(f14$pca_bw(Z_d, k_bw), y, pre, post)
+
+# A-C. Controlli contro la CV
+cv_ft <- prev_di("FarmTreat", k_ft); cv_bw <- prev_di("BaiWang_pre"); cv_ols <- prev_di("OLS_benchmark")
+cv_bn <- prev_di("BaiNg_ristima")
+stopifnot(nrow(cv_ft) == T1, nrow(cv_bw) == T1, nrow(cv_ols) == T1, nrow(cv_bn) == T1,
+          identical(as.Date(cv_ft$mese), date[post]))
+cA <- data.table(controllo = c("A. FarmTreat = CV", "A. Bai e Wang (controfattuale pre) = CV",
+                               "B. Croazia vera = vero della CV", "C. righe usate (fino a dic 2019)"),
+                 valore = c(max(abs(ft$cf[post] - cv_ft$previsto)),
+                            max(abs(bw$mensile$controfattuale_pre - cv_bw$previsto)),
+                            max(abs(y[post] - cv_ft$vero)), nrow(Z_g)))
+print(cA, row.names = FALSE, digits = 3)
+okA <- cA$valore[1] < 1e-8 && cA$valore[2] < 1e-8
+okB <- cA$valore[3] < 1e-6
+okC <- nrow(Z_g) == e && nrow(Z_d) == e && length(y) == e
+cat("   A:", okA, "| B:", okB, "| C:", okC, "\n\n")
+if (!(okA && okB && okC)) ferma("Il placebo non coincide con la CV all'origine di dicembre 2016: nessuna stima.")
+
+# --- FarmTreat: percorso, cumulato e blocchi ----------------------------------------------------
+eff <- y[post] - ft$cf[post]
+cum <- cumsum(eff)
+B   <- f18$blocchi(y[pre] - ft$cf[pre])
+Bc  <- t(apply(B, 1, cumsum))
+okD1 <- all(dim(B) == c(109, 36))
+p_bl <- (1 + colSums(abs(Bc) >= rep(abs(cum), each = nrow(Bc)))) / (nrow(Bc) + 1)
+mensile <- data.table(serie = "TOTAL", versione = "std", metodo = "FarmTreat", mese = date[post], h = seq_len(T1),
+                      osservato = y[post], controfattuale = ft$cf[post], effetto = eff,
+                      banda_inf = eff - f18$q(B, 0.975), banda_sup = eff - f18$q(B, 0.025),
+                      cumulato = cum, cum_banda_inf = cum - f18$q(Bc, 0.975),
+                      cum_banda_sup = cum - f18$q(Bc, 0.025), cum_p_blocchi = p_bl)
+
+# --- Impatto: errori della CV a h = 1 senza l'origine di dicembre 2016 --------------------------
+err_senza <- function(m, kk = NULL) {
+  d <- errori[metodo == m & as.Date(data_origine) != as.Date("2016-12-01")]
+  if (!is.null(kk)) d <- d[k == kk]
+  d$err_liv
+}
+test_impatto <- function(metodo, effetto, err) {
+  rmse <- sqrt(mean(err^2))
+  data.table(metodo = metodo, quantita = "impatto_gen2017", stima = effetto, rmse_cv_h1 = rmse,
+             soglia = f14$z95 * rmse, t = effetto / rmse, n_errori_cv = length(err),
+             p_value = (1 + sum(abs(err) >= abs(effetto))) / (length(err) + 1), metodo_p = "empirico sulla CV")
+}
+e_ft <- err_senza("FarmTreat", k_ft); e_bw <- err_senza("BaiWang_pre"); e_ols <- err_senza("OLS_benchmark")
+okD2 <- length(e_ft) == 60 && length(e_bw) == 60 && length(e_ols) == 60
+imp <- rbind(test_impatto("FarmTreat", eff[1], e_ft),
+             test_impatto("BaiWang_pre", y[post[1]] - bw$mensile$controfattuale_pre[1], e_bw),
+             test_impatto("OLS_benchmark", cv_ols$vero[1] - cv_ols$previsto[1], e_ols))
+
+# --- Sintesi -------------------------------------------------------------------------------------
+se_bw <- sqrt(bw$medio$v_reg + bw$medio$v_f)
+rho2 <- diag_bn$cc2
+okD3 <- length(rho2) == 1 && abs(rho2 - 0.683) < 0.001
+bn_medio <- mean(cv_bn$vero - cv_bn$previsto)
+sintesi <- rbind(
+  imp,
+  data.table(metodo = "FarmTreat", quantita = c("cumulato_dic2017", "cumulato_dic2019"),
+             stima = cum[c(12, 36)], banda_inf = mensile$cum_banda_inf[c(12, 36)],
+             banda_sup = mensile$cum_banda_sup[c(12, 36)], p_value = p_bl[c(12, 36)],
+             n_errori_cv = NA_integer_, metodo_p = "109 blocchi del pre finto"),
+  data.table(metodo = "FarmTreat", quantita = "effetto_medio_36_mesi", stima = cum[36] / T1,
+             banda_inf = mensile$cum_banda_inf[36] / T1, banda_sup = mensile$cum_banda_sup[36] / T1,
+             p_value = p_bl[36], metodo_p = "109 blocchi del pre finto (cumulato / 36)"),
+  data.table(metodo = "BaiWang_pre", quantita = "effetto_medio_36_mesi", stima = bw$medio$stima,
+             banda_inf = bw$medio$stima - f14$z95 * se_bw, banda_sup = bw$medio$stima + f14$z95 * se_bw,
+             p_value = 2 * pnorm(-abs(bw$medio$stima / se_bw)), metodo_p = "HAC (come 14_bai_wang.R)"),
+  data.table(metodo = "BaiNg_ristima", quantita = c("impatto_gen2017", "effetto_medio_36_mesi"),
+             stima = c(cv_bn$vero[1] - cv_bn$previsto[1], bn_medio),
+             metodo_p = paste0("descrittivo: rho2 = ", round(rho2, 3), " < 0,71 (dalla CV)")),
+  fill = TRUE)
+
+# Lettura della sezione 9: "nessun effetto trovato", quantita' per quantita'
+sintesi[, nessun_effetto := NA_character_]
+sintesi[quantita == "impatto_gen2017" & !grepl("descrittivo", metodo_p),
+        nessun_effetto := fifelse(abs(t) < f14$z95 & p_value >= 0.05, "si", "no")]
+sintesi[grepl("cumulato", quantita) | (quantita == "effetto_medio_36_mesi" & !grepl("descrittivo", metodo_p)),
+        nessun_effetto := fifelse(grepl("blocchi", metodo_p),
+                                  fifelse(p_value >= 0.05, "si", "no"),
+                                  fifelse(banda_inf <= 0 & banda_sup >= 0, "si", "no"))]
+
+# Stime vere della Fase 3 accanto (stessa quantita', post gen 2023 - dic 2025)
+vere <- fread(file.path(path_output, "fase3_stime", "tre_numeri_sintesi.csv"))[serie == "TOTAL"]
+ft_s <- fread(file.path(path_output, "fase3_stime", "farmtreat_sintesi.csv"))[serie == "TOTAL" & versione == "std"]
+vera <- function(m, q) {
+  q3 <- c(impatto_gen2017 = "impatto_gen2023", cumulato_dic2017 = "cumulato_dic2023",
+          cumulato_dic2019 = "cumulato_dic2025", effetto_medio_36_mesi = "effetto_medio_36_mesi")[[q]]
+  v <- vere[metodo == m & esito == q3, effetto]
+  if (!length(v) && m == "FarmTreat") v <- ft_s[quantita == q3, stima]
+  if (length(v)) v[1] else NA_real_
+}
+sintesi[, stima_vera_fase3 := mapply(vera, metodo, quantita)]
+setcolorder(sintesi, c("metodo", "quantita", "stima", "stima_vera_fase3", "rmse_cv_h1", "soglia", "t",
+                       "n_errori_cv", "p_value", "banda_inf", "banda_sup", "metodo_p", "nessun_effetto"))
+
+cat("D. Blocchi 109 x 36:", okD1, "| 60 errori della CV per metodo:", okD2,
+    "| rho2 di Bai e Ng all'origine 25 =", round(rho2, 3), "(", okD3, ")\n\n")
+if (!(okD1 && okD2 && okD3)) ferma("Controllo D non superato.")
+cat("Lasso di FarmTreat sul pre finto:", length(ft$theta), "serie selezionate",
+    if (length(ft$theta)) paste0("(", paste(names(ft$theta), collapse = ", "), ")") else "", "\n\n")
+cat("Placebo, gennaio 2017 (36 mesi), TOTAL std\n")
+print(sintesi[, .(metodo, quantita, stima, stima_vera_fase3, t, p_value, banda_inf, banda_sup, nessun_effetto)],
+      row.names = FALSE, digits = 3)
+sink()
+
+# --- Salvataggio --------------------------------------------------------------------------------------
+arrotonda <- function(d) {
+  num <- names(d)[sapply(d, is.double)]
+  d[, (num) := lapply(.SD, round, 6), .SDcols = num]
+}
+fwrite(arrotonda(copy(sintesi)), file.path(out_dir, "placebo_tempo_sintesi.csv"))
+fwrite(arrotonda(copy(mensile)), file.path(out_dir, "placebo_tempo_mensile.csv"))
+cat("\nScritti placebo_tempo_sintesi.csv, placebo_tempo_mensile.csv, controlli_21_placebo_tempo.txt in", out_dir, "\n")

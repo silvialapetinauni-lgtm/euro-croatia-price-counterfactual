@@ -1,0 +1,73 @@
+serie,metodo,uso,mese,h,effetto,cumulato,cum_banda_inf,cum_banda_sup,cum_p_blocchi
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-01-01,1,0.413372,0.413372,-0.099982,0.845916,0.104396
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-02-01,2,-0.315908,0.097464,-0.790673,0.749467,0.807692
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-03-01,3,-0.221576,-0.124112,-1.03651,0.73252,0.752747
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-04-01,4,0.214623,0.090511,-1.133444,0.983071,0.862637
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-05-01,5,0.36061,0.451122,-0.976868,1.338317,0.428571
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-06-01,6,1.039639,1.49076,-0.15534,2.533663,0.038462
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-07-01,7,0.693465,2.184225,0.813786,3.258712,0.016484
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-08-01,8,0.194124,2.378349,1.092849,3.604197,0.016484
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-09-01,9,-0.579565,1.798783,0.255588,3.079122,0.021978
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-10-01,10,0.187446,1.986229,0.245814,3.401392,0.027473
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-11-01,11,-0.053288,1.932941,0.168687,3.563395,0.032967
+TOTAL,FarmTreat,testo (bande dei blocchi),2023-12-01,12,0.236664,2.169605,0.100687,3.843325,0.027473
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-01-01,13,0.122033,2.291638,0.320515,4.116494,0.027473
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-02-01,14,0.209722,2.501359,0.502334,4.546801,0.016484
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-03-01,15,0.356051,2.85741,0.769916,4.82748,0.016484
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-04-01,16,0.217214,3.074624,1.007897,5.171132,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-05-01,17,0.110728,3.185352,1.063282,5.354852,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-06-01,18,0.479505,3.664857,1.507126,5.7019,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-07-01,19,0.65642,4.321277,2.132362,6.5016,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-08-01,20,0.265184,4.58646,2.22567,6.675483,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-09-01,21,-0.153962,4.432499,2.105219,6.462368,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-10-01,22,0.625606,5.058105,2.872983,7.121295,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-11-01,23,0.173508,5.231612,2.853357,7.420735,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2024-12-01,24,0.443678,5.675291,3.344214,7.827508,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-01-01,25,0.201801,5.877092,3.630093,8.083682,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-02-01,26,-0.037589,5.839503,3.425833,8.089646,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-03-01,27,-0.128879,5.710624,3.404635,7.84759,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-04-01,28,0.114232,5.824856,3.576566,8.096525,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-05-01,29,0.419868,6.244724,3.777339,8.489762,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-06-01,30,0.309022,6.553746,4.261102,8.557238,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-07-01,31,0.704393,7.258138,5.029922,9.360857,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-08-01,32,0.348502,7.60664,5.366141,9.584489,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-09-01,33,-0.27424,7.3324,5.120911,9.322307,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-10-01,34,0.07638,7.40878,5.327511,9.339758,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-11-01,35,0.451567,7.860348,5.69114,9.576629,0.005495
+TOTAL,FarmTreat,testo (bande dei blocchi),2025-12-01,36,0.087215,7.947562,5.715178,9.375832,0.005495
+CP111,FarmTreat,"appendice, solo descrittivo",2023-01-01,1,2.818834,2.818834,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-02-01,2,-0.874795,1.94404,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-03-01,3,-0.333512,1.610527,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-04-01,4,0.548124,2.158651,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-05-01,5,0.553158,2.711809,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-06-01,6,0.744434,3.456243,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-07-01,7,0.930162,4.386405,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-08-01,8,0.626014,5.012419,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-09-01,9,0.046712,5.05913,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-10-01,10,0.406535,5.465666,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-11-01,11,0.39297,5.858635,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2023-12-01,12,1.084385,6.943021,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-01-01,13,0.817381,7.760402,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-02-01,14,0.582715,8.343117,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-03-01,15,0.462024,8.80514,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-04-01,16,0.386298,9.191439,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-05-01,17,0.654504,9.845942,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-06-01,18,0.59269,10.438632,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-07-01,19,0.703803,11.142435,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-08-01,20,0.533546,11.675981,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-09-01,21,0.604373,12.280354,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-10-01,22,0.475178,12.755533,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-11-01,23,0.432456,13.187989,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2024-12-01,24,0.394278,13.582267,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-01-01,25,0.475668,14.057935,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-02-01,26,0.306384,14.364319,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-03-01,27,0.130571,14.49489,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-04-01,28,0.066409,14.561299,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-05-01,29,0.42418,14.98548,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-06-01,30,0.381624,15.367104,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-07-01,31,-0.193112,15.173992,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-08-01,32,0.884155,16.058147,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-09-01,33,-0.106542,15.951605,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-10-01,34,0.349646,16.30125,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-11-01,35,0.574546,16.875796,,,
+CP111,FarmTreat,"appendice, solo descrittivo",2025-12-01,36,0.311161,17.186957,,,

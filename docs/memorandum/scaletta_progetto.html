@@ -32,11 +32,11 @@
 <body>
 
 <h1>Scaletta del progetto, passo per passo</h1>
-<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.16 (Sezioni 5–15) · aggiornata al 7 novembre 2026</p>
+<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.17 (Sezioni 5–15) · aggiornata al 7 novembre 2026</p>
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); <code>19_tre_numeri.R</code> scritto ma da eseguire in R; sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Prossimo passo:</b> Fase 4.</p>
+<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Fase 4:</b> fatto 4.1 (placebo nel tempo). <b>Prossimo passo:</b> 4.2 (placebo nello spazio).</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -274,7 +274,7 @@
 <li>effetto cumulato a dicembre 2023 (FarmTreat);</li>
 <li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo. L’inferenza a blocchi di FarmTreat serve per il percorso mensile e il cumulato.</li>
 <li><b>CP111:</b> solo il test all’impatto. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,65 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 61; robustezza con benchmark OLS (0,72) e Bai e Wang (0,66). Il cumulato di CP111 va in appendice, solo descrittivo.</li>
-<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>19_tre_numeri.R</code>, PR #35; <span class="todo">DA ESEGUIRE IN R</span> per salvare i CSV; numeri da controllo indipendente). Errori della CV: 61 (TOTAL) e 60 (CP111) → /62 e /61. Soglia di Bai e Wang su TOTAL 0,455.
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>19_tre_numeri.R</code>, PR #35; eseguito il 7 novembre 2026, tutti i controlli superati; cumulato descrittivo di CP111: 6,94 a dic 2023, 17,19 a dic 2025). Errori della CV: 61 (TOTAL) e 60 (CP111) → /62 e /61. Soglia di Bai e Wang su TOTAL 0,455.
 <table>
 <tr><th>Esito</th><th>FarmTreat</th><th>OLS</th><th>Bai e Wang</th></tr>
 <tr><td>TOTAL, impatto (punti)</td><td>0,413; t = 1,73; p = 0,113</td><td>−0,218; t = −0,83; p = 0,452</td><td>−0,409; t = −1,76; p = 0,113</td></tr>
@@ -297,34 +297,29 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>Stato:</b> tolto (deciso il 7 novembre 2026): i confronti tra i metodi si scrivono nelle conclusioni del paper.</li></ul>
 
 <h2 class="fase">Fase 4 – Placebo e robustezza</h2>
-<p><b>A cosa serve:</b> verificare che l’effetto trovato non sia un caso. Dettagli: Sez. 11.</p>
+<p><b>A cosa serve:</b> verificare che l’effetto trovato non sia un caso. Dettagli: Sez. 11. <b>Decisioni del 7 novembre 2026:</b> un solo placebo nel tempo (gennaio 2017, 36 mesi); placebo nello spazio solo con FarmTreat su TOTAL; nessuna robustezza nuova; nessuna stima per i limiti.</p>
 
 <h3>4.1 Placebo nel tempo</h3>
 <ul>
-<li><b>Cosa vuol dire:</b> si finge che l’euro sia arrivato a gennaio 2018 (post fino a dicembre 2019) e a gennaio 2021 (post fino a dicembre 2022), con 24 mesi di post. L’effetto deve venire vicino a zero.</li>
+<li><b>Cosa vuol dire:</b> si finge che l’euro sia arrivato a <b>gennaio 2017</b>, con <b>36 mesi</b> di post (fino a dicembre 2019), come il risultato vero; nessun dato dopo dicembre 2019. L’effetto deve venire vicino a zero. Regola in <code>docs/scelte_cv.md</code>, sezione 9, scritta prima delle stime.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/21_placebo_tempo.R</code>; nota <code>docs/fase4/placebo_tempo.md</code>). FarmTreat: nessun effetto trovato (impatto −0,43, t = −1,85; cumulato −0,19 a dic 2019, p = 0,88). Impatto con OLS e Bai e Wang: nessun effetto. <b>Bai e Wang: effetto medio 0,099 al mese, significativo (p = 0,004)</b>, simile a quello vero (0,113); Bai e Ng (descrittivo, ρ₂ = 0,68 &lt; 0,71) 0,099.</li>
 </ul>
 
 <h3>4.2 Placebo nello spazio</h3>
 <ul>
 <li><b>Cosa vuol dire:</b> ognuno dei 25 paesi, a turno, viene trattato come se avesse adottato l’euro a gennaio 2023. Se la Croazia ha un effetto molto più grande degli altri, è un buon segno.</li>
-<li><b>Cosa si fa:</b> su TOTAL; rapporto RMSE post / RMSE pre; p-value di tipo permutazione (minimo 1/26 ≈ 0,04). Il paese “finto trattato” va destagionalizzato come la Croazia (solo sul pre, un blocco) e tolto dai controlli. <b>Serve il file dello step 1b.2.</b></li>
+<li><b>Cosa si fa:</b> solo <b>FarmTreat su TOTAL</b>, come controllo (non come test principale); rapporto RMSE post / RMSE pre; posizione della Croazia tra 26 (minimo 1/26 ≈ 0,04). Il paese “finto trattato” va destagionalizzato come la Croazia e tolto dai controlli.</li>
+<li><b>Stato:</b> <span class="todo">DA FARE</span>.</li>
 </ul>
 
-<h3>4.3 Robustezze (solo su TOTAL)</h3>
+<h3>4.3 Robustezze (solo su TOTAL): solo quelle già ottenute</h3>
 <ul>
-<li>numero di fattori ±1; Bai e Wang con k = 1; FarmTreat con k = 13 e 15 (non standardizzato: 20 e 22);</li>
-<li>gruppi e divisioni scambiati;</li>
-<li>tutto senza standardizzazione;</li>
-<li>stagionalità con un solo set di medie; confine dei blocchi a luglio 2013;</li>
-<li>periodo pre che finisce a giugno 2022 (anticipazione);</li>
-<li>Bai e Wang con il solo cambio di costante;</li>
-<li>TOTAL senza i mesi da giugno a settembre;</li>
-<li>Bai e Ng ai gruppi (k = 3) e senza ristima.</li>
-<li><b>Come si leggono:</b> le robustezze non richiedono la CV; servono a vedere se segno e ordine di grandezza cambiano, senza leggerne la significatività né l’effetto minimo rilevabile. La CV è richiesta solo per i metodi da cui si legge un risultato nel testo e per i loro sostituti.</li>
+<li>Deciso il 7 novembre 2026: <b>nessuna robustezza nuova</b>. Si riportano quelle già stimate nella Fase 3: Bai e Wang con k = 1 e con il solo cambio di costante; tutto senza standardizzazione (Bai e Wang, Bai e Ng, FarmTreat k = 21); Bai e Ng senza ristima e ai gruppi (k = 3).</li>
+<li><b>Come si leggono:</b> si guarda se segno e ordine di grandezza cambiano, senza leggerne la significatività né l’effetto minimo rilevabile.</li>
 </ul>
 
-<h3>4.4 Limiti da citare nel testo (senza stime)</h3>
-<p>Livello classi; Norvegia e Svizzera; COVID; tetti ai prezzi; trasformazioni annuale e trimestrale; fattori semi-forti; caricamenti che cambiano nel tempo; modelli dinamici.</p>
+<h3>4.4 Limiti</h3>
+<p>Nessuna stima (deciso il 7 novembre 2026): livello classi; Norvegia e Svizzera; COVID; tetti ai prezzi; trasformazioni annuale e trimestrale; fattori semi-forti; caricamenti che cambiano nel tempo; modelli dinamici.</p>
 
 <h2 class="fase">Fase 5 – Scrittura del paper</h2>
 

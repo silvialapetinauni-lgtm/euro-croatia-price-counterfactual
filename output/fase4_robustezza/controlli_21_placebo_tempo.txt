@@ -1,0 +1,37 @@
+=== Controlli di 21_placebo_tempo.R (2026-11-07 15:24) ===
+
+                               controllo   valore
+                                  <char>    <num>
+                       A. FarmTreat = CV 1.17e-14
+ A. Bai e Wang (controfattuale pre) = CV 3.96e-16
+         B. Croazia vera = vero della CV 0.00e+00
+        C. righe usate (fino a dic 2019) 1.80e+02
+   A: TRUE | B: TRUE | C: TRUE 
+
+D. Blocchi 109 x 36: TRUE | 60 errori della CV per metodo: TRUE | rho2 di Bai e Ng all'origine 25 = 0.683 ( TRUE )
+
+Lasso di FarmTreat sul pre finto: 1 serie selezionate (ES_CP073) 
+
+Placebo, gennaio 2017 (36 mesi), TOTAL std
+        metodo              quantita    stima stima_vera_fase3      t p_value
+        <char>                <char>    <num>            <num>  <num>   <num>
+     FarmTreat       impatto_gen2017 -0.43291            0.413 -1.850 0.09836
+   BaiWang_pre       impatto_gen2017  0.07338           -0.409  0.314 0.75410
+ OLS_benchmark       impatto_gen2017 -0.14119           -0.218 -0.534 0.62295
+     FarmTreat      cumulato_dic2017  0.00342            2.170     NA 1.00000
+     FarmTreat      cumulato_dic2019 -0.19346            7.948     NA 0.88182
+     FarmTreat effetto_medio_36_mesi -0.00537            0.221     NA 0.88182
+   BaiWang_pre effetto_medio_36_mesi  0.09935            0.113     NA 0.00415
+ BaiNg_ristima       impatto_gen2017  0.06711           -0.416     NA      NA
+ BaiNg_ristima effetto_medio_36_mesi  0.09947            0.113     NA      NA
+ banda_inf banda_sup nessun_effetto
+     <num>     <num>         <char>
+        NA        NA             si
+        NA        NA             si
+        NA        NA             si
+   -1.6930    1.6970             si
+   -1.9205    2.6024             si
+   -0.0533    0.0723             si
+    0.0314    0.1673             no
+        NA        NA           <NA>
+        NA        NA           <NA>
