@@ -1,5 +1,5 @@
 % =====================================================================
-% Results (Phase 3, steps 3.0-3.6). Replaces the \todo of \section{Results}.
+% Results (Phase 3, steps 3.0-3.6, and Phase 4 placebos). Replaces the \todo of \section{Results}.
 % Numbers from output/fase3_stime/ (scripts 13-19 in R/fase3_stime/ and
 % python/fase3_stime/20_persistenza.py), standardised version.
 % Packages: booktabs, graphicx. Figure (put it in the folder of the main document):
@@ -129,9 +129,42 @@ descriptively, without bands, since their minimum detectable cumulated effect is
 The three indicators fixed in advance point in the same direction. The FarmTreat impact is not significant
 (0.41 points), while its cumulated effect keeps growing, from 2.2 points in December 2023 to 7.9 in December
 2025. The constant of Bai and Wang is higher after January 2023 ($a(1) - a(0) = 0.157$ pp/month,
-$p = 0.006$), and the average effect of Bai and Ng is positive (0.113 pp/month, $p = 0.016$). In the joint
-reading fixed before the estimates, this is the pattern of a ramp rather than a step: \emph{we find evidence
-of a persistent increase in Croatian inflation relative to the counterfactual}, measured against the average
-Croatian inflation of 2013--2022. With these data we would have recognised a ramp of about 2.5 points or
-more over three years. The level of the cumulated effect differs across methods (7.9 points with FarmTreat,
-about 4 with the others); we return to this difference in the conclusions.
+$p = 0.006$), and the average effect of Bai and Ng is positive (0.113 pp/month, $p = 0.016$). Taken alone, this
+is the pattern of a ramp rather than a step, measured against the average Croatian inflation of
+2013--2022. The placebo tests of Section~\ref{sec:res-placebo}, planned in advance precisely to check such a
+pattern, do not support attributing it to the euro: gaps of the same size appear in 2023--2025 in EU countries
+that did not change currency, and the average effect of Bai and Wang appears also in a period without any
+changeover. We therefore do not find robust evidence of a persistent increase in the Croatian price level
+due to the euro. The level of the cumulated gap also differs across methods (7.9 points with FarmTreat, about
+4 with the others); we return to this difference in the conclusions.
+
+\subsection{Placebo tests and robustness}\label{sec:res-placebo}
+
+Both placebo tests were specified before being estimated and apply the same methods to situations without a
+currency changeover.
+
+\paragraph{Placebo in time.} We pretend that Croatia adopted the euro in January 2017, with 36 post-treatment
+months (to December 2019) and no data after December 2019. FarmTreat finds no effect: the impact is $-0.43$
+($t = -1.85$, $p = 0.10$) and the cumulated gap is $-0.19$ points after 36 months (block $p = 0.88$). The
+impact estimated with the benchmark and with Bai and Wang is also insignificant. Bai and Wang, however, finds a
+significant average effect of 0.099 pp/month ($p = 0.004$), about as large as in the true post-treatment
+period (0.113); Bai and Ng gives the same value, reported only descriptively because its rotation condition
+fails at that date ($\rho_2 = 0.68 < 0.71$). The average effect of these two methods is therefore not specific
+to the changeover. January 2017 is also the month of the VAT increase on restaurants, which enters
+\texttt{TOTAL} with a small weight.
+
+\paragraph{Placebo in space.} Each of the 14 donor countries that joined the EU before 2004 is treated, in
+turn, as if it had adopted the euro in January 2023, with FarmTreat, its own series deseasonalised with one
+set of pre-treatment monthly means, and the same control panel as for Croatia without that country's series.
+Ranked by the ratio of post- to pre-treatment RMSE, Croatia is 11th of 15 ($p = 11/15$; the minimum attainable
+value is $1/15$, so this exercise can rank Croatia but cannot deliver significance at 5\%). Three countries
+have a larger cumulated gap in December 2025 than Croatia (Spain 11.4, Austria 10.9 and Belgium 10.1
+points). Large countries transmit their own shocks to the controls, which tends to make their placebo gaps
+smaller; this limitation does not change the ranking of Croatia below the median.
+
+\paragraph{Robustness.} We report only the variants already estimated: Bai and Wang with $k = 1$ (average
+effect 0.068) and with a change in the constant only (0.122, $p = 0.031$); all estimates without
+standardisation (FarmTreat with $k = 21$: cumulated gap 7.96 points in December 2025; Bai and Wang 0.198 and
+Bai and Ng 0.198 pp/month); Bai and Ng without re-estimation (0.115). For these variants we look only at sign
+and order of magnitude, which do not change.
+

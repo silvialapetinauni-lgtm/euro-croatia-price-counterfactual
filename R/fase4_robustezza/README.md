@@ -9,6 +9,9 @@ Decisioni del 7 novembre 2026:
 
 Output: `output/fase4_robustezza/`. Report: `docs/fase4/`.
 
+**Stato: Fase 4 chiusa** (PR #39–#40). Da tenere presente, non fatto: placebo nello spazio sull'impatto di
+`CP111` (facoltativo nel memorandum; se si fa, dichiarare che la decisione è arrivata dopo i risultati di `TOTAL`).
+
 ## Script
 
 | Script | Cosa fa | Output |
