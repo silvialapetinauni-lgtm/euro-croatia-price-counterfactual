@@ -1,7 +1,9 @@
 % =====================================================================
-% Results (Phase 3, steps 3.0-3.5). Replaces the \todo of \section{Results}.
-% Numbers from output/fase3_stime/ (scripts 13-19 in R/fase3_stime/),
-% standardised version. Packages: booktabs.
+% Results (Phase 3, steps 3.0-3.6). Replaces the \todo of \section{Results}.
+% Numbers from output/fase3_stime/ (scripts 13-19 in R/fase3_stime/ and
+% python/fase3_stime/20_persistenza.py), standardised version.
+% Packages: booktabs, graphicx. Figure (put it in the folder of the main document):
+%   paper/sezioni/results/fig_persistenza.png -> Figure fig:res-persistence
 % Block inference for FarmTreat: docs/scelte_cv.md, section 8 (approved by the
 % group on 7 November 2026).
 % =====================================================================
@@ -106,3 +108,30 @@ an acceleration relative to the average Croatian inflation of that decade, not r
 Croatia's 2023 tourist season and other domestic shocks of the post-treatment period are not separated
 from the euro by the method; we discuss them with the threats to identification. For \texttt{CP111} the cumulated path is
 reported only descriptively, in the appendix.
+
+\subsection{A step or a ramp?}\label{sec:res-persistence}
+
+Figure~\ref{fig:res-persistence} puts the estimates side by side. Panel~A shows observed Croatian inflation
+and the counterfactual of each method; panel~B shows the cumulated effect on the price level. A one-off
+increase (a \emph{step}) would appear as a jump in January 2023 followed by a flat cumulated line; a
+persistent increase in inflation (a \emph{ramp}) as a cumulated line that keeps rising.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_persistenza.png}
+\caption{\texttt{TOTAL}, January 2023 -- December 2025. (A) Observed monthly inflation and counterfactuals,
+pp/month. (B) Cumulated effect on the price level, percentage points: FarmTreat with the 95\% band from the
+pre-treatment blocks; Bai and Ng, Bai and Wang (systematic effect $\tau^*$) and the benchmark are shown only
+descriptively, without bands, since their minimum detectable cumulated effect is 11--12 points.}
+\label{fig:res-persistence}
+\end{figure}
+
+The three indicators fixed in advance point in the same direction. The FarmTreat impact is not significant
+(0.41 points), while its cumulated effect keeps growing, from 2.2 points in December 2023 to 7.9 in December
+2025. The constant of Bai and Wang is higher after January 2023 ($a(1) - a(0) = 0.157$ pp/month,
+$p = 0.006$), and the average effect of Bai and Ng is positive (0.113 pp/month, $p = 0.016$). In the joint
+reading fixed before the estimates, this is the pattern of a ramp rather than a step: \emph{we find evidence
+of a persistent increase in Croatian inflation relative to the counterfactual}, measured against the average
+Croatian inflation of 2013--2022. With these data we would have recognised a ramp of about 2.5 points or
+more over three years. The level of the cumulated effect differs across methods (7.9 points with FarmTreat,
+about 4 with the others); we return to this difference in the conclusions.
