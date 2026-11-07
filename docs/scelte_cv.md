@@ -466,3 +466,31 @@ risultato vero. Gennaio 2020 non si fa.
 5. **Avvertenza, fissata ora:** gennaio 2017 non è un mese "vuoto" per la Croazia. L'IVA su ristoranti e bar
    sale dal 13% al 25% (è la ragione dell'impulso di `CP111`), e `TOTAL` la contiene con il peso di `CP111`.
    Un impatto positivo a gennaio 2017 va letto con questa avvertenza.
+
+## 10. Placebo nello spazio (Fase 4, step 4.2; deciso il 7 novembre 2026, prima di qualsiasi stima del placebo)
+
+Deciso dal gruppo il 7 novembre 2026 (opzione A) e scritto **prima** di stimare il placebo. È un
+**controllo**, non un test principale.
+
+1. **Paesi finti trattati:** i 14 paesi del pool nell'UE da prima del 2004: AT, BE, DE, DK, EL, ES, FI, FR,
+   IE, IT, LU, NL, PT, SE. Gli 11 paesi entrati dal 2004 (CY, CZ, EE, HU, LT, LV, MT, PL, RO, SI, SK) non
+   fanno da finti trattati, perché la loro serie andrebbe destagionalizzata a blocchi diversi a seconda
+   dell'ingresso nell'UE. Restano però nei controlli.
+2. **Serie trattata:** `TOTAL` del paese (`benchmark_TOTAL_inflazione_grezza`), destagionalizzata con **un
+   solo set** di 12 medie calcolate sui mesi del pre (gennaio 2005 – dicembre 2022) e applicate anche al post.
+3. **Controlli (opzione A):** lo stesso pannello della stima vera (gruppi, `destag_std`), **tolte tutte le
+   serie del paese finto trattato**. La Croazia non entra mai tra i controlli. La standardizzazione è per
+   serie, quindi togliere le colonne non cambia le altre.
+4. **Metodo:** FarmTreat, k = 14, versione std, stimato fino a dicembre 2022, con la funzione di
+   `18_farmtreat.R`; post gennaio 2023 – dicembre 2025. Solo `TOTAL`.
+5. **Statistica letta:** rapporto RMSE post / RMSE pre (Abadie, Diamond e Hainmueller, 2010), con RMSE pre =
+   radice della media dei residui al quadrato sui 216 mesi del pre e RMSE post = radice della media degli
+   effetti mensili al quadrato sui 36 mesi del post. Per la Croazia è la stima della Fase 3.
+6. **Lettura: posizione della Croazia tra i 15 casi** (14 placebo e la Croazia), in ordine decrescente del
+   rapporto; p = (1 + numero di placebo con rapporto ≥ quello croato) / 15, con minimo 1/15 ≈ 0,067. **Non
+   può scendere sotto 0,05**: si riporta come "posizione k su 15", non come significatività.
+7. **Descrittivi, senza lettura:** impatto a gennaio 2023 e cumulato a dicembre 2025 di ogni paese, con una
+   figura dei percorsi cumulati.
+8. **Limite da dichiarare:** un paese grande (DE, FR, IT) trasmette i suoi shock agli altri paesi, quindi i
+   controlli lo seguono meglio e il suo effetto placebo tende a essere più piccolo; per contrasto, la Croazia
+   può sembrare più estrema. Non cambia la procedura.
