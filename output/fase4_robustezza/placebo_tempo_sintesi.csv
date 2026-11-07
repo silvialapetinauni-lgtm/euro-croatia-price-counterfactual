@@ -1,0 +1,10 @@
+metodo,quantita,stima,stima_vera_fase3,rmse_cv_h1,soglia,t,n_errori_cv,p_value,banda_inf,banda_sup,metodo_p,nessun_effetto
+FarmTreat,impatto_gen2017,-0.43291,0.413372,0.234063,0.458756,-1.849541,60,0.098361,,,empirico sulla CV,si
+BaiWang_pre,impatto_gen2017,0.073385,-0.408794,0.233864,0.458364,0.313793,60,0.754098,,,empirico sulla CV,si
+OLS_benchmark,impatto_gen2017,-0.141186,-0.217527,0.264265,0.517949,-0.534259,60,0.622951,,,empirico sulla CV,si
+FarmTreat,cumulato_dic2017,0.003423,2.169605,,,,,1,-1.693034,1.69697,109 blocchi del pre finto,si
+FarmTreat,cumulato_dic2019,-0.193458,7.947562,,,,,0.881818,-1.920511,2.602355,109 blocchi del pre finto,si
+FarmTreat,effetto_medio_36_mesi,-0.005374,0.220766,,,,,0.881818,-0.053348,0.072288,109 blocchi del pre finto (cumulato / 36),si
+BaiWang_pre,effetto_medio_36_mesi,0.099345,0.113414,,,,,0.00415,0.031419,0.167272,HAC (come 14_bai_wang.R),no
+BaiNg_ristima,impatto_gen2017,0.067112,-0.415507,,,,,,,,"descrittivo: rho2 = 0.683 < 0,71 (dalla CV)",
+BaiNg_ristima,effetto_medio_36_mesi,0.099466,0.11322,,,,,,,,"descrittivo: rho2 = 0.683 < 0,71 (dalla CV)",

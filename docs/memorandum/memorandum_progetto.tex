@@ -19,11 +19,18 @@
 
 \title{MEMORANDUM DI PROGETTO}
 \author{}
-\date{Versione 2.16 --- 7 novembre 2026}
+\date{Versione 2.17 --- 7 novembre 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.5cm}
+
+\nota{\textbf{Cosa cambia nella v2.17} (7 novembre, sera). \textbf{Fase 4 ridotta}, decisa dal gruppo il 7 novembre 2026 (Sezione~\ref{sec:placebo}).
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Placebo nel tempo: uno solo, a gennaio 2017 con 36 mesi di post} (non i due a 24 mesi); regola nella sezione 9 di \texttt{docs/scelte\_cv.md}, scritta prima delle stime. \textbf{Fatto} (\texttt{R/fase4\_robustezza/21\_placebo\_tempo.R}): FarmTreat non trova effetti; Bai e Wang trova un effetto medio significativo (0,099 al mese, p = 0,004).
+  \item \textbf{Placebo nello spazio solo con FarmTreat su \texttt{TOTAL}}, come controllo.
+  \item \textbf{Nessuna robustezza nuova:} si riportano quelle già ottenute nella Fase 3. \textbf{Nessuna stima per i limiti.}
+\end{enumerate}}
 
 \nota{\textbf{Cosa cambia nella v2.16} (7 novembre). \textbf{Fase 3, step 3.0--3.6 fatti} (PR \#24--\#38; step 3.7 tolto): si registrano le stime principali, senza cambiare nessuna scelta di \texttt{docs/scelte\_cv.md}. Numeri nella nuova Sezione~\ref{sec:ris3}.
 \begin{enumerate}[leftmargin=*]
@@ -1621,11 +1628,12 @@ Effetto medio, 36 mesi & punti al mese & Bai e Wang & 0,113 & $[-0{,}009;\ 0{,}2
 
 \subsection{Placebo}
 \begin{itemize}
-  \item \textbf{Nel tempo:} date finte con 24 mesi di post, gennaio 2018 (post fino a dicembre 2019) e gennaio 2021 (post fino a dicembre 2022, con l'inflazione alta: test di stabilità per H2, reso più importante dal cambio di regime visto nelle diagnostiche della Fase 1b). L'effetto deve essere vicino a zero.
-  \item \textbf{Nello spazio:} ogni paese del donor pool, a turno, trattato a gennaio 2023, su \texttt{TOTAL} (su \texttt{CP111} solo se il tempo lo permette: è lo stesso ciclo), normalizzando per l'errore pre (rapporto RMSE post / RMSE pre, Abadie, Diamond e Hainmueller, 2010). Con 25 placebo il p-value minimo è $1/26 \approx 0{,}04$. È lo strumento d'inferenza per l'effetto cumulato di Bai e Wang; per i placebo alle divisioni si tolgono le 13 serie del paese ``trattato''. Si parte da \texttt{benchmark\_TOTAL\_inflazione\_grezza}.
+  \item \textbf{Nel tempo (v2.17, deciso il 7 novembre 2026):} una sola data finta, \textbf{gennaio 2017, con 36 mesi di post} (fino a dicembre 2019), come il risultato vero; nessun dato dopo dicembre 2019. Sostituisce i due placebo a 24 mesi (gennaio 2018 e gennaio 2021) delle versioni precedenti. Regola di lettura nella sezione 9 di \texttt{docs/scelte\_cv.md}, scritta prima delle stime. L'effetto deve essere vicino a zero.
+  \item \textbf{Nello spazio} (v2.17: \textbf{solo FarmTreat su \texttt{TOTAL}}, come controllo; il cumulato di Bai e Wang non si usa più dalla v2.15)\textbf{:} ogni paese del donor pool, a turno, trattato a gennaio 2023, normalizzando per l'errore pre (rapporto RMSE post / RMSE pre, Abadie, Diamond e Hainmueller, 2010). Con 25 placebo il p-value minimo è $1/26 \approx 0{,}04$. (Fino alla v2.15 era lo strumento d'inferenza per il cumulato di Bai e Wang; ora è un controllo con FarmTreat, ai gruppi: si tolgono le serie del paese ``trattato''.) Si parte da \texttt{benchmark\_TOTAL\_inflazione\_grezza}.
 \end{itemize}
 
 \subsection{Robustezza (versione ridotta)}
+\nota{\textbf{v2.17, deciso il 7 novembre 2026: nessuna robustezza nuova.} Si riportano solo quelle già ottenute nella Fase 3: Bai e Wang con $k = 1$ e con il solo cambio di costante; tutte le stime senza standardizzazione (Bai e Wang, Bai e Ng, FarmTreat con $k = 21$); Bai e Ng senza ristima e ai gruppi ($k = 3$). Le altre voci della lista qui sotto non si fanno.}
 \begin{itemize}
   \item Numero di fattori $\pm 1$; per Bai e Wang anche $k = 1$; per FarmTreat $k = 13$ e $15$ (versione non standardizzata: 20 e 22).
   \item Pannelli incrociati (opzione B con gruppi e divisioni scambiati).
@@ -1638,6 +1646,8 @@ Effetto medio, 36 mesi & punti al mese & Bai e Wang & 0,113 & $[-0{,}009;\ 0{,}2
   \item \textbf{(v2.11)} Bai e Ng ai gruppi ($k = 3$) e senza ristima.
   \item \textbf{(v2.15) Come si leggono.} Le robustezze in appendice non richiedono la CV: servono a verificare se segno e ordine di grandezza cambiano con una scelta, e non se ne interpreta la significatività né l'effetto minimo rilevabile. Per questo restano anche quelle non valutate nella CV (Bai e Wang con $k = 1$, Bai e Ng ai gruppi con $k = 3$, pannelli incrociati). La CV è richiesta solo per i metodi da cui si legge un risultato nel testo e per i loro sostituti: per questo Bai e Ng con $k = 1$, mai valutato, non si usa (Sezione~\ref{sec:rho2}).
 \end{itemize}
+
+\paragraph{Risultato del placebo nel tempo (v2.17, \texttt{21\_placebo\_tempo.R}).} Gennaio 2017, 36 mesi, \texttt{TOTAL} standardizzato; dati come all'origine di dicembre 2016 della CV (le previsioni coincidono con la CV). \textbf{FarmTreat non trova effetti}: impatto $-0{,}43$ ($t = -1{,}85$, p = 0,098), cumulato 0,00 a 12 mesi e $-0{,}19$ a 36 mesi (p dei 109 blocchi 0,88). Impatto con il benchmark ($-0{,}14$) e con Bai e Wang (0,07): nessun effetto. \textbf{Bai e Wang trova un effetto medio significativo}, 0,099 punti al mese (IC $[0{,}031;\ 0{,}167]$, p = 0,004), simile a quello vero (0,113); Bai e Ng, solo descrittivo ($\rho_2 = 0{,}683 < 0{,}71$), dà 0,099. Per la regola fissata prima, il dato si riporta accanto all'effetto medio vero di Bai e Wang e Bai e Ng e non cambia nessuna stima. Dettagli in \texttt{docs/fase4/placebo\_tempo.md}.
 
 \subsection{Limiti discussi nel testo, senza stime}
 Livello \emph{classi}; Norvegia e Svizzera; COVID e valori estremi (o fattore Covid alla Ahn e Luciani); tetti di prezzo croati; trasformazioni annuale e trimestrale; fattori semi-forti (Onatski, 2012); caricamenti che cambiano con lo stato dell'economia (Pelger e Xiong, 2022) o per regimi (Ahn e Luciani, 2024); modelli dinamici state-space.
@@ -1774,8 +1784,8 @@ Bai e Ng: mezza pagina nei metodi + il suo intervallo per l'effetto medio, se $\
   Fatto (PR \#13--\#19): \texttt{R/fase2\_cv/07}--\texttt{12} (previsioni, errori, tabelle, scelta di $k$, lasso ed effetto minimo rilevabile, stagionalità di \texttt{CP111}); scelte approvate il 28 ottobre 2026 in \texttt{docs/scelte\_cv.md}. Giulia: step 2.1--2.3; Silvia: Bai e Ng e step 2.4--2.7. Risultati nella Sezione~\ref{sec:cvris}.
   \item[Fase 3 --- Stime principali (step 3.0--3.6 fatti, 3.7 tolto; v2.16)]
   \textbf{Fatto:} diagnostica $\rho_2$ (PR \#24), Bai e Wang (PR \#26), Bai e Ng (PR \#28--\#30), benchmark OLS (PR \#31), FarmTreat (PR \#33--\#34), tre numeri di sintesi (PR \#35, eseguito il 7 novembre 2026). Risultati nella Sezione~\ref{sec:ris3}. Gradino o rampa (3.6, PR \#38) fatto; confronti a coppie (3.7) tolti, vanno nelle conclusioni. \textbf{Programma iniziale.} \textbf{Primo passo, prima di qualsiasi stima sulla Croazia:} la diagnostica della rotazione di Bai e Ng ($\rho_1$, $\rho_2$ e regola $\rho_2 \ge 0{,}71$, Sezione~\ref{sec:rho2}). Poi \texttt{TOTAL}, analisi completa, usando i file \texttt{destag}: Bai e Wang (effetto sistematico, intervalli, scomposizione, test $t$, Chow); FarmTreat (percorso mensile, inferenza a blocchi); Bai e Ng secondo la regola (controfattuale tall-wide, effetto medio con intervallo analitico); benchmark OLS; i tre numeri di sintesi (cumulato solo con FarmTreat); la lettura gradino/rampa (Sezione~\ref{sec:persistenza}); i tre confronti a coppie (Sezione~\ref{sec:confronto3}). Su \texttt{CP111} solo il test all'impatto (Sezione~\ref{sec:esiti}).
-  \item[Fase 4 --- Placebo e robustezza]
-  Come nella Sezione~\ref{sec:placebo}.
+  \item[Fase 4 --- Placebo e robustezza (ridotta, v2.17)]
+  Placebo nel tempo a gennaio 2017 \textbf{fatto}; placebo nello spazio con FarmTreat su \texttt{TOTAL} da fare; nessuna robustezza nuova (si riportano quelle della Fase 3); nessuna stima per i limiti (Sezione~\ref{sec:placebo}).
   \item[Fase 5 --- Scrittura]
   Paper in inglese da \texttt{claude/paper\_croazia.tex}, con la divisione testo/appendice della Sezione~\ref{sec:paper}. Da aggiungere: Bai e Ng nei metodi, tabella dei tre metodi, sezione sulla standardizzazione, motivazione dei pannelli con le ipotesi dei paper, Ahn e Luciani nella letteratura, sezione sulla persistenza, e la sezione sulle minacce all'identificazione con la tabella delle misure croate (Sezione~\ref{sec:minacce}).
 \end{description}
