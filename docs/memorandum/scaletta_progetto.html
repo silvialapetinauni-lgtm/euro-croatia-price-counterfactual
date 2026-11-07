@@ -36,7 +36,7 @@
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); <code>19_tre_numeri.R</code> scritto ma da eseguire in R; sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Prossimo passo:</b> Fase 4.</p>
+<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Prossimo passo:</b> Fase 4.</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -274,7 +274,7 @@
 <li>effetto cumulato a dicembre 2023 (FarmTreat);</li>
 <li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo. L’inferenza a blocchi di FarmTreat serve per il percorso mensile e il cumulato.</li>
 <li><b>CP111:</b> solo il test all’impatto. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,65 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 61; robustezza con benchmark OLS (0,72) e Bai e Wang (0,66). Il cumulato di CP111 va in appendice, solo descrittivo.</li>
-<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>19_tre_numeri.R</code>, PR #35; <span class="todo">DA ESEGUIRE IN R</span> per salvare i CSV; numeri da controllo indipendente). Errori della CV: 61 (TOTAL) e 60 (CP111) → /62 e /61. Soglia di Bai e Wang su TOTAL 0,455.
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>19_tre_numeri.R</code>, PR #35; eseguito il 7 novembre 2026, tutti i controlli superati; cumulato descrittivo di CP111: 6,94 a dic 2023, 17,19 a dic 2025). Errori della CV: 61 (TOTAL) e 60 (CP111) → /62 e /61. Soglia di Bai e Wang su TOTAL 0,455.
 <table>
 <tr><th>Esito</th><th>FarmTreat</th><th>OLS</th><th>Bai e Wang</th></tr>
 <tr><td>TOTAL, impatto (punti)</td><td>0,413; t = 1,73; p = 0,113</td><td>−0,218; t = −0,83; p = 0,452</td><td>−0,409; t = −1,76; p = 0,113</td></tr>
