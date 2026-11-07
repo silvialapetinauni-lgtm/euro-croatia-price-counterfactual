@@ -30,8 +30,8 @@ script 08).
   Niente bande, niente p.
 
 Lo step 3.2 (`18_farmtreat.R`) è quello unito su `main` con le PR #33 e #34. La sezione 8 di
-`scelte_cv.md` (inferenza a blocchi, p-value solo per il cumulato) è quella che usano i cumulati; nel file è ancora
-marcata "da approvare dal gruppo".
+`scelte_cv.md` (inferenza a blocchi, p-value solo per il cumulato) è quella che usano i cumulati; approvata dal
+gruppo il 7 novembre 2026.
 
 ## Controlli
 
