@@ -32,11 +32,11 @@
 <body>
 
 <h1>Scaletta del progetto, passo per passo</h1>
-<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.15 (Sezioni 5–15) · aggiornata al 28 ottobre 2026</p>
+<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.16 (Sezioni 5–15) · aggiornata al 7 novembre 2026</p>
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>In corso:</b> passo H, memorandum v2.15 e scaletta aggiornati. <b>Prossimo passo:</b> Fase 3, che comincia con la diagnostica ρ₂ di Bai e Ng.</p>
+<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.5 (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); <code>19_tre_numeri.R</code> scritto ma da eseguire in R; sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) da approvare. <b>Prossimo passo:</b> 3.6–3.7, poi Fase 4.</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -240,6 +240,7 @@
 <li>Scomposizione dell’effetto: quanto viene dalla costante e quanto dai fattori.</li>
 <li>Versione con il solo cambio di costante.</li>
 </ol>
+<ul><li><b>Stato:</b> <span class="ok">FATTO</span> (<code>14_bai_wang.R</code>, PR #26). TOTAL std: effetto medio sui 36 mesi 0,113 punti al mese (IC 95% −0,009; 0,236; p = 0,070); a(1) − a(0) = 0,157 (p = 0,006); Chow F = 2,73 (p = 0,045); sola costante 0,122 (p = 0,031). Impatto a gennaio 2023: TOTAL −0,409, CP111 1,901.</li></ul>
 
 <h3>3.2 FarmTreat (gruppi, k = 14)</h3>
 <ol>
@@ -250,6 +251,7 @@
 <li>Inferenza con blocchi di 36 mesi di residui del pre.</li>
 </ol>
 <p>È il metodo che mostra il <b>percorso mese per mese</b> (es. il salto di gennaio 2023).</p>
+<ul><li><b>Stato:</b> <span class="ok">FATTO</span> (<code>18_farmtreat.R</code>, PR #33–#34). Il lasso sul pre seleziona una sola serie (CY_CP072, coefficiente 0,02; nostd nessuna): FarmTreat ≈ PCR. Bande al 95% mese per mese e p-value dei blocchi solo per il cumulato (181 blocchi; <code>scelte_cv.md</code>, sezione 8, <span class="dec">DA APPROVARE</span>). Numeri nel 3.5.</li></ul>
 
 <h3>3.3 Bai e Ng (divisioni, k = 2)</h3>
 <ol>
@@ -260,9 +262,11 @@
 <li>Effetto medio con intervallo analitico (se ρ₂ ≥ 0,71).</li>
 <li>Le tre scelte di implementazione della CV: Croazia trattata come i controlli; gennaio 2017 di CP111 come cella mancante; costante con residuo pre a media zero.</li>
 </ol>
+<ul><li><b>Stato:</b> <span class="ok">FATTO</span>. Diagnostica (<code>13_diagnostica_rho.R</code>, PR #24): ρ₁ = 0,999, <b>ρ₂ = 0,998 ≥ 0,71</b> → Bai e Ng nel testo. Stime (<code>15_bai_ng.R</code>, <code>16_figure_bai_ng.R</code>, PR #28–#30): effetto medio TOTAL std con ristima 0,113 punti al mese (IC 95% 0,021; 0,205; p = 0,016); tall-wide 0,115 (0,020; 0,209; p = 0,017). Gennaio 2023 solo descrittivo: TOTAL −0,416, CP111 1,888.</li></ul>
 
 <h3>3.4 Benchmark OLS</h3>
-<ul><li>Stessa logica, con i 25 paesi come predittori.</li></ul>
+<ul><li>Stessa logica, con i 25 paesi come predittori.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>17_benchmark_ols.R</code>, PR #31). R² sul pre 0,63 (TOTAL), 0,61 (CP111). Impatto a gennaio 2023: TOTAL −0,218, CP111 2,436 (test nel 3.5).</li></ul>
 
 <h3>3.5 Tre numeri di sintesi (TOTAL)</h3>
 <ul>
@@ -270,16 +274,27 @@
 <li>effetto cumulato a dicembre 2023 (FarmTreat);</li>
 <li>effetto cumulato a dicembre 2025 (FarmTreat). Bai e Wang e Bai e Ng non si usano per il cumulato (effetto minimo rilevabile 11–12 punti): danno l’effetto medio con il suo intervallo. L’inferenza a blocchi di FarmTreat serve per il percorso mensile e il cumulato.</li>
 <li><b>CP111:</b> solo il test all’impatto. FarmTreat (k = 14, standardizzato); t = effetto / RMSE a h = 1 della CV (soglia 1,96: circa 0,65 punti) e p-value empirico = (1 + numero di errori CV con |e| ≥ |effetto|) / 61; robustezza con benchmark OLS (0,72) e Bai e Wang (0,66). Il cumulato di CP111 va in appendice, solo descrittivo.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>19_tre_numeri.R</code>, PR #35; <span class="todo">DA ESEGUIRE IN R</span> per salvare i CSV; numeri da controllo indipendente). Errori della CV: 61 (TOTAL) e 60 (CP111) → /62 e /61. Soglia di Bai e Wang su TOTAL 0,455.
+<table>
+<tr><th>Esito</th><th>FarmTreat</th><th>OLS</th><th>Bai e Wang</th></tr>
+<tr><td>TOTAL, impatto (punti)</td><td>0,413; t = 1,73; p = 0,113</td><td>−0,218; t = −0,83; p = 0,452</td><td>−0,409; t = −1,76; p = 0,113</td></tr>
+<tr><td>TOTAL, cumulato dic 2023</td><td>2,17 (banda 0,10; 3,84; p blocchi 0,027)</td><td>—</td><td>—</td></tr>
+<tr><td>TOTAL, cumulato dic 2025</td><td>7,95 (banda 5,72; 9,38; p blocchi 0,005, minimo)</td><td>—</td><td>—</td></tr>
+<tr><td>CP111, impatto (punti)</td><td>2,819; t = 8,44; p = 0,016 (minimo)</td><td>2,436; t = 6,65; p = 0,016</td><td>1,901; t = 5,66; p = 0,016</td></tr>
+</table>
+Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). Effetto medio: vedi 3.1 e 3.3.</li>
 </ul>
 
 <h3>3.6 Gradino o rampa?</h3>
 <ul>
 <li><b>Cosa vuol dire:</b> l’euro ha alzato i prezzi una volta sola (gradino) o ha fatto crescere l’inflazione per anni (rampa)?</li>
 <li><b>Cosa si fa:</b> guardare insieme il percorso mensile di FarmTreat, la costante di Bai e Wang e l’effetto medio di Bai e Ng (Sez. 9.10).</li>
+<li><b>Stato:</b> <span class="todo">DA FARE</span> (i numeri ci sono tutti: 3.1, 3.3, 3.5).</li>
 </ul>
 
 <h3>3.7 Confronti tra i metodi</h3>
-<ul><li>I tre confronti a coppie della Sez. 9.5.</li></ul>
+<ul><li>I tre confronti a coppie della Sez. 9.5.</li>
+<li><b>Stato:</b> <span class="todo">DA FARE</span>.</li></ul>
 
 <h2 class="fase">Fase 4 – Placebo e robustezza</h2>
 <p><b>A cosa serve:</b> verificare che l’effetto trovato non sia un caso. Dettagli: Sez. 11.</p>
