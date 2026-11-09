@@ -9,7 +9,7 @@
 #
 # Uso, dalla cartella consegna/:
 #   Rscript esegui_tutto.R
-# Tempo: circa 30 minuti (download escluso).
+# Tempo: circa 10 minuti (download escluso).
 #
 # Risultati: data/raw/ (dati scaricati), data/processed/ (dati trasformati),
 # output/<fase>/ (tabelle csv, figure png, controlli txt).

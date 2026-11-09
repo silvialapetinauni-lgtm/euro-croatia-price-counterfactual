@@ -16,7 +16,7 @@ Rscript esegui_tutto.R
 
 Lo script lancia uno dopo l'altro i 25 passi elencati sotto, ognuno in un processo separato. Se uno
 script si ferma (per esempio perché un controllo interno non è superato), si ferma tutto e viene detto
-quale; il registro completo è in `output/log_esegui_tutto.txt`. Tempo: circa 30 minuti, più il download.
+quale; il registro completo è in `output/log_esegui_tutto.txt`. Tempo: circa 10 minuti, più il download.
 
 **Requisiti**
 - R (≥ 4.1) con i pacchetti `hicp`, `data.table`, `glmnet`, `dplyr`, `tidyr`, `readr`, `lubridate`,
