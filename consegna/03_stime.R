@@ -1,11 +1,11 @@
 # =========================================================================
-# 04_stime.R
-# Fase 3 - Stime: Bai e Wang, Bai e Ng, benchmark OLS, FarmTreat, tre numeri di sintesi
+# 03_stime.R
+# Fase 3 - Stime: Bai e Wang, Bai e Ng, benchmark OLS, FarmTreat, sintesi e figure
 #
 # Ogni passo e' una funzione (passo_XX_...) con, sopra, la descrizione di cosa
 # fa, dei suoi input e dei suoi output. In fondo al file i passi vengono
 # eseguiti in ordine. Da lanciare dalla cartella principale della consegna,
-# dopo i file delle fasi precedenti:  Rscript 04_stime.R
+# dopo i file delle fasi precedenti:  Rscript 03_stime.R
 # I percorsi citati nelle descrizioni (R/fase.../NN_nome.R) sono i nomi
 # originali dei passi, ora funzioni di questo file.
 # =========================================================================
@@ -530,6 +530,159 @@ passo_14_bai_wang <- function() {
 }
 
 # =====================================================================
+# 14b_paper_bai_wang.R
+# Tabelle e figure della sezione del paper su Bai e Wang, dai csv del passo 14
+# (nessuna stima): tabelle LaTeX dei risultati di TOTAL (versione
+# standardizzata e non) e del test all'impatto; figure di tau*_t con IC al 95%
+# e scomposizione in parte dalla costante e parte dai caricamenti.
+#
+# Input:  output/fase3_stime/bai_wang_{sintesi,mensile}.csv
+# Output: output/fase3_stime/paper_bai_wang/
+#           tab_totale_std.tex, tab_totale_nostd.tex, tab_impatto.tex,
+#           fig_bw_tau_std.png, fig_bw_tau_nostd.png
+# =====================================================================
+passo_14b_paper_bai_wang <- function() {
+  library(data.table)
+
+  out_dir <- file.path(path_output, "fase3_stime", "paper_bai_wang")
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+  s <- fread(file.path("output", "fase3_stime", "bai_wang_sintesi.csv"))
+  m <- fread(file.path("output", "fase3_stime", "bai_wang_mensile.csv"))
+  m[, mese := as.Date(mese)]
+  stopifnot(nrow(m) == 72, nrow(s) == 14)
+
+  # --- Formati ------------------------------------------------------------------------
+  num <- function(x, d = 3) {
+    out <- formatC(x, format = "f", digits = d)
+    out <- sub("^-", "\\\\ensuremath{-}", out)
+    ifelse(is.na(x), "--", out)
+  }
+  pval <- function(p) ifelse(p < 0.001, "\\ensuremath{<}0.001", num(p, 3))
+  ci <- function(lo, hi) sprintf("[%s, %s]", num(lo), num(hi))
+  riga <- function(...) paste(paste(..., sep = " & "), "\\\\")
+  q <- function(v, nome, sr = "TOTAL") {
+    r <- s[versione == v & quantita == nome & serie == sr]
+    stopifnot(nrow(r) == 1)
+    r
+  }
+  nota <- function(r, campo) as.numeric(sub(paste0(".*", campo, " ([-0-9.e]+).*"), "\\1", r$nota))
+
+  # --- Tabella a): TOTAL, una per versione ----------------------------------------
+  tab_totale <- function(v) {
+    lab <- if (v == "std") "standardised" else "non-standardised"
+    am <- q(v, "effetto_medio_36_mesi")
+    da <- q(v, "diff_costante_a1_meno_a0")
+    ch <- q(v, "chow_F_gen2023")
+    sc <- q(v, "sola_costante_dummy_post")
+    k1m <- q(v, "k1_effetto_medio_36_mesi")
+    k1a <- q(v, "k1_diff_costante_a1_meno_a0")
+    df <- as.integer(regmatches(ch$nota, gregexpr("[0-9]+", ch$nota))[[1]])
+    c("\\begin{table}[H]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}",
+      "\\begin{tabular}{lccccc}", "\\toprule",
+      riga("", "Estimate", "s.e.", "95\\% CI", "Statistic", "$p$-value"), "\\midrule",
+      riga("Average effect over 36 months, $\\bar\\tau^*$", num(am$stima), num(am$se),
+           ci(am$ic_inf, am$ic_sup), sprintf("$z = %s$", num(am$statistica, 2)), pval(am$p_value)),
+      riga("Constant shift, $\\hat a(1) - \\hat a(0)$", num(da$stima), num(da$se),
+           ci(da$ic_inf, da$ic_sup), sprintf("$t = %s$", num(da$statistica, 2)), pval(da$p_value)),
+      riga(sprintf("Chow test, break in Jan.~2023, $F(%d, %d)$", df[1], df[2]), "--", "--", "--",
+           sprintf("$F = %s$", num(ch$statistica, 2)), pval(ch$p_value)),
+      riga("Constant-only version, post dummy", num(sc$stima), num(sc$se),
+           ci(sc$ic_inf, sc$ic_sup), sprintf("$z = %s$", num(sc$statistica, 2)), pval(sc$p_value)),
+      "\\midrule",
+      riga("$k = 1$: average effect over 36 months", num(k1m$stima), "--", "--", "--", "--"),
+      riga("$k = 1$: constant shift, $\\hat a(1) - \\hat a(0)$", num(k1a$stima), "--", "--", "--", "--"),
+      "\\bottomrule", "\\end{tabular}",
+      sprintf(paste0(
+        "\\caption{Bai and Wang, \\texttt{TOTAL}, %s version: effects on monthly inflation ",
+        "(percentage points per month), divisions panel, $k = 2$. Pre: Jan.~2005--Dec.~2022 (216 months); ",
+        "post: Jan.~2023--Dec.~2025 (36 months). Standard errors: Newey--West (Bartlett) HAC, ",
+        "$L = 4$ (pre), $3$ (post), $4$ (full sample, constant-only version); for $\\bar\\tau^*$ they include ",
+        "the factor-estimation term. 95\\%% intervals and $p$-values from the normal distribution, except ",
+        "the Chow test ($F$ distribution). Constant-only version: one regression over Jan.~2005--Dec.~2025 ",
+        "of $y_t$ on $(1, \\hat f_t, \\mathbf{1}\\{t \\ge \\text{Jan.~2023}\\})$. ",
+        "$k = 1$: robustness, point estimates only.}"), lab),
+      sprintf("\\label{tab:bw-total-%s}", v), "\\end{table}")
+  }
+
+  # --- Tabella b): test all'impatto ----------------------------------------------------
+  tab_impatto <- function() {
+    righe <- vapply(c("TOTAL", "CP111"), function(sr) {
+      r <- q("std", "impatto_gen2023", sr)
+      n <- as.integer(sub(".*\\(([0-9]+) errori\\).*", "\\1", r$nota))
+      riga(sprintf("\\texttt{%s}", sr), num(nota(r, "osservato")), num(nota(r, "controfattuale")),
+           num(r$stima), sprintf("%s (%d)", num(nota(r, "RMSE CV h=1")), n), num(nota(r, "soglia")),
+           num(r$statistica, 2), sprintf("%s $= %d/%d$", num(r$p_value, 3), round(r$p_value * (n + 1)), n + 1))
+    }, character(1))
+    c("\\begin{table}[H]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}",
+      "\\begin{tabular}{lccccccc}", "\\toprule",
+      riga("Series", "Observed", "Counterfactual", "Effect", "RMSE$_{\\text{CV}}$ (errors)",
+           "Threshold", "$t$", "Empirical $p$"), "\\midrule", righe,
+      "\\bottomrule", "\\end{tabular}",
+      paste0("\\caption{Impact test with Bai and Wang, January 2023, standardised version: robustness of ",
+             "the main impact test, which uses FarmTreat. Counterfactual $\\hat a(0) + \\hat\\lambda(0)'\\hat f_t$ ",
+             "(for \\texttt{CP111} the pre regression includes the January 2017 impulse); effect = observed ",
+             "$-$ counterfactual, in percentage points. RMSE$_{\\text{CV}}$: root mean squared error at $h = 1$ of ",
+             "the Phase~2 cross-validation of Bai and Wang (\\texttt{CP111} without the window containing ",
+             "January 2017). Threshold $= 1.96 \\times \\text{RMSE}_{\\text{CV}}$; $t$ = effect / ",
+             "RMSE$_{\\text{CV}}$; empirical $p = (1 + \\#\\{|e| \\ge |\\text{effect}|\\}) / (n + 1)$ over the ",
+             "$n$ cross-validation errors.}"),
+      "\\label{tab:bw-impact}", "\\end{table}")
+  }
+
+  writeLines(tab_totale("std"),   file.path(out_dir, "tab_totale_std.tex"))
+  writeLines(tab_totale("nostd"), file.path(out_dir, "tab_totale_nostd.tex"))
+  writeLines(tab_impatto(),       file.path(out_dir, "tab_impatto.tex"))
+
+  # --- Figure: tau*_t con IC 95% (a) e scomposizione (b) -------------------------------
+  col_tau <- "#2a78d6"; col_banda <- "#cde2fb"; col_cost <- "#eb6834"
+  ink <- "#3d3d3a"; muted <- "#8a8984"; grid <- "#e6e5e0"
+  figura <- function(v) {
+    x <- m[versione == v][order(mese)]
+    png(file.path(out_dir, sprintf("fig_bw_tau_%s.png", v)), width = 7, height = 6.2, units = "in",
+        res = 200, pointsize = 10)
+    par(mfrow = c(2, 1), mar = c(3, 4.2, 2.4, 1), mgp = c(2.6, 0.6, 0), tcl = -0.25,
+        col.axis = ink, col.lab = ink, fg = muted, las = 1)
+    tick <- seq(as.Date("2023-01-01"), as.Date("2025-10-01"), by = "3 months")
+    asse_x <- function() axis(1, at = tick, labels = format(tick, "%b %Y"), cex.axis = 0.8)
+    griglia <- function(yl) abline(h = pretty(yl), col = grid, lwd = 0.8)
+
+    spazio <- function(yl) c(yl[1], yl[2] + 0.3 * diff(yl))   # spazio per la legenda in alto
+    yl <- spazio(range(x$ic_inf, x$ic_sup, 0))
+    plot(x$mese, x$tau_star, type = "n", ylim = yl, xaxt = "n", xlab = "",
+         ylab = "pp per month", main = "", bty = "n")
+    griglia(yl)
+    polygon(c(x$mese, rev(x$mese)), c(x$ic_inf, rev(x$ic_sup)), col = col_banda, border = NA)
+    abline(h = 0, col = muted, lwd = 1)
+    lines(x$mese, x$tau_star, col = col_tau, lwd = 2)
+    points(x$mese, x$tau_star, col = col_tau, pch = 16, cex = 0.7)
+    asse_x()
+    title(main = "(a) Systematic effect with 95% interval",
+          adj = 0, font.main = 1, cex.main = 1, col.main = ink)
+    legend("topleft", c("systematic effect", "95% interval"), col = c(col_tau, col_banda),
+           lwd = c(2, 8), bty = "n", cex = 0.85, text.col = ink, horiz = TRUE)
+
+    yl <- spazio(range(x$parte_costante, x$parte_caricamenti, 0))
+    plot(x$mese, x$parte_caricamenti, type = "n", ylim = yl, xaxt = "n", xlab = "",
+         ylab = "pp per month", main = "", bty = "n")
+    griglia(yl)
+    abline(h = 0, col = muted, lwd = 1)
+    lines(x$mese, x$parte_costante, col = col_cost, lwd = 2, lty = 2)
+    lines(x$mese, x$parte_caricamenti, col = col_tau, lwd = 2)
+    points(x$mese, x$parte_caricamenti, col = col_tau, pch = 16, cex = 0.7)
+    asse_x()
+    title(main = "(b) Decomposition: constant part and loadings part",
+          adj = 0, font.main = 1, cex.main = 1, col.main = ink)
+    legend("topleft", c("constant part", "loadings part"), col = c(col_cost, col_tau),
+           lwd = 2, lty = c(2, 1), bty = "n", cex = 0.85, text.col = ink, horiz = TRUE)
+    invisible(dev.off())
+  }
+  figura("std")
+  figura("nostd")
+  cat("Scritti in", out_dir, ":", paste(list.files(out_dir), collapse = ", "), "\n")
+}
+
+# =====================================================================
 # 15_bai_ng.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
@@ -950,75 +1103,6 @@ passo_15_bai_ng <- function() {
 }
 
 # =====================================================================
-# 16_figure_bai_ng.R
-# Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
-#
-# Fase 3, step 3.3: figure di Bai e Ng. NON rifa' nessuna stima: legge solo
-# gli output di 15_bai_ng.R.
-#
-#   TOTAL, gennaio 2023 - dicembre 2025, una figura per versione (std, nostd):
-#   - theta_t = osservato - controfattuale, ristima (principale) e tall-wide;
-#   - nessun intervallo per i singoli mesi (varrebbe solo con rumore normale);
-#   - linea orizzontale all'effetto medio sui 36 mesi (ristima) e banda grigia
-#     per il suo IC al 95% (varianza di scelte_cv.md, sezione 7.2);
-#   - linea tratteggiata a zero.
-#   Stile delle figure del progetto (R base, 1600 px, res = 160, colori di
-#   08_cv_errori.R). Lo step 3.1 non ha figure: non c'e' uno stile di Bai e Wang.
-#
-# Input:  output/fase3_stime/bai_ng_mensile.csv, output/fase3_stime/bai_ng_sintesi.csv
-# Output: output/fase3_stime/figure/bai_ng_mensile_{std,nostd}.png
-# Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
-# =====================================================================
-passo_16_figure_bai_ng <- function() {
-  library(data.table)
-
-  in_dir  <- file.path(path_output, "fase3_stime")
-  fig_dir <- file.path(in_dir, "figure")
-  dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
-
-  mensile <- fread(file.path(in_dir, "bai_ng_mensile.csv"))[serie == "TOTAL"]
-  sintesi <- fread(file.path(in_dir, "bai_ng_sintesi.csv"))[serie == "TOTAL" & quantita == "effetto_medio_36_mesi"]
-  mensile[, mese := as.Date(mese)]
-
-  colori    <- c(ristima = "#1f5fa8", tw = "#c0392b")
-  etichette <- c(ristima = "re-estimated (main)", tw = "tall-wide")
-  titoli    <- c(std = "standardised", nostd = "non-standardised")
-
-  for (v in c("std", "nostd")) {
-    d  <- mensile[versione == v]
-    em <- sintesi[versione == v & metodo == "ristima"]
-    stopifnot(nrow(em) == 1,
-              nrow(d) == 72, all(d[, .N, by = metodo]$N == 36),
-              min(d$mese) == treatment_date, max(d$mese) == sample_end,
-              # l'effetto medio della sintesi e' la media dei theta_t del csv mensile
-              abs(d[metodo == "ristima", mean(theta)] - em$stima) < 1e-5)
-
-    png(file.path(fig_dir, paste0("bai_ng_mensile_", v, ".png")), width = 1600, height = 800, res = 160)
-    par(mar = c(4, 4, 3, 1))
-    yr <- range(c(d$theta, em$ic_inf, em$ic_sup, 0))
-    yr[2] <- yr[2] + 0.22 * diff(yr)                         # spazio per la legenda
-    plot(range(d$mese), yr, type = "n", xlab = "month",
-         ylab = "effect on monthly inflation (pp)",
-         main = paste0("TOTAL, ", titoli[v], ": Bai-Ng effect by month (actual - counterfactual)"))
-    rect(min(d$mese) - 15, em$ic_inf, max(d$mese) + 15, em$ic_sup, col = "grey85", border = NA)
-    abline(h = em$stima, col = colori["ristima"], lwd = 1)
-    abline(h = 0, lty = 2, col = "grey40")
-    # ristima con i punti; tall-wide tratteggiato sopra, perche' le due linee quasi coincidono
-    f <- d[metodo == "ristima"][order(mese)]
-    lines(f$mese, f$theta, type = "o", pch = 16, cex = 0.6, col = colori["ristima"], lwd = 1.5)
-    f <- d[metodo == "tw"][order(mese)]
-    lines(f$mese, f$theta, lty = 2, col = colori["tw"], lwd = 1.5)
-    legend("topleft", c(paste0("theta_t, ", etichette[c("ristima", "tw")]),
-                        sprintf("36-month average (re-estimated): %.3f", em$stima),
-                        sprintf("95%% CI of the average: [%.3f; %.3f]", em$ic_inf, em$ic_sup)),
-           col = c(colori, colori["ristima"], "grey85"), lwd = c(1.5, 1.5, 1, 8), lty = c(1, 2, 1, 1),
-           pch = c(16, NA, NA, NA), bty = "n", cex = 0.85, ncol = 2)
-    invisible(dev.off())
-    cat("Scritta", file.path(fig_dir, paste0("bai_ng_mensile_", v, ".png")), "\n")
-  }
-}
-
-# =====================================================================
 # 17_benchmark_ols.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
@@ -1069,7 +1153,7 @@ passo_17_benchmark_ols <- function() {
 
   # --- Dati, funzioni e ols_prev dello script 07 (senza il ciclo della CV) ----------
   # Tutto in un ambiente a parte, per non sovrascrivere out_dir, leggi, ecc.
-  script07 <- corpo_passo("03_cross_validation.R", "passo_07_cv_previsioni")
+  script07 <- corpo_passo("02_cross_validation.R", "passo_07_cv_previsioni")
   is_def <- function(x, nome) is.call(x) && identical(x[[1]], as.name("<-")) &&
     identical(x[[2]], as.name(nome))
   inizio_cv <- which(sapply(script07, is_def, nome = "cv_versione"))
@@ -1764,11 +1848,11 @@ passo_19_tre_numeri <- function() {
   # --- 7. CP111: percorso di FarmTreat (appendice, descrittivo) ------------------------------------------
   # Funzione e dati dallo script 18, eseguendone solo la parte che precede i
   # controlli (fino alla definizione di D_di), in un ambiente a parte.
-  script18 <- corpo_passo("04_stime.R", "passo_18_farmtreat")
+  script18 <- corpo_passo("03_stime.R", "passo_18_farmtreat")
   is_def <- function(x, nome) is.call(x) && identical(x[[1]], as.name("<-")) &&
     identical(x[[2]], as.name(nome))
   fine18 <- which(sapply(script18, is_def, nome = "D_di"))
-  if (length(fine18) != 1) ferma("Definizione di D_di non trovata nel passo 18 di 04_stime.R.")
+  if (length(fine18) != 1) ferma("Definizione di D_di non trovata nel passo 18 di 03_stime.R.")
   s18 <- new.env()
   for (x in script18[seq_len(fine18)]) eval(x, envir = s18)
 
@@ -1802,11 +1886,99 @@ passo_19_tre_numeri <- function() {
   cat("\nScritti tre_numeri_sintesi.csv, tre_numeri_cumulati.csv, controlli_19_tre_numeri.txt in", out_dir, "\n")
 }
 
+# =====================================================================
+# 20_persistenza.R
+# Gradino o rampa? Figura del paper (Results, "A step or a ramp?").
+#
+# Solo numeri gia' prodotti dai passi 14, 15, 17 e 18: nessuna stima nuova.
+# TOTAL, versione standardizzata, gennaio 2023 - dicembre 2025. Due pannelli:
+#   A. inflazione mensile croata osservata e controfattuali dei quattro metodi
+#      (FarmTreat k = 14, Bai e Ng con ristima, Bai e Wang pre, benchmark OLS);
+#   B. effetto cumulato sul livello dei prezzi (somma degli effetti mensili):
+#      FarmTreat con la banda al 95% dei 181 blocchi del pre; Bai e Ng (theta),
+#      Bai e Wang (tau*) e OLS solo descrittivi, senza bande.
+# Controllo: il cumulato di FarmTreat ricalcolato come somma degli effetti
+# coincide con quello salvato (se no, si ferma).
+#
+# Input:  output/fase3_stime/{farmtreat,bai_ng,bai_wang,benchmark_ols}_mensile.csv
+# Output: output/fase3_stime/figure/persistenza_TOTAL.png
+# =====================================================================
+passo_20_persistenza <- function() {
+  library(data.table)
+
+  out_dir <- file.path(path_output, "fase3_stime")
+  fig_dir <- file.path(out_dir, "figure")
+  dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
+  leggi_out <- function(f) fread(file.path(out_dir, f))
+
+  ft  <- leggi_out("farmtreat_mensile.csv")[serie == "TOTAL" & versione == "std"][order(h)]
+  bn  <- leggi_out("bai_ng_mensile.csv")[serie == "TOTAL" & versione == "std" & metodo == "ristima"][order(mese)]
+  bw  <- leggi_out("bai_wang_mensile.csv")[serie == "TOTAL" & versione == "std"][order(mese)]
+  ols <- leggi_out("benchmark_ols_mensile.csv")[serie == "TOTAL"][order(mese)]
+
+  mesi <- as.Date(ft$mese)
+  for (d in list(bn, bw, ols)) stopifnot(length(mesi) == 36, identical(as.Date(d$mese), mesi))
+  stopifnot(max(abs(ft$osservato - bn$osservato)) < 1e-6)
+  diff_cum <- max(abs(cumsum(ft$effetto) - ft$cumulato))
+  cat("Controllo: max |somma degli effetti - cumulato| di FarmTreat =", format(diff_cum, digits = 2), "\n")
+  if (diff_cum > 1e-4) stop("Cumulato di FarmTreat incoerente: nessuna figura.")
+
+  controfattuali <- list("FarmTreat" = ft$controfattuale, "Bai and Ng" = bn$controfattuale,
+                         "Bai and Wang" = bw$controfattuale_pre, "Benchmark OLS" = ols$previsione_ols)
+  effetti <- list("FarmTreat" = ft$effetto, "Bai and Ng" = bn$theta,
+                  "Bai and Wang" = bw$tau_star, "Benchmark OLS" = ols$effetto)
+  col <- c("FarmTreat" = "#2a78d6", "Bai and Ng" = "#eb6834", "Bai and Wang" = "#1baf7a",
+           "Benchmark OLS" = "#eda100")
+  lty <- c("FarmTreat" = 1, "Bai and Ng" = 2, "Bai and Wang" = 4, "Benchmark OLS" = 3)
+  ink <- "#0b0b0b"; ink2 <- "#52514e"; grid_col <- "#e4e3df"; surf <- "#fcfcfb"
+  anni <- as.Date(c("2023-01-01", "2024-01-01", "2025-01-01", "2026-01-01"))
+
+  pannello <- function(yl, titolo, ylab) {
+    plot(range(mesi), yl, type = "n", xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n")
+    rect(par("usr")[1], par("usr")[3], par("usr")[2], par("usr")[4], col = surf, border = NA)
+    abline(h = pretty(yl), col = grid_col, lwd = 0.8)
+    abline(h = 0, col = ink2, lwd = 0.8)
+    axis(1, at = anni, labels = format(anni, "%Y"), col = ink2, col.axis = ink2)
+    axis(2, las = 1, col = ink2, col.axis = ink2)
+    title(ylab = ylab, col.lab = ink2)
+    title(main = titolo, adj = 0, font.main = 1, cex.main = 1.05, col.main = ink)
+  }
+
+  png(file.path(fig_dir, "persistenza_TOTAL.png"), width = 13, height = 4.8, units = "in", res = 160)
+  par(mfrow = c(1, 2), mar = c(2.5, 4.5, 2.5, 1), mgp = c(3, 0.6, 0), tcl = -0.3)
+
+  # A. inflazione osservata e controfattuali
+  yl <- range(ft$osservato, unlist(controfattuali))
+  yl[2] <- yl[2] + 0.35 * diff(yl)                                  # spazio per la legenda
+  pannello(yl, "A. Monthly inflation: observed and counterfactuals", "percentage points per month")
+  lines(mesi, ft$osservato, col = ink, lwd = 2.2)
+  for (n in names(controfattuali)) lines(mesi, controfattuali[[n]], col = col[n], lwd = 1.6, lty = lty[n])
+  legend("topright", c("Croatia, observed", names(controfattuali)), col = c(ink, col), lwd = c(2.2, rep(1.6, 4)),
+         lty = c(1, lty), bty = "n", cex = 0.8, ncol = 2)
+
+  # B. effetto cumulato sul livello
+  cum <- lapply(effetti, cumsum)
+  yl <- range(ft$cum_banda_inf, ft$cum_banda_sup, unlist(cum), 0)
+  yl[2] <- yl[2] + 0.2 * diff(yl)
+  pannello(yl, "B. Cumulated effect on the price level", "percentage points")
+  polygon(c(mesi, rev(mesi)), c(ft$cum_banda_inf, rev(ft$cum_banda_sup)),
+          col = adjustcolor(col["FarmTreat"], alpha.f = 0.15), border = NA)
+  for (n in names(cum)) lines(mesi, cum[[n]], col = col[n], lwd = if (n == "FarmTreat") 2.2 else 1.6, lty = lty[n])
+  etichette <- vapply(names(cum), function(n) sprintf("%s: %.1f in Dec 2025%s", n, tail(cum[[n]], 1),
+                                                      if (n == "FarmTreat") "" else " (descriptive)"), "")
+  legend("topleft", c("FarmTreat, 95% band (blocks)", etichette),
+         col = c(adjustcolor(col["FarmTreat"], alpha.f = 0.15), col), lwd = c(8, 2.2, rep(1.6, 3)),
+         lty = c(1, lty), bty = "n", cex = 0.8)
+  invisible(dev.off())
+  cat("Scritta", file.path(fig_dir, "persistenza_TOTAL.png"), "\n")
+}
+
 # --- Esecuzione dei passi, in ordine --------------------------------------
 esegui_passo(passo_13_diagnostica_rho)
 esegui_passo(passo_14_bai_wang)
+esegui_passo(passo_14b_paper_bai_wang)
 esegui_passo(passo_15_bai_ng)
-esegui_passo(passo_16_figure_bai_ng)
 esegui_passo(passo_17_benchmark_ols)
 esegui_passo(passo_18_farmtreat)
 esegui_passo(passo_19_tre_numeri)
+esegui_passo(passo_20_persistenza)

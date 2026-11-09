@@ -1,11 +1,11 @@
 # =========================================================================
-# 06_placebo.R
+# 04_placebo.R
 # Fase 4 - Placebo nel tempo e nello spazio
 #
 # Ogni passo e' una funzione (passo_XX_...) con, sopra, la descrizione di cosa
 # fa, dei suoi input e dei suoi output. In fondo al file i passi vengono
 # eseguiti in ordine. Da lanciare dalla cartella principale della consegna,
-# dopo i file delle fasi precedenti:  Rscript 06_placebo.R
+# dopo i file delle fasi precedenti:  Rscript 04_placebo.R
 # I percorsi citati nelle descrizioni (R/fase.../NN_nome.R) sono i nomi
 # originali dei passi, ora funzioni di questo file.
 # =========================================================================
@@ -66,7 +66,7 @@ passo_21_placebo_tempo <- function() {
   # --- Funzioni degli script 14 e 18 (solo le definizioni) ---------------------------
   definizioni <- function(passo, nomi) {
     env <- new.env()
-    for (x in corpo_passo("04_stime.R", passo)) {
+    for (x in corpo_passo("03_stime.R", passo)) {
       if (is.call(x) && identical(x[[1]], as.name("<-")) && is.name(x[[2]]) &&
           as.character(x[[2]]) %in% nomi) eval(x, envir = env)
     }
@@ -315,7 +315,7 @@ passo_22_placebo_spazio <- function() {
 
   # --- farmtreat() da 18_farmtreat.R (solo la definizione) -------------------------------
   f18 <- new.env()
-  for (x in corpo_passo("04_stime.R", "passo_18_farmtreat")) {
+  for (x in corpo_passo("03_stime.R", "passo_18_farmtreat")) {
     if (is.call(x) && identical(x[[1]], as.name("<-")) && identical(x[[2]], as.name("farmtreat")))
       eval(x, envir = f18)
   }
