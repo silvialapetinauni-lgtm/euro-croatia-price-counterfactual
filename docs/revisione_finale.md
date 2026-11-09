@@ -36,7 +36,7 @@ Ambiente: R 4.5 (pacchetti `data.table`, `glmnet`, `sandwich`), Python 3 (`panda
 | Script | Esito | Differenze rispetto ai file committati |
 |---|---|---|
 | `03_trasforma_dati.R` | OK, 17/17 controlli | nessuna (tutti i file di `data/processed/` identici) |
-| `02_verifica_dati.R` | OK, 30/30 controlli | nessuna |
+| `02_verifica_dati.R` | OK, 30/30 controlli | nessuna (dal 9 novembre i controlli sono 29: vedi sezione 9) |
 | `06_diagnostiche_fattori.R` | OK | nessuna |
 | `04_confronto_livelli.R` | OK | la cartella di output `output/fase1_scelte_trasformazioni/livelli/` non era nel repository: aggiunta (vedi sezione 6) |
 | `05_cv_dummy_standardizzazione.R` | OK | nessuna |
@@ -113,7 +113,7 @@ tutte le tabelle della Fase 4 (zip).
   versione dei placebo** (la sottosezione breve di `results.tex` o la sezione completa di
   `fase4_placebo.tex`): oggi ci sono due testi sugli stessi numeri.
 - Figure già pronte ma commentate: correlazione canonica (`output/fase2_cv/figure/bai_ng_correlazione_canonica.png`,
-  serve la linea a 0,71) e percorso di Bai e Ng (`output/fase3_stime/figure/bai_ng_mensile_std.png`).
+  con la soglia 0,71 dal 9 novembre, sezione 9) e percorso di Bai e Ng (`output/fase3_stime/figure/bai_ng_mensile_std.png`).
 - La tabella delle misure croate (`docs/fase1_dati/misure_politica_croate.md`) è **vuota**: serve alla
   sezione sulle minacce all'identificazione.
 
@@ -243,3 +243,18 @@ Con questi quattro punti fatti, il progetto è realisticamente da 30 e lode.
    argomento della tempistica: memorandum Sez. 13).
 5. Abstract e introduzione per ultimi, con il risultato dei ristoranti in evidenza (senza chiamarlo test
    principale).
+
+## 9. Correzioni al codice (9 novembre 2026)
+
+Correzioni ai punti della sezione 3 e alla figura della sezione 4.2. Nessuna stima cambia: rilanciati 02,
+07 e 21, tutti i CSV e gli RDS di 07 e 21 sono identici a prima.
+
+| File | Cosa è cambiato |
+|---|---|
+| `R/config.R` | `placebo_dates` = gennaio 2017 (il placebo fatto, `scelte_cv.md` sezione 9) invece dei due placebo superati (gennaio 2018 e 2021) |
+| `R/fase4_robustezza/21_placebo_tempo.R` | la data finta si legge da `placebo_dates` invece di essere scritta a mano in quattro punti (stesso risultato) |
+| `R/fase1_dati/02_verifica_dati.R` | il controllo sul placebo verifica 144 mesi pre e 36 di post finto entro dicembre 2022; i controlli passano da 30 a 29 (`verifica_dati.csv`, `docs/fase1_dati/verifica_dati.md`) |
+| `R/fase2_cv/07_cv_previsioni.R` | figura della correlazione canonica con la soglia 0,71 della regola (`bai_ng_correlazione_canonica.png`); tempo di esecuzione corretto |
+| README di `R/fase1_dati/`, `R/fase2_cv/`, `R/fase3_stime/`, `R/fase4_robustezza/` | frasi superate ("Qui vanno...", "Va corretto", "bozza", tempi) aggiornate |
+
+Restano da fare solo le correzioni del testo su Overleaf (sezione 4), che non riguardano il codice.

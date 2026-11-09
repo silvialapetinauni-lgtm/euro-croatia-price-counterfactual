@@ -76,7 +76,9 @@ hr_g <- leggi("croazia", "hr_inflazione_grezza.rds")
 date <- as.Date(gr_g$time)
 stopifnot(identical(as.Date(gr_d$time), date), identical(as.Date(hr_g$time), date))
 
-o <- which(date == as.Date("2016-12-01"))           # ultimo mese del pre finto
+stopifnot(length(placebo_dates) == 1)               # data finta in R/config.R (gennaio 2017)
+o <- which(date == placebo_dates) - 1               # ultimo mese del pre finto (dicembre 2016)
+origine_finta <- date[o]
 e <- o + T1                                         # dicembre 2019
 pre  <- 1:o
 post <- (o + 1):e
@@ -105,11 +107,11 @@ for (b in 1:2) for (m in 1:12) {
 }
 
 prev_cv <- as.data.table(readRDS(file.path(path_output, "fase2_cv", "previsioni_cv.rds")))[
-  serie == "TOTAL" & versione == "std" & data_origine == as.Date("2016-12-01")]
+  serie == "TOTAL" & versione == "std" & data_origine == origine_finta]
 errori <- fread(file.path(path_output, "fase2_cv", "errori_cv.csv"))[
   serie == "TOTAL" & versione == "std" & h == 1 & usata == TRUE]
 diag_bn <- fread(file.path(path_output, "fase2_cv", "diagnostica_bai_ng.csv"))[
-  serie == "TOTAL" & versione == "std" & as.Date(data_origine) == as.Date("2016-12-01")]
+  serie == "TOTAL" & versione == "std" & as.Date(data_origine) == origine_finta]
 prev_di <- function(m, kk = NULL) {
   d <- prev_cv[metodo == m]
   if (!is.null(kk)) d <- d[k == kk]
@@ -156,7 +158,7 @@ mensile <- data.table(serie = "TOTAL", versione = "std", metodo = "FarmTreat", m
 
 # --- Impatto: errori della CV a h = 1 senza l'origine di dicembre 2016 --------------------------
 err_senza <- function(m, kk = NULL) {
-  d <- errori[metodo == m & as.Date(data_origine) != as.Date("2016-12-01")]
+  d <- errori[metodo == m & as.Date(data_origine) != origine_finta]
   if (!is.null(kk)) d <- d[k == kk]
   d$err_liv
 }

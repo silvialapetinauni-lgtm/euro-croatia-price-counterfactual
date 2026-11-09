@@ -1,7 +1,7 @@
 # Fase 3 — Stime principali
 
-Qui vanno gli script delle stime: Bai e Wang (PCA sui controlli, k con Bai e Ng),
-FarmTreat (fattori + lasso), benchmark a bassa dimensione, effetti cumulati sul livello.
+Script delle stime (Fase 3, chiusa): diagnostica della rotazione di Bai e Ng, Bai e Wang, Bai e Ng,
+benchmark a bassa dimensione, FarmTreat, tre numeri di sintesi, gradino o rampa.
 
 Input: `data/processed/` (controlli `*_destag_std` / `*_destag_nostd`,
 `hr_destag_2blocchi`, `benchmark_*_destag`, `hr_medie_stagionali_2blocchi` per tornare ai livelli).

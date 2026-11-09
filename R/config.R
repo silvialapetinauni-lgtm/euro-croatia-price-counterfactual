@@ -44,7 +44,8 @@ cv_k_max          <- 40   # PCR e FarmTreat ai gruppi: k = 1..cv_k_max (k si sce
                           # (120 mesi) restano circa 3 mesi per parametro della regressione croata.
 k_bai_wang        <- 2    # Bai e Wang e Bai e Ng alle divisioni: k fisso (Bai e Ng, IC_p2)
 
-# Placebo nel tempo: date del memorandum fino alla v2.16, usate solo nel controllo
-# di disponibilita' dei mesi di 02_verifica_dati.R. Il placebo fatto e' uno solo,
-# gennaio 2017 con 36 mesi di post (docs/scelte_cv.md, sezione 9; 21_placebo_tempo.R).
-placebo_dates <- as.Date(c("2018-01-01", "2021-01-01"))
+# Placebo nel tempo: uno solo, gennaio 2017, con cv_horizon = 36 mesi di post finto
+# (fino a dicembre 2019) e nessun dato dopo (docs/scelte_cv.md, sezione 9, decisa il
+# 7/11/2026). Lo usano 21_placebo_tempo.R e il controllo di 02_verifica_dati.R.
+# (Fino al memorandum v2.16 erano due placebo a 24 mesi, gennaio 2018 e gennaio 2021.)
+placebo_dates <- as.Date("2017-01-01")
