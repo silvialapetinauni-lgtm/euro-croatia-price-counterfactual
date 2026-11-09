@@ -320,7 +320,7 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>Cosa si fa:</b> FarmTreat (k = 14, std), stessi 14 paesi e stessi controlli del 4.2; CP111 del paese destagionalizzato con un set di medie del pre. Statistica: |impatto di gennaio 2023| / RMSE pre; posizione della Croazia tra 15. Regola in <code>scelte_cv.md</code>, sezione 11, scritta prima di stimarlo.</li>
 <li><b>Risultato:</b> <b>Croazia 1ª su 15</b> (10,7; p = 1/15, il minimo); secondo il Lussemburgo (8,4; impatto 2,1 punti).</li>
 <li><b>Da dichiarare nel paper:</b> la decisione di farlo è arrivata dopo aver visto i risultati di TOTAL, quella di usarlo (9 novembre) dopo aver visto il suo risultato. Quindi è un <b>controllo</b> del risultato sui ristoranti, non un test: il test resta quello della CV (t = 8,44).</li>
-<li><b>Dove:</b> <code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>; nota <code>docs/fase4/placebo_spazio_cp111.md</code>; LaTeX: “Step 2b” in <code>paper/sezioni/fase4_placebo/fase4_placebo_cp111.tex</code>, incluso da <code>fase4_placebo.tex</code>.</li>
+<li><b>Dove:</b> <code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>; nota <code>docs/fase4/placebo_spazio_cp111.md</code>; LaTeX: “Step 2b” dentro <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code>.</li>
 <li><b>Stato:</b> <span class="ok">FATTO</span></li>
 </ul>
 
@@ -339,7 +339,7 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>Gerarchia invariata:</b> TOTAL principale, CP111 secondaria, ma il risultato dei ristoranti va messo in evidenza in abstract, introduzione e conclusioni.</li>
 <li><b>Placebo nello spazio sull’impatto di CP111: usato</b> (decisione del 9 novembre 2026; vedi 4.2b). Croazia <b>1ª su 15</b>.</li>
 <li><b>Robustezza già fatta da segnalare:</b> l’effetto medio di Bai e Ng dipende dal pannello e da k (gruppi k = 3: 0,010; divisioni k = 2: 0,113; gruppi k = 14: 0,222).</li>
-<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (lo zip, doppione della cartella, è stato tolto nella revisione finale; si rifà con <code>zip -r</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4, con lo step 2b), <code>fase4_placebo_cp111.tex</code> (step 2b, CP111), figure.</li>
+<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (lo zip, doppione della cartella, è stato tolto nella revisione finale; si rifà con <code>zip -r</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4, con lo step 2b su CP111; file autonomo, compila su Overleaf sia nella radice sia con <code>\input{fase4_placebo/fase4_placebo}</code>), figure.</li>
 </ul>
 
 <h3>4.5 Limiti</h3>

@@ -4,7 +4,7 @@ Script: `R/fase4_robustezza/23_placebo_spazio_cp111.R`. Regola: `docs/scelte_cv.
 committata prima di stimarlo.
 
 **Stato: usato nel paper dal 9 novembre 2026** (decisione del gruppo), nella sezione dei placebo come "Step 2b"
-(`paper/sezioni/fase4_placebo/fase4_placebo_cp111.tex`), **come controllo del risultato su `CP111`, non come
+(`paper/sezioni/fase4_placebo/fase4_placebo.tex`), **come controllo del risultato su `CP111`, non come
 test**. Nel paper si dichiara che la decisione di farlo è arrivata dopo aver visto i risultati di `TOTAL` e
 quella di usarlo dopo aver visto il suo risultato. Non cambia il test sull'impatto di `CP111` (sezione 4 di
 `scelte_cv.md`).

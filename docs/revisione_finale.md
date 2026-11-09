@@ -181,7 +181,7 @@ paper va detto in una frase.
 
 **Aggiornamento del 9 novembre 2026: il gruppo ha deciso di usarlo** (sezione 10). Prima era "preparato, non
 usato" e la decisione di farlo è arrivata dopo i risultati di `TOTAL`. Consiglio di
-metterlo in appendice con la frase di trasparenza già scritta in `fase4_placebo_cp111.tex` (prima `fase4_placebo_cp111_opzionale.tex`): la
+metterlo in appendice con la frase di trasparenza già scritta (prima in `fase4_placebo_cp111_opzionale.tex`, ora nello Step 2b di `fase4_placebo.tex`): la
 regola è stata scritta prima di stimarlo, e il risultato (Croazia 1ª su 15, |impatto| / RMSE pre = 10,7
 contro 8,4 del Lussemburgo) rafforza l'unico risultato significativo. Il Lussemburgo (2,1 punti a gennaio
 2023 senza cambio di moneta) va citato: salti di gennaio nei ristoranti esistono anche senza euro, ma non di
@@ -269,7 +269,11 @@ ristoranti, non come test** (il test sull'impatto di `CP111` resta quello della 
 |---|---|
 | `docs/scelte_cv.md`, sezione 11 | stato "usato" con la dichiarazione: regola scritta prima di stimarlo; deciso di farlo dopo i risultati di `TOTAL`; deciso di usarlo dopo aver visto il suo risultato |
 | `R/fase4_robustezza/23_placebo_spazio_cp111.R` | intestazione e file di controllo: "usato come controllo" invece di "preparato, non usato" (risultati identici) |
-| `paper/sezioni/fase4_placebo/` | `fase4_placebo_cp111_opzionale.tex` → `fase4_placebo_cp111.tex`, "Step 2b" incluso da `fase4_placebo.tex` dopo lo Step 2, con la frase di trasparenza; Step 4 (lettura) aggiornato sui ristoranti |
+| `paper/sezioni/fase4_placebo/` | il contenuto di `fase4_placebo_cp111_opzionale.tex` diventa lo "Step 2b" dentro `fase4_placebo.tex`, dopo lo Step 2, con la frase di trasparenza; Step 4 (lettura) aggiornato sui ristoranti |
 | README della Fase 4, `docs/fase4/placebo_spazio_cp111.md`, memorandum v2.18, scaletta (nuovo step 4.2b) | stato aggiornato |
 
-Su Overleaf: caricare `fase4_placebo_cp111.tex` e `fig_placebo_spazio_cp111.png` insieme a `fase4_placebo.tex`.
+Su Overleaf (corretto il 9 novembre, perché non compilava): `fase4_placebo.tex` è autonomo (niente `\input`
+interni) e cerca le figure sia nella cartella del documento principale sia in `fase4_placebo/`; se una figura
+manca stampa un riquadro invece di dare errore. Basta caricare lo zip della cartella e scrivere
+`\input{fase4_placebo/fase4_placebo}` nel documento principale (oppure mettere `.tex` e PNG nella radice e
+scrivere `\input{fase4_placebo}`). Provato in tutti e due i modi e con `main.tex` della cartella.

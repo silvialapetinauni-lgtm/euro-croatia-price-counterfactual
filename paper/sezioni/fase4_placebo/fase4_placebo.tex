@@ -2,9 +2,18 @@
 % Phase 4: placebo tests and robustness
 % Numbers from output/fase4_robustezza/ (R/fase4_robustezza/21, 22 and 23) and,
 % for the robustness table, output/fase3_stime/. Rules written before the
-% estimates: docs/scelte_cv.md, sections 9, 10 and 11 (Step 2b, CP111: see the
-% disclosure in fase4_placebo_cp111.tex, included after Step 2).
+% estimates: docs/scelte_cv.md, sections 9, 10 and 11 (Step 2b, CP111).
+% Self-contained: no \input. Figures are looked for in the folder of the main
+% document and in fase4_placebo/ (Overleaf: upload the zip, then
+% \input{fase4_placebo/fase4_placebo} from the main document); if a figure is
+% missing, a box is printed instead of an error.
 % Packages: amsmath, booktabs, float, graphicx.
+
+% Figure helper: works whether the PNG is next to the main document or in fase4_placebo/.
+\providecommand{\placebofig}[2]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+    \IfFileExists{fase4_placebo/#2}{\includegraphics[width=#1]{fase4_placebo/#2}}{%
+      \fbox{\parbox{0.8\linewidth}{\centering\small Figure not found: \texttt{\detokenize{#2}}}}}}}
 % Figures (same folder): fig_placebo_tempo.png, fig_placebo_spazio.png,
 % fig_placebo_spazio_cp111.png.
 % =====================================================================
@@ -71,7 +80,7 @@ quantity for the true changeover (January 2023 -- December 2025).}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{fig_placebo_tempo.png}
+\placebofig{0.85\linewidth}{fig_placebo_tempo.png}
 \caption{FarmTreat, cumulated effect on the price level by month after the (placebo) changeover, with 95\%
 bands from the pre-treatment blocks.}
 \label{fig:placebo-time}
@@ -130,7 +139,7 @@ The cumulated gap is descriptive.}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_placebo_spazio.png}
+\placebofig{\linewidth}{fig_placebo_spazio.png}
 \caption{Placebo in space. (A) Cumulated gap on the price level for Croatia and the 14 placebo countries.
 (B) Ratio of post- to pre-treatment RMSE.}
 \label{fig:placebo-space}
@@ -143,7 +152,63 @@ Croatia. One limitation: large countries transmit their own shocks to the other 
 track them better and their placebo gaps tend to be smaller; correcting for this would only move Croatia
 further down the ranking.
 
-\input{fase4_placebo_cp111}
+% ---------------------------------------------------------------------
+% Step 2b (docs/scelte_cv.md, section 11): used in the paper since 9 November
+% 2026 as a check of the CP111 result, not as a test. The decision to run it
+% came after the results for TOTAL, the decision to use it after its own
+% result: keep the disclosure sentence below.
+\subsection{Step 2b: placebo in space for restaurants and cafés}\label{sec:placebo-cp111}
+
+The pre-registered plan listed this exercise as optional. We decided to run it after seeing the results for
+the overall index, and to report it after seeing its own result; its rule, including the statistic and
+how to read it, was written down before it was estimated. We therefore read it as a check of the impact on
+restaurant prices, not as an additional test. The design is that of Step~2, applied to restaurants and cafés
+(\texttt{CP111}): the same 14 countries, the same controls and FarmTreat with $k = 14$. Since for
+\texttt{CP111} the result of interest is the impact in January 2023, the statistic is the absolute impact
+divided by the pre-treatment RMSE of the residuals; restaurant prices are much more volatile in some
+countries than in others.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rlrrr}
+\toprule
+Rank & Country & Impact, Jan.\ 2023 & RMSE pre & $|$Impact$|$ / RMSE pre \\
+\midrule
+\textbf{1} & \textbf{Croatia} & \textbf{2.82} & \textbf{0.264} & \textbf{10.70} \\
+2 & Luxembourg & 2.12 & 0.251 & 8.44 \\
+3 & Spain & 0.31 & 0.082 & 3.82 \\
+4 & Sweden & 0.88 & 0.235 & 3.76 \\
+5 & Belgium & 0.38 & 0.133 & 2.88 \\
+6 & Greece & 0.88 & 0.354 & 2.48 \\
+7 & Portugal & 0.37 & 0.161 & 2.28 \\
+8 & Denmark & 0.45 & 0.203 & 2.21 \\
+9 & Ireland & $-0.58$ & 0.263 & 2.19 \\
+10 & Netherlands & $-0.33$ & 0.163 & 2.05 \\
+11 & Germany & 0.25 & 0.127 & 1.97 \\
+12 & Austria & 0.28 & 0.195 & 1.45 \\
+13 & France & 0.18 & 0.147 & 1.23 \\
+14 & Italy & $-0.09$ & 0.081 & 1.07 \\
+15 & Finland & 0.01 & 0.306 & 0.03 \\
+\bottomrule
+\end{tabular}
+\caption{Placebo in space, restaurants and cafés, impact in January 2023 (percentage points of the
+price level). For Croatia the pre-treatment RMSE excludes January 2017 (VAT change).}
+\label{tab:placebo-cp111}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\placebofig{\linewidth}{fig_placebo_spazio_cp111.png}
+\caption{Placebo in space, restaurants and cafés. (A) Impact in January 2023. (B) Impact divided by
+the pre-treatment RMSE.}
+\label{fig:placebo-cp111}
+\end{figure}
+
+Croatia ranks first of 15 ($p = 1/15 \approx 0.067$, the minimum attainable value): no country that did not
+change currency shows a comparable jump in restaurant prices in January 2023, the closest being Luxembourg
+(2.1 points).
+
 
 % ---------------------------------------------------------------------
 \subsection{Step 3: robustness}\label{sec:placebo-robustness}
