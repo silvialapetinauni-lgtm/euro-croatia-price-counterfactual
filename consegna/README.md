@@ -1,84 +1,84 @@
-# L'euro in Croazia e i prezzi al consumo: codice
+# L'euro in Croazia e i prezzi al consumo — codice di replica
 
 Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, Università di Bologna).
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Questa cartella contiene **tutto il codice dell'analisi**, dal download dei dati Eurostat ai placebo.
-Un solo comando rifà tutto nell'ordine giusto.
+Questa cartella basta per rifare tutta l'analisi del paper, partendo dal download dei dati Eurostat.
+Tutto il codice è in **R**.
 
 ## Come si esegue
 
-Dalla cartella `consegna/`:
+Dalla cartella che contiene questo file:
 
 ```
 Rscript esegui_tutto.R
 ```
 
-Lo script lancia uno dopo l'altro i 25 passi elencati sotto, ognuno in un processo separato. Se uno
-script si ferma (per esempio perché un controllo interno non è superato), si ferma tutto e viene detto
-quale; il registro completo è in `output/log_esegui_tutto.txt`. Tempo: circa 10 minuti, più il download.
+In circa 10 minuti, più il download, vengono eseguiti in ordine i quattro file delle fasi. Se un passo si
+ferma, si ferma tutto e viene detto dove; il registro completo è in `output/log_esegui_tutto.txt`. I file
+si possono anche lanciare uno per volta, nell'ordine: `Rscript 01_dati.R`, poi `02_cross_validation.R`,
+`03_stime.R`, `04_placebo.R`.
 
-**Requisiti**
-- R (≥ 4.1) con i pacchetti `hicp`, `data.table`, `glmnet`, `dplyr`, `tidyr`, `readr`, `lubridate`,
-  `ggplot2`, `R.utils`, `sandwich`: li installa il primo passo (`R/00_setup.R`).
-- Python 3 con `pandas`, `numpy`, `matplotlib`, `pyreadr`
-  (`pip install pandas numpy matplotlib pyreadr`).
-- Connessione a internet per il download da Eurostat (solo il passo 2).
+**Requisiti:** R ≥ 4.1 e una connessione a internet. I pacchetti (`data.table`, `glmnet`, `R.utils`,
+`hicp`) li installa `00_setup.R` da CRAN se mancano. Risultati verificati con R 4.3.3, data.table
+1.14.10, glmnet 4.1-8.
 
-**Il download.** I dati sono quelli di Eurostat `prc_hicp_minr` (HICP, ECOICOP v2, base 2025 = 100) e
-`prc_hicp_iw` (pesi), scaricati con il pacchetto `hicp`. Se `data/raw/hicp_minr_I25.rds` esiste già,
-lo script 01 lo riusa e non riscarica. Eurostat rivede le serie: con un nuovo download i numeri possono
-differire leggermente da quelli del paper, che usa il download di ottobre 2026.
+## I file
 
-## I passi, in ordine
-
-| # | Script | Cosa fa |
-|---|---|---|
-| 1 | `R/00_setup.R` | installa e carica i pacchetti; crea le cartelle |
-| | **Fase 1 — Dati** | |
-| 2 | `R/fase1_dati/01_download_hicp.R` | scarica indici HICP e pesi (UE27, Norvegia, Islanda, Svizzera); conta N, n0, T0 per livello ECOICOP |
-| 3 | `R/fase1_dati/03_trasforma_dati.R` | variazioni log mensili ×100; stagionalità croata tolta con due blocchi di medie (2005–2012, 2013–2022, solo sul pre); controlli destagionalizzati, standardizzati e no; pannelli dei gruppi (1.113 serie) e delle divisioni (325) |
-| 4 | `R/fase1_dati/02_verifica_dati.R` | controlli dei dati e rumore delle serie croate |
-| 5 | `R/fase1_dati/06_diagnostiche_fattori.R` | forza dei fattori, correlazione dei residui, stabilità dei caricamenti, cambio di regime |
-| | **Fase 1 — Verifiche che hanno deciso le trasformazioni** | |
-| 6 | `R/fase1_scelte_trasformazioni/04_confronto_livelli.R` | controlli ai gruppi o alle divisioni ECOICOP |
-| 7 | `R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.R` | CV su dummy croate e standardizzazione |
-| 8 | `python/fase1_scelte_trasformazioni/verifiche_standardizzazione.py` | grafici sulla standardizzazione |
-| 9 | `python/fase1_scelte_trasformazioni/verifiche_stagionalita_dummy.py` | test di Canova-Hansen, ricerca di shock, dummy |
-| | **Fase 2 — Cross-validation rolling sul pre (61 origini, orizzonte 36 mesi)** | |
-| 10 | `R/fase2_cv/07_cv_previsioni.R` | previsioni di benchmark OLS, Bai e Wang, PCR e FarmTreat (k = 1..40), Bai e Ng; versione standardizzata e no |
-| 11 | `R/fase2_cv/08_cv_errori.R` | errori sul livello dei prezzi e RMSE a h = 1, 12, 36 |
-| 12 | `R/fase2_cv/10_scelta_k.R` | scelta di k per PCR e FarmTreat (minimo dell'RMSE di `TOTAL` a h = 12) |
-| 13 | `R/fase2_cv/09_tabella_cv.R` | tabelle della CV |
-| 14 | `R/fase2_cv/11_lasso_mde.R` | serie scelte dal lasso ed effetto minimo rilevabile |
-| 15 | `R/fase2_cv/12_stagionalita_cp111.R` | CV di `CP111` con tre stagionalità (appendice) |
-| | **Fase 3 — Stime (pre gen 2005 – dic 2022, post gen 2023 – dic 2025)** | |
-| 16 | `R/fase3_stime/13_diagnostica_rho.R` | rotazione di Bai e Ng (ρ₁, ρ₂), prima di ogni stima sulla Croazia |
-| 17 | `R/fase3_stime/14_bai_wang.R` | Bai e Wang (2026): effetto sistematico mese per mese con intervalli HAC, effetto medio, test |
-| 18 | `R/fase3_stime/15_bai_ng.R` | Bai e Ng (2021): tall-wide con ristima, effetto medio con intervallo |
-| 19 | `R/fase3_stime/16_figure_bai_ng.R` | figure di Bai e Ng |
-| 20 | `R/fase3_stime/17_benchmark_ols.R` | benchmark OLS a bassa dimensione |
-| 21 | `R/fase3_stime/18_farmtreat.R` | FarmTreat (fattori + lasso): percorso mensile, impatto, cumulato con inferenza a blocchi |
-| 22 | `R/fase3_stime/19_tre_numeri.R` | i tre numeri di sintesi (impatto, cumulato a dicembre 2023 e 2025) |
-| 23 | `python/fase3_stime/20_persistenza.py` | gradino o rampa: confronto dei quattro metodi |
-| | **Fase 4 — Placebo** | |
-| 24 | `R/fase4_robustezza/21_placebo_tempo.R` | placebo nel tempo (data finta gennaio 2017) |
-| 25 | `R/fase4_robustezza/22_placebo_spazio.R` | placebo nello spazio (14 paesi come finti trattati) |
-
-`R/config.R` contiene i parametri comuni (date, paesi, k, schema della CV); `R/utils.R` alcune funzioni
-di supporto.
-
-## Dove sono i risultati
-
-| Cartella | Contenuto |
+| File | Cosa fa |
 |---|---|
-| `data/raw/` | dati scaricati da Eurostat |
-| `data/processed/` | serie trasformate, pronte per la CV e le stime |
-| `output/fase1_dati/`, `output/fase1_scelte_trasformazioni/` | controlli dei dati, diagnostiche, figure |
-| `output/fase2_cv/` | previsioni, errori, RMSE, scelta di k, tabelle (`tabelle/`), figure |
-| `output/fase3_stime/` | stime di ogni metodo (csv), figure (`figure/`) |
-| `output/fase4_robustezza/` | placebo (csv), figure (`figure/`) |
+| `esegui_tutto.R` | lancia in ordine i quattro file qui sotto |
+| `00_setup.R` | pacchetti, parametri comuni (date, paesi, numero di fattori, schema della CV), funzioni di supporto; lo leggono tutti gli altri file |
+| `01_dati.R` | **Dati.** Download da Eurostat degli indici HICP (ECOICOP v2, 2025 = 100) e dei pesi; variazioni log mensili; stagionalità croata tolta con due blocchi di medie del solo pre-trattamento; pannelli di controllo (25 paesi UE, 1.113 serie ai gruppi e 325 alle divisioni), destagionalizzati, standardizzati e no |
+| `02_cross_validation.R` | **Cross-validation.** 61 finte adozioni dell'euro nel pre-trattamento (2014–2019, orizzonte 36 mesi): previsioni di benchmark OLS, PCR, FarmTreat, Bai e Wang, Bai e Ng; errori sul livello dei prezzi; scelta del numero di fattori (k = 14); tabelle; effetto minimo rilevabile |
+| `03_stime.R` | **Stime.** Condizione di rotazione di Bai e Ng; Bai e Wang (con tabelle e figure del paper); Bai e Ng; benchmark OLS; FarmTreat; i tre numeri di sintesi; figura "gradino o rampa" |
+| `04_placebo.R` | **Placebo.** Nel tempo (finto euro a gennaio 2017) e nello spazio (14 paesi UE come finti trattati) |
 
-Ogni script di stima controlla prima i propri calcoli (per esempio, che con una data finta ritrovi
-esattamente le previsioni della CV) e salva l'esito in un file `controlli_*.txt` nella sua cartella di
-output; se un controllo non è superato, si ferma.
+Dentro ogni file i passi sono funzioni (`passo_07_cv_previsioni`, `passo_18_farmtreat`, …), ognuna
+preceduta da un commento con cosa fa, cosa legge e cosa scrive; in fondo al file i passi vengono eseguiti
+in ordine. I commenti citano a volte documenti interni del gruppo (memorandum, `scelte_cv.md`) e i nomi
+originali degli script: non servono per eseguire il codice.
+
+## Il download e la revisione dei dati
+
+Dati Eurostat `prc_hicp_minr` (indici) e `prc_hicp_iw` (pesi), scaricati con il pacchetto R `hicp` per i
+27 paesi UE più Norvegia, Islanda e Svizzera. Se `data/raw/hicp_minr_I25.rds` esiste già, il download non
+si ripete; per riscaricare basta cancellarlo. **Eurostat rivede le serie:** il paper usa il download di
+ottobre 2026; un download successivo può dare numeri leggermente diversi.
+
+## Controlli interni
+
+I passi di stima controllano i propri calcoli prima di stimare. Per esempio verificano che, con una fine
+del pre-trattamento finta a dicembre 2019, le stime ritrovino esattamente le previsioni della
+cross-validation, o che sostituendo i dati croati dopo il 2022 con numeri casuali il controfattuale non
+cambi. Gli esiti sono nei file `output/<fase>/controlli_*.txt`; se un controllo non è superato, il passo
+si ferma.
+
+## Dove sono i risultati del paper
+
+| Nel paper | File |
+|---|---|
+| Impatto a gennaio 2023, `TOTAL` e `CP111` (tabella) | `output/fase3_stime/tre_numeri_sintesi.csv` |
+| Effetto medio sui 36 mesi, Bai e Wang e Bai e Ng | idem |
+| Effetto cumulato di FarmTreat a dicembre 2023 e 2025 (tabella) | idem |
+| Figura "A step or a ramp?" | `output/fase3_stime/figure/persistenza_TOTAL.png` |
+| Sezione Bai e Wang: tabelle e figure | `output/fase3_stime/paper_bai_wang/` (`tab_*.tex`, `fig_bw_tau_*.png`) |
+| Robustezze (k = 1, sola costante, versione non standardizzata, Bai e Ng ai gruppi) | `output/fase3_stime/*_sintesi.csv` |
+| Cross-validation: RMSE, scelta di k, effetto minimo rilevabile | `output/fase2_cv/` (`rmse_cv.csv`, `scelta_k.csv`, `tabelle/`) |
+| Placebo nel tempo (tabella e figura) | `output/fase4_robustezza/placebo_tempo_sintesi.csv`, `figure/placebo_tempo.png` |
+| Placebo nello spazio (figura) | `output/fase4_robustezza/placebo_spazio_sintesi.csv`, `figure/placebo_spazio.png` |
+
+### Numeri principali da ritrovare (`TOTAL`, versione standardizzata, dati di ottobre 2026)
+
+| Risultato | Valore |
+|---|---|
+| Fattori scelti dalla cross-validation per FarmTreat | k = 14 |
+| Condizione di rotazione di Bai e Ng | ρ₁ = 0,999; ρ₂ = 0,998 |
+| Impatto a gennaio 2023, FarmTreat | 0,41 punti (t = 1,73, p empirico = 0,113) |
+| Impatto a gennaio 2023 su `CP111` (ristoranti e bar), FarmTreat | 2,82 punti (t = 8,44, p = 0,016) |
+| Effetto medio mensile, Bai e Wang | 0,113 (IC al 95% −0,009 – 0,236) |
+| Effetto medio mensile, Bai e Ng | 0,113 (IC al 95% 0,021 – 0,205) |
+| Effetto cumulato, FarmTreat, dicembre 2023 | 2,17 punti (banda al 95% 0,10 – 3,84) |
+| Effetto cumulato, FarmTreat, dicembre 2025 | 7,95 punti (banda al 95% 5,72 – 9,38) |
+| Placebo nel tempo, impatto con FarmTreat | −0,43 (p = 0,098) |
+| Placebo nello spazio: posizione della Croazia | 11ª su 15 (p = 0,733) |
