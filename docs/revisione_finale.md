@@ -7,7 +7,7 @@ Nessuna stima e nessuna scelta di `docs/scelte_cv.md` è stata cambiata.
 ## 1. In breve
 
 - **Riproducibilità: superata.** Tutti gli script (02–06, 04–05, 07–23, `20_persistenza.py`,
-  `genera_fase3_bai_wang.R`) rilanciati da zero sui dati di `data/raw/`, in ordine: nessun errore, tutti
+  `genera_tabelle_paper_bai_wang.R`) rilanciati da zero sui dati di `data/raw/`, in ordine: nessun errore, tutti
   i controlli interni superati, **tutti i CSV e gli RDS identici a quelli committati** (cambiano solo le date
   di esecuzione nei file `controlli_*.txt` e qualche PNG per il rendering dei font). Dettagli nella sezione 2.
 - **Dati: nessun problema.** 252 mesi, 1.113 gruppi e 325 divisioni senza mancanti, 49 serie scartate
@@ -45,7 +45,7 @@ Ambiente: R 4.5 (pacchetti `data.table`, `glmnet`, `sandwich`), Python 3 (`panda
 | `13`–`19` | OK, tutti i controlli superati | nessuna |
 | `20_persistenza.py` | OK | nessuna |
 | `21`–`23` | OK, tutti i controlli superati | nessuna |
-| `genera_fase3_bai_wang.R` | OK | nessuna |
+| `genera_tabelle_paper_bai_wang.R` | OK | nessuna |
 
 Le uniche differenze nei file di testo sono la data di esecuzione, il formato di stampa della versione
 più recente di `data.table` (righe `Key:` e tipi delle colonne) e alcune differenze di calcolo dell'ordine
@@ -101,15 +101,15 @@ tutte le tabelle della Fase 4 (zip).
 | 9 | Fase 3.2, Caveats | "a robustness check without these months **is planned in Phase 4**" | non è stato fatto (Fase 4 ridotta, 7 novembre: nessuna robustezza nuova): togliere o scrivere "not estimated" |
 | 10 | Fase 3.2, Reading | "The shape is a ramp rather than a step" come conclusione | dopo i placebo la conclusione è "nessuna prova solida di un aumento persistente dovuto all'euro" (`results.tex`, `fase4_placebo.tex`): allineare |
 | 11 | Fase 3.3 e 3.4 | Sottosezioni "Reading" ancora in rosso; in 3.1 manca del tutto | scriverle con la lettura dei placebo (sezione 5.1 di questo documento) |
-| 12 | Fase 3.4 (OLS) | "Tests on the effects ... are in Step 3.5", ma nell'Overleaf non c'è lo step 3.5 | inserire `paper/sezioni/results.tex` |
+| 12 | Fase 3.4 (OLS) | "Tests on the effects ... are in Step 3.5", ma nell'Overleaf non c'è lo step 3.5 | inserire `paper/sezioni/results/results.tex` |
 
 ### 4.2 Cose che mancano nell'Overleaf (ma sono nel repository)
 
 - **Il risultato più forte del progetto non c'è:** l'impatto di `CP111` con FarmTreat (**2,82 punti, t = 8,44,
   p = 1/61**, più grande di tutti i 60 errori della CV). Nell'Overleaf compaiono solo le robustezze (Bai e
-  Wang 1,90, OLS 2,44). È in `paper/sezioni/results.tex`, Tabella `tab:res-impact`.
+  Wang 1,90, OLS 2,44). È in `paper/sezioni/results/results.tex`, Tabella `tab:res-impact`.
 - Step 3.5 (test all'impatto e tre numeri), 3.6 (gradino o rampa, figura `fig_persistenza.png`) e Fase 4
-  (placebo e robustezze): `paper/sezioni/results.tex` e `paper/sezioni/fase4_placebo/`. **Scegliere una sola
+  (placebo e robustezze): `paper/sezioni/results/results.tex` e `paper/sezioni/fase4_placebo/`. **Scegliere una sola
   versione dei placebo** (la sottosezione breve di `results.tex` o la sezione completa di
   `fase4_placebo.tex`): oggi ci sono due testi sugli stessi numeri.
 - Figure già pronte ma commentate: correlazione canonica (`output/fase2_cv/figure/bai_ng_correlazione_canonica.png`,
@@ -270,7 +270,7 @@ ristoranti, non come test** (il test sull'impatto di `CP111` resta quello della 
 | `docs/scelte_cv.md`, sezione 11 | stato "usato" con la dichiarazione: regola scritta prima di stimarlo; deciso di farlo dopo i risultati di `TOTAL`; deciso di usarlo dopo aver visto il suo risultato |
 | `R/fase4_robustezza/23_placebo_spazio_cp111.R` | intestazione e file di controllo: "usato come controllo" invece di "preparato, non usato" (risultati identici) |
 | `paper/sezioni/fase4_placebo/` | il contenuto di `fase4_placebo_cp111_opzionale.tex` diventa lo "Step 2b" dentro `fase4_placebo.tex`, dopo lo Step 2, con la frase di trasparenza; Step 4 (lettura) aggiornato sui ristoranti |
-| README della Fase 4, `docs/fase4/placebo_spazio_cp111.md`, memorandum v2.18, scaletta (nuovo step 4.2b) | stato aggiornato |
+| README della Fase 4, `docs/fase4_robustezza/placebo_spazio_cp111.md`, memorandum v2.18, scaletta (nuovo step 4.2b) | stato aggiornato |
 
 Su Overleaf (corretto il 9 novembre, perché non compilava): `fase4_placebo.tex` è autonomo (niente `\input`
 interni) e cerca le figure sia nella cartella del documento principale sia in `fase4_placebo/`; se una figura

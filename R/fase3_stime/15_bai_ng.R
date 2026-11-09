@@ -5,7 +5,7 @@
 # Fase 3, step 3.3: imputazione fattoriale di Bai e Ng (2021), algoritmo
 # tall-wide alle divisioni, k = 2 (memorandum v2.15, Sez. 9.4, 9.5, 9.9;
 # scelte in docs/scelte_cv.md, sezioni 1, 2 e 7; regola rho_2 >= 0,71
-# superata nello step 3.0, docs/fase3/diagnostica_rho.md).
+# superata nello step 3.0, docs/fase3_stime/diagnostica_rho.md).
 #
 #   Pannello: controlli delle divisioni (325 serie, file destag) + serie croata.
 #   Blocco tall: solo i controlli, gen 2005 - dic 2025 (252 mesi).

@@ -305,7 +305,7 @@ Notazione: b(d) = (a(d), λ(d)')' per d = 0 (pre) e 1 (post), c_t = (1, f_t')', 
 ## 7. Bai e Ng nella Fase 3: versione principale e varianza dell'effetto medio (6 novembre 2026)
 
 **Stato: approvata con il merge della PR #28, prima di qualsiasi stima di Bai e Ng sulla Croazia.** Le scelte delle sezioni 1–6 non cambiano. Presupposto: ρ₂ = 0,998 ≥ 0,71 (`TOTAL`, std;
-`docs/fase3/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
+`docs/fase3_stime/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
 Sez. 9.4, 9.5, 9.9; scaletta 3.3; Bai e Ng (2021), Sez. 3.1, 4.1 e 5.2. Nelle formule: T₀ = 216 mesi pre,
 T₁ = 36 mesi post, T = 252. La formula del punto 2 è quella del memorandum (Sez. 9.4), ricontrollata sul
 paper (Sez. 5.2) il 6 novembre 2026: è corretta.

@@ -110,7 +110,7 @@ stimate nella Fase 3 (memorandum, Sezione "Placebo e robustezza").
 | tabella delle misure di politica croate (si compila nella Fase 5) | [`docs/fase1_dati/misure_politica_croate.md`](docs/fase1_dati/misure_politica_croate.md) |
 | cosa è stato fatto nelle sessioni | [`docs/sessioni/`](docs/sessioni/) |
 | scelte fissate prima delle stime (pre-registrazione) | [`docs/scelte_cv.md`](docs/scelte_cv.md) |
-| note e controlli di ogni stima | [`docs/fase2_cv/`](docs/fase2_cv/), [`docs/fase3/`](docs/fase3/), [`docs/fase4/`](docs/fase4/) |
+| note e controlli di ogni stima | [`docs/fase2_cv/`](docs/fase2_cv/), [`docs/fase3_stime/`](docs/fase3_stime/), [`docs/fase4_robustezza/`](docs/fase4_robustezza/) |
 | revisione finale: riproducibilità, coerenza con Overleaf, cosa manca | [`docs/revisione_finale.md`](docs/revisione_finale.md) |
 | le sezioni del paper già scritte in LaTeX (Bai e Wang, Results, placebo) | [`paper/sezioni/`](paper/sezioni/) |
 
@@ -151,10 +151,10 @@ cosa fa ciascun file.
 │   ├── memorandum/                    # memorandum (PDF + LaTeX) e scaletta (PDF + HTML)
 │   ├── scelte_cv.md                   # scelte fissate prima delle stime, con data
 │   ├── revisione_finale.md            # revisione finale del 7 novembre 2026
-│   ├── fase1_dati/ ... fase4/         # note e controlli di ogni fase
+│   ├── fase1_dati/ ... fase4_robustezza/  # note e controlli di ogni fase (stessi nomi di R/ e output/)
 │   └── sessioni/                      # resoconti delle sessioni di lavoro
 ├── output/                            # tabelle, CSV e figure: una sottocartella per fase
-└── paper/sezioni/                     # sezioni del paper in LaTeX (inglese) con le loro figure
+└── paper/sezioni/                     # sezioni del paper in LaTeX (inglese): una cartella per sezione, .tex + figure
 ```
 
 Convenzioni: tutti gli script si lanciano dalla cartella principale del repository; gli script
