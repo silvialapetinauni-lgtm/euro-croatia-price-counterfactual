@@ -1,10 +1,12 @@
 % =====================================================================
 % Phase 4: placebo tests and robustness
-% Numbers from output/fase4_robustezza/ (R/fase4_robustezza/21 and 22) and,
+% Numbers from output/fase4_robustezza/ (R/fase4_robustezza/21, 22 and 23) and,
 % for the robustness table, output/fase3_stime/. Rules written before the
-% estimates: docs/scelte_cv.md, sections 9 and 10.
+% estimates: docs/scelte_cv.md, sections 9, 10 and 11 (Step 2b, CP111: see the
+% disclosure in fase4_placebo_cp111.tex, included after Step 2).
 % Packages: amsmath, booktabs, float, graphicx.
-% Figures (same folder): fig_placebo_tempo.png, fig_placebo_spazio.png.
+% Figures (same folder): fig_placebo_tempo.png, fig_placebo_spazio.png,
+% fig_placebo_spazio_cp111.png.
 % =====================================================================
 
 \section{Placebo tests and robustness}\label{sec:placebo}
@@ -17,11 +19,13 @@ rules, including how to read the result, were written down before it was estimat
 
 \begin{itemize}
   \item \textbf{Step 1, placebo in time:} Croatia, but a fake changeover date in a quiet period.
-  \item \textbf{Step 2, placebo in space:} the true date, but other countries that did not change currency.
+  \item \textbf{Step 2, placebo in space:} the true date, but other countries that did not change currency;
+    Step 2b repeats it for the impact on restaurant prices.
   \item \textbf{Step 3, robustness:} the main estimates under alternative specifications already estimated.
   \item \textbf{Step 4, reading:} what the three steps imply for the results.
 \end{itemize}
-All series refer to the overall index (\texttt{TOTAL}), standardised version. Impact and cumulated effects
+All series refer to the overall index (\texttt{TOTAL}), standardised version, except in Step 2b
+(restaurants and cafés, \texttt{CP111}). Impact and cumulated effects
 are in percentage points of the price level; average effects in percentage points per month (pp/month).
 
 % ---------------------------------------------------------------------
@@ -139,6 +143,8 @@ Croatia. One limitation: large countries transmit their own shocks to the other 
 track them better and their placebo gaps tend to be smaller; correcting for this would only move Croatia
 further down the ranking.
 
+\input{fase4_placebo_cp111}
+
 % ---------------------------------------------------------------------
 \subsection{Step 3: robustness}\label{sec:placebo-robustness}
 
@@ -191,9 +197,11 @@ the factors of FarmTreat).
   \item \textbf{Average effect of Bai and Wang and Bai and Ng.} It appears with almost the same size in the
     placebo period without any changeover, and it depends on the panel and the number of factors. It is
     not specific to the euro.
-  \item \textbf{Restaurants and cafés.} The placebos above concern the overall index. The impact on
-    restaurant prices (2.8 points in January 2023, significant with all three methods and larger than
-    every cross-validation error) is the result they leave unaffected.
+  \item \textbf{Restaurants and cafés.} The impact on restaurant prices (2.8 points in January 2023,
+    significant with all three methods and larger than every cross-validation error) survives the placebo in
+    space: relative to its pre-treatment fit, Croatia ranks first of 15 (Step 2b), and the only comparable
+    jump, Luxembourg's (2.1 points), is smaller. As stated in Step 2b, this placebo was run and reported after
+    the results for the overall index were known, so it is a check, not a test.
 \end{itemize}
 These statements follow the reading rules fixed before the estimates. They do not say that the euro had no
 effect on prices: they say which effects our data can and cannot detect.

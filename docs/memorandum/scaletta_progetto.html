@@ -314,6 +314,16 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/22_placebo_spazio.R</code>; nota <code>docs/fase4/placebo_spazio.md</code>). <b>Croazia 11ª su 15</b> (rapporto 1,56; p = 0,73). Descrittivo: tre paesi hanno un cumulato a dic 2025 più grande di quello croato (ES 11,4, AT 10,9, BE 10,1).</li>
 </ul>
 
+<h3>4.2b Placebo nello spazio sull’impatto di CP111 (usato dal 9 novembre)</h3>
+<ul>
+<li><b>Cosa vuol dire:</b> lo stesso placebo del 4.2, ma sui ristoranti e bar: c’è un salto dei prezzi a gennaio 2023 anche nei paesi che non hanno cambiato moneta?</li>
+<li><b>Cosa si fa:</b> FarmTreat (k = 14, std), stessi 14 paesi e stessi controlli del 4.2; CP111 del paese destagionalizzato con un set di medie del pre. Statistica: |impatto di gennaio 2023| / RMSE pre; posizione della Croazia tra 15. Regola in <code>scelte_cv.md</code>, sezione 11, scritta prima di stimarlo.</li>
+<li><b>Risultato:</b> <b>Croazia 1ª su 15</b> (10,7; p = 1/15, il minimo); secondo il Lussemburgo (8,4; impatto 2,1 punti).</li>
+<li><b>Da dichiarare nel paper:</b> la decisione di farlo è arrivata dopo aver visto i risultati di TOTAL, quella di usarlo (9 novembre) dopo aver visto il suo risultato. Quindi è un <b>controllo</b> del risultato sui ristoranti, non un test: il test resta quello della CV (t = 8,44).</li>
+<li><b>Dove:</b> <code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>; nota <code>docs/fase4/placebo_spazio_cp111.md</code>; LaTeX: “Step 2b” in <code>paper/sezioni/fase4_placebo/fase4_placebo_cp111.tex</code>, incluso da <code>fase4_placebo.tex</code>.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span></li>
+</ul>
+
 <h3>4.3 Robustezze (solo su TOTAL): solo quelle già ottenute</h3>
 <ul>
 <li>Deciso il 7 novembre 2026: <b>nessuna robustezza nuova</b>. Si riportano quelle già stimate nella Fase 3: Bai e Wang con k = 1 e con il solo cambio di costante; tutto senza standardizzazione (Bai e Wang, Bai e Ng, FarmTreat k = 21); Bai e Ng senza ristima e ai gruppi (k = 3).</li>
@@ -327,9 +337,9 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>TOTAL, cumulato (7,9 con FarmTreat):</b> non anomalo (Croazia 11ª su 15; tre paesi senza cambio di moneta hanno scarti più grandi); nel periodo tranquillo FarmTreat non trova effetti. Nessuna prova solida di un aumento persistente dovuto all’euro.</li>
 <li><b>Effetto medio di Bai e Wang e Bai e Ng:</b> compare anche nel placebo del 2017, quindi non è specifico del cambio di moneta. <b>(Revisione finale)</b> Ha anche la stessa grandezza della loro distorsione media nella CV (0,106 e 0,109 al mese, contro 0,007 di FarmTreat): con 2 fattori il controfattuale di TOTAL è sempre un po’ troppo basso.</li>
 <li><b>Gerarchia invariata:</b> TOTAL principale, CP111 secondaria, ma il risultato dei ristoranti va messo in evidenza in abstract, introduzione e conclusioni.</li>
-<li><b>Placebo nello spazio sull’impatto di CP111: preparato, non usato</b> (<code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>, regola in <code>scelte_cv.md</code> sezione 11; nota <code>docs/fase4/placebo_spazio_cp111.md</code>). Croazia <b>1ª su 15</b> (|impatto| / RMSE pre 10,7; p = 1/15, il minimo). Se entra nel paper, dichiarare che la decisione è arrivata dopo i risultati di TOTAL.</li>
+<li><b>Placebo nello spazio sull’impatto di CP111: usato</b> (decisione del 9 novembre 2026; vedi 4.2b). Croazia <b>1ª su 15</b>.</li>
 <li><b>Robustezza già fatta da segnalare:</b> l’effetto medio di Bai e Ng dipende dal pannello e da k (gruppi k = 3: 0,010; divisioni k = 2: 0,113; gruppi k = 14: 0,222).</li>
-<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (lo zip, doppione della cartella, è stato tolto nella revisione finale; si rifà con <code>zip -r</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4), <code>fase4_placebo_cp111_opzionale.tex</code> (facoltativo, commentato), figure.</li>
+<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (lo zip, doppione della cartella, è stato tolto nella revisione finale; si rifà con <code>zip -r</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4, con lo step 2b), <code>fase4_placebo_cp111.tex</code> (step 2b, CP111), figure.</li>
 </ul>
 
 <h3>4.5 Limiti</h3>
@@ -350,6 +360,8 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <ul>
 <li><b>Dati:</b> nessun problema (252 mesi, 1.113 gruppi e 325 divisioni completi, 49 serie scartate documentate, nessun dato croato dopo dicembre 2022 nelle stime).</li>
 <li><b>Codice:</b> nessun bug; formule uguali a <code>scelte_cv.md</code> e ai paper. Ogni stima ritrova la CV con una data finta.</li>
+<li><b>Correzioni al codice (9 novembre):</b> data del placebo nel tempo in <code>config.R</code> (gennaio 2017), usata da 21 e controllata da 02; soglia 0,71 nella figura della correlazione canonica; README degli script aggiornati. Nessuna stima cambiata.</li>
+<li><b>Placebo nello spazio su CP111:</b> ora usato (4.2b).</li>
 <li><b>Pulizia:</b> tolti <code>R/utils.R</code> (funzioni mai usate), <code>paper/.gitkeep</code> e <code>paper/sezioni/fase4_placebo.zip</code> (doppione); aggiunto l’output di <code>04_confronto_livelli.R</code>; commenti su tre parametri non usati di <code>config.R</code>; README, memorandum (v2.18, PDF ricompilato: era alla v2.15) e questa scaletta aggiornati.</li>
 <li><b>Stato:</b> <span class="ok">FATTO</span></li>
 </ul>

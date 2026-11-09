@@ -495,12 +495,20 @@ Deciso dal gruppo il 7 novembre 2026 (opzione A) e scritto **prima** di stimare 
    controlli lo seguono meglio e il suo effetto placebo tende a essere più piccolo; per contrasto, la Croazia
    può sembrare più estrema. Non cambia la procedura.
 
-## 11. Placebo nello spazio sull'impatto di `CP111` (facoltativo; 7 novembre 2026, prima di stimarlo)
+## 11. Placebo nello spazio sull'impatto di `CP111` (7 novembre 2026, prima di stimarlo; usato dal 9 novembre 2026)
 
-**Stato: preparato, non usato.** Il gruppo ha chiesto di averlo pronto, senza deciderne l'uso. Va dichiarato
-che la decisione di farlo è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il
-memorandum lo prevedeva come facoltativo ("su `CP111` solo se il tempo lo permette"). Regola scritta prima
-di stimarlo.
+**Stato: usato nel paper (decisione del gruppo del 9 novembre 2026), come controllo del risultato su `CP111`,
+non come test.** Fino al 9 novembre era "preparato, non usato": il gruppo aveva chiesto di averlo pronto, senza
+deciderne l'uso. Va dichiarato, e nel paper è dichiarato (`paper/sezioni/fase4_placebo/fase4_placebo_cp111.tex`):
+- la **regola** (punti 1–5 sotto) è stata scritta e committata **prima** di stimarlo (commit `2ee1fa9`, prima
+  di `ea726b8`);
+- la decisione di **farlo** è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il
+  memorandum lo prevedeva come facoltativo ("su `CP111` solo se il tempo lo permette");
+- la decisione di **usarlo** è arrivata **dopo aver visto il suo risultato** (Croazia 1ª su 15).
+
+Per questo non cambia nessuna stima né la lettura fissata nella sezione 4: il test sull'impatto di `CP111`
+resta quello della CV (t = 8,44, p = 1/61). Il placebo dice solo che un salto di quella grandezza, rispetto
+all'errore in campione, non compare negli altri 14 paesi.
 
 1. **Paesi, controlli, metodo:** come nella sezione 10. I finti trattati sono i 14 paesi UE da prima del 2004;
    i controlli sono il pannello della stima vera senza le serie del paese, con la Croazia mai tra i controlli;
