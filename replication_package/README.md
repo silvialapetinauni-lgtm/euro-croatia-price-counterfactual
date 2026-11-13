@@ -3,7 +3,14 @@
 Machine Learning for Economists, University of Bologna.
 Authors: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-This package reproduces all the results of the paper, from the raw Eurostat data to the placebo tests.
+This package reproduces the results of the paper, from the raw Eurostat data to the placebo tests: cross-validation
+(Table 6), main results (Tables 8-12 and 14), Bai-Wang figures, step-or-ramp figure and placebo figures. Some
+appendix diagnostics (effective number of series, residual correlations, the OLS benchmark and FarmTreat figures)
+are produced by the full project pipeline in the parent repository (`R/`, `python/`); see the table
+"Dal paper ai file" in the main README.
+
+Verified on 13 November 2026: a run from scratch (R 4.3.3, data.table 1.14.10, glmnet 4.1-8, 5 min 52 s)
+reproduces every number of the paper listed below.
 
 ## How to run
 
