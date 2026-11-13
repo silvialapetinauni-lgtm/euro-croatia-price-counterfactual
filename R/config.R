@@ -20,15 +20,17 @@ donor_countries <- c(
 # Robustezza: paesi non UE che pubblicano l'HICP
 donor_countries_extra <- c("NO", "IS", "CH")
 
-# Aggregati da escludere (duplicano informazione)
+# Aggregati da escludere (duplicano informazione). Solo documentazione: il download
+# (01) prende i singoli paesi, quindi la variabile non e' usata da nessuno script.
 excluded_aggregates <- c("EU", "EU27_2020", "EA", "EA19", "EA20", "EEA")
 
 # --- Campioni ---------------------------------------------------------------
-sample_start    <- as.Date("2005-01-01")  # da verificare in Fase 1
+sample_start    <- as.Date("2005-01-01")  # verificato nella Fase 1 (02_verifica_dati.R)
 treatment_date  <- as.Date("2023-01-01")
 last_pre        <- as.Date("2022-12-01")  # T0
 sample_end      <- as.Date("2025-12-01")  # fine post, ingresso BG nell'euro
-last_pre_anticipation <- as.Date("2022-06-01")  # robustezza anticipazione
+last_pre_anticipation <- as.Date("2022-06-01")  # robustezza anticipazione: non fatta
+                                                # (Fase 4 ridotta, 7/11/2026), non usata
 
 # --- Metodi -----------------------------------------------------------------
 bai_ng_kmax <- 15
@@ -42,5 +44,8 @@ cv_k_max          <- 40   # PCR e FarmTreat ai gruppi: k = 1..cv_k_max (k si sce
                           # (120 mesi) restano circa 3 mesi per parametro della regressione croata.
 k_bai_wang        <- 2    # Bai e Wang e Bai e Ng alle divisioni: k fisso (Bai e Ng, IC_p2)
 
-# Placebo nel tempo
-placebo_dates <- as.Date(c("2018-01-01", "2021-01-01"))
+# Placebo nel tempo: uno solo, gennaio 2017, con cv_horizon = 36 mesi di post finto
+# (fino a dicembre 2019) e nessun dato dopo (docs/scelte_cv.md, sezione 9, decisa il
+# 7/11/2026). Lo usano 21_placebo_tempo.R e il controllo di 02_verifica_dati.R.
+# (Fino al memorandum v2.16 erano due placebo a 24 mesi, gennaio 2018 e gennaio 2021.)
+placebo_dates <- as.Date("2017-01-01")

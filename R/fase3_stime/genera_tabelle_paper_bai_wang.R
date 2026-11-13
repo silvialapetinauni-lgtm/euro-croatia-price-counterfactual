@@ -1,9 +1,9 @@
 # =====================================================================
-# genera_fase3_bai_wang.R
+# genera_tabelle_paper_bai_wang.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
 # Tabelle, numeri del testo e figure della sezione del paper sullo step 3.1
-# (paper/sezioni/fase3_bai_wang.tex), generati dai CSV di 14_bai_wang.R:
+# (paper/sezioni/fase3_bai_wang/fase3_bai_wang.tex), generati dai CSV di 14_bai_wang.R:
 # nessun numero e' ricopiato a mano. Non stima nulla.
 #
 # Input:  output/fase3_stime/bai_wang_{sintesi,mensile}.csv
@@ -142,7 +142,7 @@ for (sr in c("TOTAL", "CP111")) {
 mde36 <- mde[versione == "std" & serie == "TOTAL" & metodo == "BaiWang_pre" & campione == "tutte" & h == 36, mde]
 stopifnot(length(mde36) == 1)
 def("bwMdeTrentasei", num(mde36, 1))
-writeLines(c("% Generato da paper/sezioni/genera_fase3_bai_wang.R: non modificare a mano", mac),
+writeLines(c("% Generato da R/fase3_stime/genera_tabelle_paper_bai_wang.R: non modificare a mano", mac),
            file.path(out_dir, "numeri.tex"))
 
 # --- Figure: tau*_t con IC 95% (a) e scomposizione (b) -------------------------------

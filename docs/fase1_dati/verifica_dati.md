@@ -50,9 +50,11 @@ Le serie sono considerate complete se non hanno mesi mancanti né valori ≤ 0 t
 ## Cross-validation e placebo
 
 - CV rolling: 216 − 120 − 36 + 1 = 61 origini, come nel memorandum.
-- Placebo gennaio 2018: 156 mesi pre. Con 36 mesi di post arriva a dicembre 2020 e include il COVID
-  (il memorandum dice "prima del COVID"): usare 24 mesi di post (fino a dicembre 2019).
-- Placebo gennaio 2021: con dati solo pre-2023 restano 24 mesi di post, non 36.
+- Placebo nel tempo (aggiornato il 9 novembre 2026): uno solo, **gennaio 2017**, 144 mesi pre e 36 di
+  post finto (fino a dicembre 2019, prima del COVID e del trattamento vero), deciso il 7 novembre 2026
+  (`docs/scelte_cv.md`, sezione 9). Nella prima versione di questo controllo c'erano i due placebo del
+  memorandum fino alla v2.16: gennaio 2018 (156 mesi pre; con 36 mesi di post includeva il COVID) e
+  gennaio 2021 (solo 24 mesi di post prima del 2023).
 
 ## Struttura fattoriale
 
