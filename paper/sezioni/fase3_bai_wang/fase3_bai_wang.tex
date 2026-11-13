@@ -1,7 +1,7 @@
 % =====================================================================
 % Phase 3, step 3.1: Bai and Wang (2026)
 % File autonomo: nessun \input. Tabelle e numeri scritti per esteso
-% (presi dai CSV di 14_bai_wang.R con paper/sezioni/genera_fase3_bai_wang.R).
+% (presi dai CSV di 14_bai_wang.R con R/fase3_stime/genera_tabelle_paper_bai_wang.R).
 % Pacchetti richiesti nel preambolo: amsmath, amssymb, booktabs, float,
 % graphicx, xcolor.
 % Grafici (2 PNG, vanno nella stessa cartella del documento principale):
@@ -259,12 +259,12 @@ benchmark (step 3.6--3.7), con le frasi fissate in \texttt{scelte\_cv.md}.}
 % Nota per noi
 % - Stime: R/fase3_stime/14_bai_wang.R (PR #26); scelte in docs/scelte_cv.md,
 %   sezione 6 (PR #25, tag scelte-congelate-2026-10-28 sul commit 075f64f);
-%   report con tutti i numeri in docs/fase3/bai_wang.md.
+%   report con tutti i numeri in docs/fase3_stime/bai_wang.md.
 % - Output usati: output/fase3_stime/bai_wang_sintesi.csv,
 %   bai_wang_mensile.csv (e bai_wang_coefficienti.csv nel report);
 %   effetto minimo rilevabile a 36 mesi da output/fase2_cv/tabelle/mde.csv.
 % - Tabelle e numeri del testo presi dai CSV con
-%   paper/sezioni/genera_fase3_bai_wang.R, che scrive anche i due PNG e una
+%   R/fase3_stime/genera_tabelle_paper_bai_wang.R, che scrive anche i due PNG e una
 %   copia delle tabelle (tab_*.tex) e dei numeri (numeri.tex) in
 %   paper/sezioni/fase3_bai_wang/. Se cambiano i CSV: rilanciare lo script e
 %   aggiornare qui tabelle e numeri da quei file, non a mano.

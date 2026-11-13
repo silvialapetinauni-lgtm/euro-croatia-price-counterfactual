@@ -305,7 +305,7 @@ Notazione: b(d) = (a(d), λ(d)')' per d = 0 (pre) e 1 (post), c_t = (1, f_t')', 
 ## 7. Bai e Ng nella Fase 3: versione principale e varianza dell'effetto medio (6 novembre 2026)
 
 **Stato: approvata con il merge della PR #28, prima di qualsiasi stima di Bai e Ng sulla Croazia.** Le scelte delle sezioni 1–6 non cambiano. Presupposto: ρ₂ = 0,998 ≥ 0,71 (`TOTAL`, std;
-`docs/fase3/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
+`docs/fase3_stime/diagnostica_rho.md`), quindi Bai e Ng (k = 2, divisioni) va nel testo. Riferimenti: memorandum
 Sez. 9.4, 9.5, 9.9; scaletta 3.3; Bai e Ng (2021), Sez. 3.1, 4.1 e 5.2. Nelle formule: T₀ = 216 mesi pre,
 T₁ = 36 mesi post, T = 252. La formula del punto 2 è quella del memorandum (Sez. 9.4), ricontrollata sul
 paper (Sez. 5.2) il 6 novembre 2026: è corretta.
@@ -495,12 +495,20 @@ Deciso dal gruppo il 7 novembre 2026 (opzione A) e scritto **prima** di stimare 
    controlli lo seguono meglio e il suo effetto placebo tende a essere più piccolo; per contrasto, la Croazia
    può sembrare più estrema. Non cambia la procedura.
 
-## 11. Placebo nello spazio sull'impatto di `CP111` (facoltativo; 7 novembre 2026, prima di stimarlo)
+## 11. Placebo nello spazio sull'impatto di `CP111` (7 novembre 2026, prima di stimarlo; usato dal 9 novembre 2026)
 
-**Stato: preparato, non usato.** Il gruppo ha chiesto di averlo pronto, senza deciderne l'uso. Va dichiarato
-che la decisione di farlo è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il
-memorandum lo prevedeva come facoltativo ("su `CP111` solo se il tempo lo permette"). Regola scritta prima
-di stimarlo.
+**Stato: usato nel paper (decisione del gruppo del 9 novembre 2026), come controllo del risultato su `CP111`,
+non come test.** Fino al 9 novembre era "preparato, non usato": il gruppo aveva chiesto di averlo pronto, senza
+deciderne l'uso. Va dichiarato, e nel paper è dichiarato (`paper/sezioni/fase4_placebo/fase4_placebo.tex`, Step 2b):
+- la **regola** (punti 1–5 sotto) è stata scritta e committata **prima** di stimarlo (commit `2ee1fa9`, prima
+  di `ea726b8`);
+- la decisione di **farlo** è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il
+  memorandum lo prevedeva come facoltativo ("su `CP111` solo se il tempo lo permette");
+- la decisione di **usarlo** è arrivata **dopo aver visto il suo risultato** (Croazia 1ª su 15).
+
+Per questo non cambia nessuna stima né la lettura fissata nella sezione 4: il test sull'impatto di `CP111`
+resta quello della CV (t = 8,44, p = 1/61). Il placebo dice solo che un salto di quella grandezza, rispetto
+all'errore in campione, non compare negli altri 14 paesi.
 
 1. **Paesi, controlli, metodo:** come nella sezione 10. I finti trattati sono i 14 paesi UE da prima del 2004;
    i controlli sono il pannello della stima vera senza le serie del paese, con la Croazia mai tra i controlli;

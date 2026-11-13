@@ -32,11 +32,12 @@
 <body>
 
 <h1>Scaletta del progetto, passo per passo</h1>
-<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.17 (Sezioni 5–15) · aggiornata al 7 novembre 2026</p>
+<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.18 (Sezioni 5–15) · aggiornata al 7 novembre 2026, dopo la revisione finale</p>
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fase 0 chiusa</b>, Fase 1a fatta, <b>Fase 1b chiusa</b>: fatti 1b.1, 1b.2, 1b.3, 1b.4 e 1b.5; la tabella delle misure croate (1b.6) è rimandata alla Fase 5 (scrittura). <b>Fase 2 chiusa:</b> fatti 2.1–2.7 (Giulia e Silvia, PR #13–#19); scelte approvate il 28 ottobre 2026 in <code>docs/scelte_cv.md</code>. <b>Fase 3:</b> fatti 3.0–3.6, 3.7 tolto (PR #24–#35; risultati nel memorandum v2.16, Sez. “Risultati della Fase 3”); sezione 8 di <code>docs/scelte_cv.md</code> (inferenza a blocchi di FarmTreat) approvata il 7 novembre. <b>Fase 4 chiusa:</b> fatti 4.1 e 4.2 (placebo nel tempo e nello spazio); nessuna robustezza nuova. <b>Prossimo passo:</b> Fase 5 (scrittura).</p>
+<p><b>Dove siamo oggi:</b> <b>Fasi 0–4 chiuse</b> (dati, cross-validation, stime, placebo). <b>Revisione finale fatta</b> (7 novembre, <code>docs/revisione_finale.md</code>): tutta la pipeline è stata rilanciata da zero e riproduce esattamente i file committati; numeri del testo su Overleaf controllati uno per uno. <b>Prossimo passo:</b> Fase 5, la scrittura del paper, partendo dalla lista R.4 qui sotto.</p>
+<p><b>I risultati in tre righe:</b> (1) <b>TOTAL</b>, impatto a gennaio 2023: +0,41 punti con FarmTreat, non significativo (soglia 0,47): escludiamo salti di 0,7 punti o più; (2) <b>ristoranti e bar (CP111)</b>: +2,82 punti, t = 8,44, più grande di tutti gli errori della CV, confermato dagli altri metodi; (3) <b>TOTAL</b> nel tempo: lo scarto cumulato (7,9 punti) e l’effetto medio di Bai e Wang e Bai e Ng (0,11 al mese) non passano i placebo: nessuna prova solida di un effetto persistente dovuto all’euro.</p>
 </div>
 
 <h2>Il progetto in 5 righe</h2>
@@ -54,10 +55,11 @@
 <tr><td>0</td><td>Approvare il memorandum, comunicare col professore</td><td><span class="ok">FATTO</span></td></tr>
 <tr><td>1a</td><td>Scaricare e verificare i dati</td><td><span class="ok">FATTO</span></td></tr>
 <tr><td>1b</td><td>Preparare i dati + diagnostiche</td><td><span class="ok">FATTO</span> (1b.6 rimandata alla Fase 5)</td></tr>
-<tr><td>2</td><td>Cross-validation: quale metodo funziona meglio, quanti fattori</td><td><span class="ok">FATTO</span> 2.1–2.7 (PR #13–#19) · in corso il passo H (memorandum v2.15)</td></tr>
-<tr><td>3</td><td>Stime finali dell’effetto dell’euro</td><td><span class="todo">DA FARE</span> · primo passo: diagnostica ρ₂ di Bai e Ng</td></tr>
-<tr><td>4</td><td>Placebo e robustezza</td><td><span class="todo">DA FARE</span></td></tr>
-<tr><td>5</td><td>Scrittura del paper</td><td><span class="todo">DA FARE</span></td></tr>
+<tr><td>2</td><td>Cross-validation: quale metodo funziona meglio, quanti fattori</td><td><span class="ok">FATTO</span> 2.1–2.7 (PR #13–#19); scelte congelate il 28 ottobre</td></tr>
+<tr><td>3</td><td>Stime finali dell’effetto dell’euro</td><td><span class="ok">FATTO</span> 3.0–3.6 (PR #24–#38); 3.7 tolto</td></tr>
+<tr><td>4</td><td>Placebo e robustezza</td><td><span class="ok">FATTO</span> 4.1–4.4 (PR #39–#42)</td></tr>
+<tr><td>R</td><td>Revisione finale: riproducibilità, dati, codice, coerenza con Overleaf, pulizia</td><td><span class="ok">FATTO</span> (7 novembre)</td></tr>
+<tr><td>5</td><td>Scrittura del paper</td><td><span class="todo">DA FARE</span> · lista in R.4</td></tr>
 </table>
 
 <p><b>Regola d’oro (vale per tutto):</b> nessuna informazione dopo dicembre 2022 entra nelle stime della parte croata, e nessuna scelta si fa guardando il periodo dopo l’euro.</p>
@@ -165,7 +167,7 @@
 <li><b>Stato:</b> <span class="dec">RIMANDATA</span> alla <b>Fase 5, step 5.5</b> (scrittura del paper), quando si scrive la sezione sulle minacce all’identificazione.</li>
 </ul>
 
-<h2 class="fase">Fase 2 – Cross-validation e scelte ← CHIUSA (in corso il passo H)</h2>
+<h2 class="fase">Fase 2 – Cross-validation e scelte (chiusa)</h2>
 <p><b>A cosa serve:</b> prima di stimare l’effetto vero, si “finge” più volte che l’euro sia arrivato nel passato (quando non c’era) e si guarda quale metodo prevede meglio la Croazia. Serve anche a scegliere il numero di fattori. È la <b>priorità n. 3</b> del memorandum. Dettagli: Sez. 10.</p>
 
 <h3>2.1 Costruire lo schema rolling</h3>
@@ -173,7 +175,7 @@
 <li><b>Cosa vuol dire:</b> 61 “finte adozioni dell’euro”. Si stima su gennaio 2005–dicembre 2014 e si prevedono i 36 mesi dopo; poi si sposta tutto avanti di un mese, fino all’ultima finestra (stima fino a dicembre 2019, previsione 2020–2022).</li>
 <li><b>Cosa si fa:</b> in ogni finestra ricalcolare da zero, dai file <b>grezzi</b>: medie stagionali croate a due blocchi, standardizzazione dei controlli, caricamenti, penalità del lasso. <b>Non usare i file destag.</b></li>
 <li><b>Cosa si è fatto:</b> 61 origini (prima: stima fino a dicembre 2014; ultima: fino a dicembre 2019). A ogni origine, dai file grezzi: medie stagionali croate a due blocchi calcolate solo fino all’origine (CP111 senza gennaio 2017, impulso di gennaio 2017 solo se cade nella stima); controlli e benchmark destagionalizzati (e i controlli standardizzati) fino a origine + 36 mesi; PCA sugli stessi mesi. Controllo della regola d’oro: dati croati dopo l’origine sostituiti con numeri casuali, previsioni identiche.</li>
-<li><b>Dove:</b> <code>R/fase2_cv/07_cv_previsioni.R</code> (circa 3 minuti) → <code>output/fase2_cv/previsioni_cv.csv</code>; formato in <code>R/fase2_cv/README.md</code>; controlli in <code>docs/fase2_cv/controlli_07_cv_previsioni.md</code>.</li>
+<li><b>Dove:</b> <code>R/fase2_cv/07_cv_previsioni.R</code> (circa 3,5 minuti) → <code>output/fase2_cv/previsioni_cv.csv.gz</code>; formato in <code>R/fase2_cv/README.md</code>; controlli in <code>docs/fase2_cv/controlli_07_cv_previsioni.md</code>.</li>
 <li><b>Stato:</b> <span class="ok">FATTO</span> (Giulia, PR #13).</li>
 </ul>
 
@@ -226,7 +228,7 @@
 <li><b>Stato:</b> <span class="ok">FATTO</span> (Silvia, PR #19).</li>
 </ul>
 
-<h2 class="fase">Fase 3 – Stime principali</h2>
+<h2 class="fase">Fase 3 – Stime principali (chiusa)</h2>
 <p><b>A cosa serve:</b> stimare l’effetto vero dell’euro, usando i file <b>destag</b>. Su <b>TOTAL</b> l’analisi completa (percorso mensile, cumulato, effetto medio); su <b>CP111</b> solo il test secondario all’impatto (gennaio 2023). Dettagli: Sez. 9 e <b>docs/scelte_cv.md</b>.</p>
 
 <h3>3.1 Bai e Wang (metodo principale; divisioni, k = 2)</h3>
@@ -302,14 +304,24 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <h3>4.1 Placebo nel tempo</h3>
 <ul>
 <li><b>Cosa vuol dire:</b> si finge che l’euro sia arrivato a <b>gennaio 2017</b>, con <b>36 mesi</b> di post (fino a dicembre 2019), come il risultato vero; nessun dato dopo dicembre 2019. L’effetto deve venire vicino a zero. Regola in <code>docs/scelte_cv.md</code>, sezione 9, scritta prima delle stime.</li>
-<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/21_placebo_tempo.R</code>; nota <code>docs/fase4/placebo_tempo.md</code>). FarmTreat: nessun effetto trovato (impatto −0,43, t = −1,85; cumulato −0,19 a dic 2019, p = 0,88). Impatto con OLS e Bai e Wang: nessun effetto. <b>Bai e Wang: effetto medio 0,099 al mese, significativo (p = 0,004)</b>, simile a quello vero (0,113); Bai e Ng (descrittivo, ρ₂ = 0,68 &lt; 0,71) 0,099. Lettura in 4.5.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/21_placebo_tempo.R</code>; nota <code>docs/fase4_robustezza/placebo_tempo.md</code>). FarmTreat: nessun effetto trovato (impatto −0,43, t = −1,85; cumulato −0,19 a dic 2019, p = 0,88). Impatto con OLS e Bai e Wang: nessun effetto. <b>Bai e Wang: effetto medio 0,099 al mese, significativo (p = 0,004)</b>, simile a quello vero (0,113); Bai e Ng (descrittivo, ρ₂ = 0,68 &lt; 0,71) 0,099. Lettura in 4.5.</li>
 </ul>
 
 <h3>4.2 Placebo nello spazio</h3>
 <ul>
 <li><b>Cosa vuol dire:</b> ognuno dei 25 paesi, a turno, viene trattato come se avesse adottato l’euro a gennaio 2023. Se la Croazia ha un effetto molto più grande degli altri, è un buon segno.</li>
 <li><b>Cosa si fa:</b> solo <b>FarmTreat su TOTAL</b>, come controllo (non come test principale). Finti trattati: i <b>14 paesi del pool nell’UE da prima del 2004</b> (destagionalizzazione a un blocco); controlli = pannello della stima vera senza le serie del paese, Croazia mai tra i controlli. Rapporto RMSE post / RMSE pre; posizione della Croazia tra 15 (minimo 1/15 ≈ 0,067). Regola in <code>scelte_cv.md</code>, sezione 10.</li>
-<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/22_placebo_spazio.R</code>; nota <code>docs/fase4/placebo_spazio.md</code>). <b>Croazia 11ª su 15</b> (rapporto 1,56; p = 0,73). Descrittivo: tre paesi hanno un cumulato a dic 2025 più grande di quello croato (ES 11,4, AT 10,9, BE 10,1).</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> (<code>R/fase4_robustezza/22_placebo_spazio.R</code>; nota <code>docs/fase4_robustezza/placebo_spazio.md</code>). <b>Croazia 11ª su 15</b> (rapporto 1,56; p = 0,73). Descrittivo: tre paesi hanno un cumulato a dic 2025 più grande di quello croato (ES 11,4, AT 10,9, BE 10,1).</li>
+</ul>
+
+<h3>4.2b Placebo nello spazio sull’impatto di CP111 (usato dal 9 novembre)</h3>
+<ul>
+<li><b>Cosa vuol dire:</b> lo stesso placebo del 4.2, ma sui ristoranti e bar: c’è un salto dei prezzi a gennaio 2023 anche nei paesi che non hanno cambiato moneta?</li>
+<li><b>Cosa si fa:</b> FarmTreat (k = 14, std), stessi 14 paesi e stessi controlli del 4.2; CP111 del paese destagionalizzato con un set di medie del pre. Statistica: |impatto di gennaio 2023| / RMSE pre; posizione della Croazia tra 15. Regola in <code>scelte_cv.md</code>, sezione 11, scritta prima di stimarlo.</li>
+<li><b>Risultato:</b> <b>Croazia 1ª su 15</b> (10,7; p = 1/15, il minimo); secondo il Lussemburgo (8,4; impatto 2,1 punti).</li>
+<li><b>Da dichiarare nel paper:</b> la decisione di farlo è arrivata dopo aver visto i risultati di TOTAL, quella di usarlo (9 novembre) dopo aver visto il suo risultato. Quindi è un <b>controllo</b> del risultato sui ristoranti, non un test: il test resta quello della CV (t = 8,44).</li>
+<li><b>Dove:</b> <code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>; nota <code>docs/fase4_robustezza/placebo_spazio_cp111.md</code>; LaTeX: “Step 2b” dentro <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code>.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span></li>
 </ul>
 
 <h3>4.3 Robustezze (solo su TOTAL): solo quelle già ottenute</h3>
@@ -323,22 +335,63 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><b>Ristoranti (CP111):</b> il salto di 2,8 punti a gennaio 2023 resta il risultato più solido.</li>
 <li><b>TOTAL, impatto:</b> nessun salto visibile, come atteso.</li>
 <li><b>TOTAL, cumulato (7,9 con FarmTreat):</b> non anomalo (Croazia 11ª su 15; tre paesi senza cambio di moneta hanno scarti più grandi); nel periodo tranquillo FarmTreat non trova effetti. Nessuna prova solida di un aumento persistente dovuto all’euro.</li>
-<li><b>Effetto medio di Bai e Wang e Bai e Ng:</b> compare anche nel placebo del 2017, quindi non è specifico del cambio di moneta.</li>
+<li><b>Effetto medio di Bai e Wang e Bai e Ng:</b> compare anche nel placebo del 2017, quindi non è specifico del cambio di moneta. <b>(Revisione finale)</b> Ha anche la stessa grandezza della loro distorsione media nella CV (0,106 e 0,109 al mese, contro 0,007 di FarmTreat): con 2 fattori il controfattuale di TOTAL è sempre un po’ troppo basso.</li>
 <li><b>Gerarchia invariata:</b> TOTAL principale, CP111 secondaria, ma il risultato dei ristoranti va messo in evidenza in abstract, introduzione e conclusioni.</li>
-<li><b>Placebo nello spazio sull’impatto di CP111: preparato, non usato</b> (<code>R/fase4_robustezza/23_placebo_spazio_cp111.R</code>, regola in <code>scelte_cv.md</code> sezione 11; nota <code>docs/fase4/placebo_spazio_cp111.md</code>). Croazia <b>1ª su 15</b> (|impatto| / RMSE pre 10,7; p = 1/15, il minimo). Se entra nel paper, dichiarare che la decisione è arrivata dopo i risultati di TOTAL.</li>
+<li><b>Placebo nello spazio sull’impatto di CP111: usato</b> (decisione del 9 novembre 2026; vedi 4.2b). Croazia <b>1ª su 15</b>.</li>
 <li><b>Robustezza già fatta da segnalare:</b> l’effetto medio di Bai e Ng dipende dal pannello e da k (gruppi k = 3: 0,010; divisioni k = 2: 0,113; gruppi k = 14: 0,222).</li>
-<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (anche in <code>paper/sezioni/fase4_placebo.zip</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4), <code>fase4_placebo_cp111_opzionale.tex</code> (facoltativo, commentato), figure.</li>
+<li><b>LaTeX della Fase 4:</b> <span class="ok">FATTO</span>, <code>paper/sezioni/fase4_placebo/</code> (lo zip, doppione della cartella, è stato tolto nella revisione finale; si rifà con <code>zip -r</code>): <code>main.tex</code> compilabile, <code>fase4_placebo.tex</code> (sezione divisa in step 1–4, con lo step 2b su CP111; file autonomo, compila su Overleaf sia nella radice sia con <code>\input{fase4_placebo/fase4_placebo}</code>), figure.</li>
 </ul>
 
 <h3>4.5 Limiti</h3>
 <p>Nessuna stima (deciso il 7 novembre 2026): livello classi; Norvegia e Svizzera; COVID; tetti ai prezzi; trasformazioni annuale e trimestrale; fattori semi-forti; caricamenti che cambiano nel tempo; modelli dinamici.</p>
 
-<h2 class="fase">Fase 5 – Scrittura del paper</h2>
-<div class="box"><p><b>Da fare all’inizio della Fase 5 (7 novembre 2026):</b></p><ul><li><b>Il LaTeX della Fase 3 va un po’ aggiornato</b> (<code>paper/sezioni/fase3_bai_wang.tex</code>): la sottosezione “Reading” è ancora da scrivere (testo rosso “Da scrivere dopo…”); va scritta con la lettura dei placebo (l’effetto medio di Bai e Wang compare anche nel placebo del 2017 e dipende dal pannello e da k) e allineata a <code>paper/sezioni/results.tex</code>.</li><li>Scegliere se nel paper la parte su placebo e robustezze è la sottosezione breve di <code>results.tex</code> o la sezione completa di <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code> (non tutte e due).</li><li>Ricompilare il PDF del memorandum (v2.17).</li></ul></div>
+<h2 class="fase">Revisione finale (7 novembre 2026) – fatta</h2>
+<p><b>A cosa serve:</b> prima di scrivere il paper, controllare che tutto il lavoro stia in piedi: si rifà tutto da zero e si confronta il testo con i risultati. Documento completo: <code>docs/revisione_finale.md</code>.</p>
 
+<h3>R.1 Riproducibilità</h3>
+<ul>
+<li><b>Cosa si è fatto:</b> rilanciati da zero, nell’ordine, tutti gli script (02–06, 04–05, 07–23, <code>20_persistenza.py</code>, <code>genera_tabelle_paper_bai_wang.R</code>) sui dati di <code>data/raw/</code>; circa 8 minuti in tutto.</li>
+<li><b>Esito:</b> nessun errore, tutti i controlli interni superati, <b>tutti i CSV e gli RDS identici</b> a quelli committati (le 737.856 previsioni della CV comprese). Cambiano solo le date nei file di controllo e il rendering di qualche PNG.</li>
+<li><b>Pre-registrazione:</b> il tag <code>scelte-congelate-2026-10-28</code> (commit <code>075f64f</code>) precede tutte le stime; le sezioni 9, 10 e 11 di <code>scelte_cv.md</code> sono committate prima dei rispettivi script.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span></li>
+</ul>
+
+<h3>R.2 Dati e codice</h3>
+<ul>
+<li><b>Dati:</b> nessun problema (252 mesi, 1.113 gruppi e 325 divisioni completi, 49 serie scartate documentate, nessun dato croato dopo dicembre 2022 nelle stime).</li>
+<li><b>Codice:</b> nessun bug; formule uguali a <code>scelte_cv.md</code> e ai paper. Ogni stima ritrova la CV con una data finta.</li>
+<li><b>Correzioni al codice (9 novembre):</b> data del placebo nel tempo in <code>config.R</code> (gennaio 2017), usata da 21 e controllata da 02; soglia 0,71 nella figura della correlazione canonica; README degli script aggiornati. Nessuna stima cambiata.</li>
+<li><b>Placebo nello spazio su CP111:</b> ora usato (4.2b).</li>
+<li><b>Pulizia:</b> tolti <code>R/utils.R</code> (funzioni mai usate), <code>paper/.gitkeep</code> e <code>paper/sezioni/fase4_placebo.zip</code> (doppione); aggiunto l’output di <code>04_confronto_livelli.R</code>; commenti su tre parametri non usati di <code>config.R</code>; README, memorandum (v2.18, PDF ricompilato: era alla v2.15) e questa scaletta aggiornati.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span></li>
+</ul>
+
+<h3>R.3 Coerenza con il testo su Overleaf</h3>
+<ul>
+<li><b>Numeri:</b> quasi tutti giusti (Fase 1b, CV, effetto minimo rilevabile, Bai e Wang, Bai e Ng, FarmTreat, OLS, Fase 4).</li>
+<li><b>Un numero sbagliato:</b> soglia di TOTAL con FarmTreat nella tabella delle soglie: <b>0,47</b>, non 0,46 (mancano anche le righe di TOTAL per benchmark e Bai e Wang).</li>
+<li><b>Frasi superate dalla Fase 4:</b> “placebo in January 2021” (non fatto); griglia di k “1, …, 20” (è 1–40); regola dei blocchi “to be approved” (approvata il 7/11, dopo le stime); “the Phase 4 placebos will tell…” e “robustness without summer months planned” (risposta data / non fatto); “ramp rather than step” come conclusione.</li>
+<li><b>Errori di forma:</b> figura dello scree plot con didascalia ed etichetta copiate dalla figura precedente; punto su Bai e Ng nell’elenco dei metodi rimasto in un commento (ripetuto 4 volte); bibliografia quasi vuota; “Reading” in rosso; note in italiano; nomi nei titoli.</li>
+<li><b>Manca:</b> il risultato più forte (CP111 con FarmTreat, 2,82, t = 8,44), gli step 3.5–3.6 e la Fase 4: sono già in <code>paper/sezioni/results/results.tex</code> e <code>paper/sezioni/fase4_placebo/</code>.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> il controllo; le correzioni sono il primo punto della Fase 5.</li>
+</ul>
+
+<h3>R.4 Cosa resta per un progetto da 30 e lode</h3>
+<ol>
+<li>Correggere l’Overleaf con la tabella della sezione 4.1 di <code>docs/revisione_finale.md</code> (circa un’ora).</li>
+<li>Un solo documento con le sezioni del paper (Introduction, Data, Methods, Cross-validation, Results, Placebo tests, Threats, Conclusion, Appendix), un solo preambolo e un solo <code>.bib</code>; dentro <code>results.tex</code> e <b>una sola</b> versione dei placebo.</li>
+<li>Scrivere le “Reading” di Bai e Wang, Bai e Ng e benchmark con la frase della revisione: l’effetto medio a 2 fattori (0,113) è grande quanto la loro distorsione nella CV (0,106–0,109) e il placebo del 2017 (0,099).</li>
+<li>Compilare la tabella delle misure croate (5.5) e la sezione sulle minacce (Schengen, turismo, tetti ai prezzi, tempistica).</li>
+<li>Conclusioni con il confronto tra i metodi; abstract e introduzione per ultimi, con il risultato dei ristoranti in evidenza.</li>
+<li>Nel testo solo la specificazione principale; tutto il resto in appendice (contro il “calderone”).</li>
+</ol>
+<p><b>Giudizio:</b> il lavoro empirico (pre-registrazione, CV, tre metodi recenti, placebo, riproducibilità) è da 30 e lode; il documento non ancora. Con i punti 1–6 lo diventa.</p>
+
+<h2 class="fase">Fase 5 – Scrittura del paper</h2>
+<div class="box"><p><b>Da fare per primo:</b> la lista R.4 qui sopra. Il PDF del memorandum è stato ricompilato (v2.18). Scegliere se la parte su placebo e robustezze è la sottosezione breve di <code>results.tex</code> o la sezione completa di <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code> (non tutte e due).</p></div>
 
 <h3>5.1 Base</h3>
-<ul><li>Paper in inglese, partendo da <code>paper_croazia.tex</code>.</li></ul>
+<ul><li>Paper in inglese su Overleaf, con le sezioni già pronte in <code>paper/sezioni/</code> (Bai e Wang, Results, placebo) e le parti per fase già scritte (1b, 2, 3.1–3.4), corrette come in R.3.</li></ul>
 
 <h3>5.2 Da aggiungere</h3>
 <ul><li>Bai e Ng nei metodi; tabella dei tre metodi; sezione sulla standardizzazione; perché si usano gruppi e divisioni; Ahn e Luciani nella letteratura; sezione sulla persistenza.</li></ul>
@@ -371,7 +424,8 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><del>Aggiungere <code>benchmark_TOTAL_inflazione_grezza</code> (1b.2)</del> — fatto.</li>
 <li><del>Rifare la cross-validation (Fase 2)</del> — fatto (PR #13–#18).</li>
 <li><del>Fissare le scelte in <code>docs/scelte_cv.md</code> (2.7)</del> — fatto il 28 ottobre 2026 (PR #19).</li>
-<li>Solo dopo: stime, placebo, robustezze, scrittura.</li>
+<li><del>Stime, placebo, robustezze</del> — fatto (Fasi 3–4); revisione finale fatta.</li>
+<li>Scrittura del paper (Fase 5) — lista R.4.</li>
 </ol>
 <p><b>Divisione già proposta nel memorandum:</b></p>
 <ul>

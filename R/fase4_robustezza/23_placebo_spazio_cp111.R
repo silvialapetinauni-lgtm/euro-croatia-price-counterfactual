@@ -2,10 +2,12 @@
 # 23_placebo_spazio_cp111.R
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
-# Fase 4, facoltativo: placebo nello spazio sull'impatto di CP111 (regola in
+# Fase 4, step 4.2b: placebo nello spazio sull'impatto di CP111 (regola in
 # docs/scelte_cv.md, sezione 11, scritta prima di questo script).
-# PREPARATO, NON USATO: la decisione di farlo e' arrivata dopo aver visto i
-# risultati di TOTAL; se entra nel paper va dichiarato.
+# USATO nel paper (decisione del gruppo del 9 novembre 2026) come controllo del
+# risultato su CP111, non come test. Da dichiarare: la decisione di farlo e'
+# arrivata dopo aver visto i risultati di TOTAL, e quella di usarlo dopo aver
+# visto il suo risultato.
 #
 #   Ognuno dei 14 paesi del pool nell'UE da prima del 2004 fa, a turno, il
 #   finto trattato a gennaio 2023, come in 22_placebo_spazio.R ma con CP111:
@@ -66,7 +68,8 @@ stopifnot(sum(imp17) == 1, date[imp17[, 1] == 1] == as.Date("2017-01-01"))
 sink(file.path(out_dir, "controlli_23_placebo_spazio_cp111.txt"), split = TRUE)
 ferma <- function(msg) { sink(); stop(msg, call. = FALSE) }
 cat("=== Controlli di 23_placebo_spazio_cp111.R (", format(Sys.time(), "%Y-%m-%d %H:%M"), ") ===\n",
-    "PREPARATO, NON USATO (scelte_cv.md, sezione 11)\n\n", sep = "")
+    "USATO nel paper come controllo, deciso il 9/11/2026 dopo aver visto il risultato ",
+    "(scelte_cv.md, sezione 11)\n\n", sep = "")
 
 # Impatto e RMSE pre di un'unita' trattata (mesi_pre: mesi su cui si calcola l'RMSE pre)
 stima_unita <- function(y, Z, D = NULL, mesi_pre = pre) {

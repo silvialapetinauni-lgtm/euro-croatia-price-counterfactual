@@ -92,10 +92,13 @@ for (v in names(voci_chiave))
 origini <- T0 - cv_initial_window - cv_horizon + 1
 controlla("Origini della CV rolling", origini, origini == 61)
 for (d in as.list(placebo_dates)) {
+  # pre finto: da sample_start al mese prima di d; post finto: cv_horizon mesi da d,
+  # tutti prima del trattamento vero (scelte_cv.md, sezione 9)
   pre  <- length(seq(sample_start, d, by = "month")) - 1
-  post <- length(seq(d, last_pre, by = "month"))
-  controlla(paste("Placebo", format(d, "%Y-%m"), ": mesi pre / post entro 2022"),
-            paste(pre, "/", post), pre >= 60 && post >= 24)
+  fine <- seq(d, by = "month", length.out = cv_horizon)[cv_horizon]
+  controlla(paste0("Placebo ", format(d, "%Y-%m"), ": mesi pre / post (", cv_horizon,
+                   " mesi, fine ", format(fine, "%Y-%m"), ")"),
+            paste(pre, "/", cv_horizon), pre >= cv_initial_window && fine <= last_pre)
 }
 
 # --- Pesi --------------------------------------------------------------

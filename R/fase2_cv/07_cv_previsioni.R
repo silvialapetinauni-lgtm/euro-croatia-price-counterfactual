@@ -46,7 +46,7 @@
 #         output/fase2_cv/figure/bai_ng_correlazione_canonica.png
 #         output/fase2_cv/controlli_cv.txt             (controlli 1-8 del report)
 # Prima volta: install.packages(c("data.table", "glmnet"))
-# Da eseguire dalla cartella principale del progetto. Tempo: circa 3 minuti.
+# Da eseguire dalla cartella principale del progetto. Tempo: circa 3,5 minuti.
 # =====================================================================
 
 library(data.table)
@@ -301,7 +301,9 @@ fwrite(las, file.path(out_dir, "lasso_selezione_cv.csv"))
 setorder(dbn, serie, versione, origine)
 fwrite(copy(dbn)[, diff_proiezione_bw := NULL], file.path(out_dir, "diagnostica_bai_ng.csv"))
 
-# Figura: 2a correlazione canonica tra fattori tall e wide, per origine
+# Figura: 2a correlazione canonica tra fattori tall e wide, per origine. Linea
+# orizzontale: soglia 1/sqrt(2) = 0,71 della regola per la stima finale
+# (docs/scelte_cv.md, sezione 2); linea verticale: luglio 2018.
 dir.create(file.path(out_dir, "figure"), showWarnings = FALSE)
 png(file.path(out_dir, "figure", "bai_ng_correlazione_canonica.png"), width = 1600, height = 650, res = 160)
 par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
@@ -314,8 +316,10 @@ for (s in serie_hr) {
           col = if (v == "std") "#1f5fa8" else "#c0392b")
   }
   abline(v = as.Date("2018-07-01"), lty = 2, col = "grey40")
-  legend("bottomleft", c("standardised", "non-standardised"), col = c("#1f5fa8", "#c0392b"),
-         lwd = 1.5, pch = 16, bty = "n")
+  abline(h = 1 / sqrt(2), lty = 3, lwd = 1.5, col = "grey20")
+  legend("bottomleft", c("standardised", "non-standardised", "threshold 0.71 (decision rule)"),
+         col = c("#1f5fa8", "#c0392b", "grey20"), lwd = 1.5, lty = c(1, 1, 3), pch = c(16, 16, NA),
+         bty = "n")
 }
 invisible(dev.off())
 

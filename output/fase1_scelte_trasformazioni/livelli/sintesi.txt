@@ -1,0 +1,113 @@
+=== CONFRONTO GRUPPI - DIVISIONI (controlli) ===
+
+     livello    N sd_p50 p90_su_p10 max_su_min
+1: divisione  325   0.74        4.4       29.6
+2:    gruppo 1113   0.86        7.3      269.8
+
+Autovalori (primi 5):
+      livello k autovalore_su_N quota_cumulata rapporto_k_k1
+ 1: divisione 1          0.0872         0.0872          1.73
+ 2: divisione 2          0.0504         0.1376          1.56
+ 3: divisione 3          0.0322         0.1698          1.16
+ 4: divisione 4          0.0277         0.1976          1.23
+ 5: divisione 5          0.0225         0.2201          1.05
+ 6:    gruppo 1          0.0674         0.0674          2.29
+ 7:    gruppo 2          0.0294         0.0968          1.22
+ 8:    gruppo 3          0.0242         0.1210          1.10
+ 9:    gruppo 4          0.0220         0.1430          1.03
+10:    gruppo 5          0.0214         0.1644          1.11
+
+Criteri per k:
+     livello k_bai_ng_icp2 k_ahn_horenstein
+1: divisione             2                1
+2:    gruppo             3                1
+
+Forza dei fattori:
+      livello fattore serie_r2_sopra_005 quota_serie paesi paese_top
+ 1: divisione       1                147        0.45    25        PL
+ 2: divisione       2                 42        0.13    24        LU
+ 3: divisione       3                 50        0.15    24        DK
+ 4: divisione       4                 55        0.17    21        IE
+ 5: divisione       5                 41        0.13    18        RO
+ 6:    gruppo       1                382        0.34    25        PL
+ 7:    gruppo       2                201        0.18    25        IE
+ 8:    gruppo       3                123        0.11    25        IT
+ 9:    gruppo       4                136        0.12    24        RO
+10:    gruppo       5                158        0.14    25        EL
+    quota_paese_top voce_top quota_voce_top
+ 1:           0.087     CP01          0.233
+ 2:           0.062     CP07          0.716
+ 3:           0.076     CP03          0.497
+ 4:           0.094     CP03          0.172
+ 5:           0.114     CP01          0.157
+ 6:           0.119    CP111          0.098
+ 7:           0.071    CP073          0.088
+ 8:           0.073    CP072          0.283
+ 9:           0.125    CP072          0.172
+10:           0.084    CP072          0.069
+
+Residui a blocchi (|corr| medio):
+     livello k stesso_paese paesi_diversi stesso_paese_stessa_div
+1: divisione 3       0.0826        0.0666                      NA
+2: divisione 4       0.0812        0.0651                      NA
+3:    gruppo 3       0.0806        0.0618                  0.0748
+4:    gruppo 4       0.0794        0.0616                  0.0724
+   stesso_paese_div_diversa paesi_diversi_stessa_div
+1:                       NA                       NA
+2:                       NA                       NA
+3:                   0.0612                      NaN
+4:                   0.0612                      NaN
+
+Stabilità dei caricamenti (correlazione generalizzata, max = k):
+      livello                      confronto k corr_generalizzata
+ 1: divisione riferimento_2005_12_vs_2013_20 1              0.555
+ 2: divisione riferimento_2005_12_vs_2013_20 3              1.030
+ 3: divisione riferimento_2005_12_vs_2013_20 5              1.403
+ 4: divisione         pre_2005_20_vs_2021_25 1              0.136
+ 5: divisione         pre_2005_20_vs_2021_25 3              1.004
+ 6: divisione         pre_2005_20_vs_2021_25 5              1.530
+ 7:    gruppo riferimento_2005_12_vs_2013_20 1              0.082
+ 8:    gruppo riferimento_2005_12_vs_2013_20 3              0.420
+ 9:    gruppo riferimento_2005_12_vs_2013_20 5              0.919
+10:    gruppo         pre_2005_20_vs_2021_25 1              0.094
+11:    gruppo         pre_2005_20_vs_2021_25 3              0.358
+12:    gruppo         pre_2005_20_vs_2021_25 5              1.021
+
+k scelto dalla CV (regola v2.8):
+     livello  k media_h12
+1: divisione 15     0.769
+2:    gruppo 14     0.717
+
+--- divisione ---
+Benchmark:
+   serie    1   12   36
+1: CP111 0.37 1.31 2.19
+2: TOTAL 0.26 0.92 3.93
+PCR / FarmTreat, k della CV = 15 :
+   serie    1   12   36
+1: CP111 0.32 1.00 2.21
+2: TOTAL 0.23 0.54 2.71
+Modello pre di Bai e Wang, k = 2 :
+   serie    1   12   36
+1: CP111 0.33 1.09 2.27
+2: TOTAL 0.23 1.06 4.07
+
+--- gruppo ---
+Benchmark:
+   serie    1   12   36
+1: CP111 0.37 1.31 2.19
+2: TOTAL 0.26 0.92 3.93
+PCR / FarmTreat, k della CV = 14 :
+   serie    1   12   36
+1: CP111 0.32 1.02 2.02
+2: TOTAL 0.24 0.41 0.90
+Modello pre di Bai e Wang, k = 3 :
+   serie    1   12   36
+1: CP111 0.32 1.10 2.09
+2: TOTAL 0.26 1.29 3.42
+
+Regola (h = 12, k della CV): variazione dell'RMSE passando alle divisioni
+   serie rmse_gruppi rmse_divisioni variazione
+1: CP111        1.02           1.00     -0.020
+2: TOTAL        0.41           0.54      0.298
+=> Con la regola: GRUPPI come specificazione principale, divisioni come robustezza.

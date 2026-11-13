@@ -1,6 +1,6 @@
 # Fase 2 — Cross-validation rolling
 
-Qui vanno gli script della cross-validation rolling-origin sul solo pre-trattamento
+Script della cross-validation rolling-origin sul solo pre-trattamento
 (finestra iniziale 120 mesi, orizzonte 36, 61 origini) e del confronto fuori campione dei metodi
 (memorandum v2.13, Sez. 10; scaletta, Fase 2).
 
@@ -22,16 +22,16 @@ e `data/processed/supporto/calendario`.
 Output: `output/fase2_cv/`, con gli errori salvati origine per origine (non solo l'RMSE medio).
 Numerazione: da `07_` in poi. Le scelte finali vanno in `docs/scelte_cv.md`.
 
-Punto di partenza: `R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.R` ha già il ciclo
-sulle 61 origini, le due versioni, PCR e FarmTreat. Attenzione: la sua `lasso_bic` chiama `glmnet`
-senza `standardize = FALSE`, quindi nella versione non standardizzata il lasso viene standardizzato
-lo stesso. Va corretto.
+Punto di partenza è stato `R/fase1_scelte_trasformazioni/05_cv_dummy_standardizzazione.R` (ciclo sulle
+61 origini, due versioni, PCR e FarmTreat). La sua `lasso_bic` chiamava `glmnet` senza
+`standardize = FALSE`, quindi nella versione non standardizzata il lasso veniva standardizzato lo
+stesso: corretto in `07_cv_previsioni.R` (`standardize = standardizza`).
 
 ## Script
 
 | Script | Cosa fa | Output |
 |---|---|---|
-| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..`cv_k_max`, 40 dallo step 2.5), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 5 minuti | `output/fase2_cv/previsioni_cv.csv.gz` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
+| `07_cv_previsioni.R` | step 2.1–2.3 (Giulia): schema rolling, previsioni di benchmark OLS, Bai e Wang pre, PCR e FarmTreat (k = 1..`cv_k_max`, 40 dallo step 2.5), versione standardizzata e non; Bai e Ng tall-wide, senza e con ristima (Silvia). Circa 3,5 minuti. La figura della correlazione canonica ha la soglia 0,71 della regola per la stima finale (`scelte_cv.md`, sezione 2) | `output/fase2_cv/previsioni_cv.csv.gz` (+ `.rds`), `lasso_selezione_cv.csv` (+ `.rds`), `diagnostica_bai_ng.csv`, `figure/bai_ng_correlazione_canonica.png`, `controlli_cv.txt`; report in `docs/fase2_cv/controlli_07_cv_previsioni.md` |
 | `08_cv_errori.R` | step 2.4, prima parte (Silvia): errore sul livello a h = 1, 12, 36 origine per origine, filtro di gennaio 2017 per `CP111`, RMSE e RMSE relativo al benchmark, figura dell'errore a 12 mesi. Meno di un secondo | `output/fase2_cv/errori_cv.csv`, `rmse_cv.csv`, `figure/errore_h12_per_origine.png`, `controlli_errori_cv.txt`; report in `docs/fase2_cv/controlli_08_cv_errori.md` |
 
 | `09_tabella_cv.R` | step 2.4, seconda parte (Silvia): tabella finale della CV nel formato della Tabella 24 del memorandum (RMSE del benchmark, RMSE relativo ed errore medio per gli altri metodi; std e nostd; h = 1, 12, 36; PCR e FarmTreat con il k scelto dallo script 10, uno per versione), su tutte le origini e su quelle fino a giugno 2018. Pochi secondi | `output/fase2_cv/tabelle/tabella_cv.csv`, `tabella_cv_numeri.csv`, `tabella_cv_<serie>[_fino_giu2018].tex`; report in `docs/fase2_cv/controlli_09_tabella_cv.md` |
@@ -42,7 +42,7 @@ lo stesso. Va corretto.
 
 | `12_stagionalita_cp111.R` | step 2.7 (Silvia): CV di `CP111` con tre stagionalità (due blocchi, un set di medie, un set + gradino 2013), tutti i metodi ai k scelti, per la decisione di gruppo in `docs/scelte_cv.md`. Legge dati e funzioni dallo script 07 senza rieseguirne il ciclo; con i due blocchi ritrova esattamente le previsioni dello script 07. Circa 1 minuto | `output/fase2_cv/tabelle/stagionalita_cp111.csv`, `stagionalita_cp111.tex` |
 
-Ordine di esecuzione: 07 → 08 → 10 → 09 → 11 → 12 (lo script 09 legge il k scelto dallo script 10; gli script 11 e 12 leggono i file di 07, 08 e 10). Le scelte (bozza) sono in `docs/scelte_cv.md`.
+Ordine di esecuzione: 07 → 08 → 10 → 09 → 11 → 12 (lo script 09 legge il k scelto dallo script 10; gli script 11 e 12 leggono i file di 07, 08 e 10). Le scelte, approvate dal gruppo il 28 ottobre 2026 prima delle stime (tag `scelte-congelate-2026-10-28`), sono in `docs/scelte_cv.md`.
 
 ```r
 source("R/fase2_cv/07_cv_previsioni.R")   # oppure: Rscript R/fase2_cv/07_cv_previsioni.R
