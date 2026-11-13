@@ -32,11 +32,11 @@
 <body>
 
 <h1>Scaletta del progetto, passo per passo</h1>
-<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.18 (Sezioni 5–15) · aggiornata al 7 novembre 2026, dopo la revisione finale</p>
+<p class="sub">L’euro in Croazia e i prezzi al consumo · fonte: MEMORANDUM v2.19 (Sezioni 5–15) · versione finale, 13 novembre 2026: progetto chiuso</p>
 
 <div class="box">
 <p><b>Come leggere questo documento.</b> Ogni step ha quattro voci: <b>Cosa vuol dire</b> (in parole semplici), <b>Cosa si fa</b> (concretamente), <b>Dove</b> (file o sezione del memorandum), <b>Stato</b>. Stato: <span class="ok">FATTO</span> · <span class="todo">DA FARE</span> · <span class="dec">DA DECIDERE</span>.</p>
-<p><b>Dove siamo oggi:</b> <b>Fasi 0–4 chiuse</b> (dati, cross-validation, stime, placebo). <b>Revisione finale fatta</b> (7 novembre, <code>docs/revisione_finale.md</code>): tutta la pipeline è stata rilanciata da zero e riproduce esattamente i file committati; numeri del testo su Overleaf controllati uno per uno. <b>Prossimo passo:</b> Fase 5, la scrittura del paper, partendo dalla lista R.4 qui sotto.</p>
+<p><b>Dove siamo oggi:</b> <b>progetto chiuso, Fasi 0–5 fatte.</b> Il paper è stato consegnato (solo il PDF, senza codice): <code>paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf</code>. Ogni numero del paper è stato ricontrollato contro gli output del repository (tabella “Dal paper ai file” nel <code>README</code>). Le liste “da fare” qui sotto sono rimaste come storia del lavoro.</p>
 <p><b>I risultati in tre righe:</b> (1) <b>TOTAL</b>, impatto a gennaio 2023: +0,41 punti con FarmTreat, non significativo (soglia 0,47): escludiamo salti di 0,7 punti o più; (2) <b>ristoranti e bar (CP111)</b>: +2,82 punti, t = 8,44, più grande di tutti gli errori della CV, confermato dagli altri metodi; (3) <b>TOTAL</b> nel tempo: lo scarto cumulato (7,9 punti) e l’effetto medio di Bai e Wang e Bai e Ng (0,11 al mese) non passano i placebo: nessuna prova solida di un effetto persistente dovuto all’euro.</p>
 </div>
 
@@ -46,7 +46,7 @@
 <li><b>Domanda secondaria “leggera”:</b> l’effetto è più forte in <b>ristoranti e bar (CP111)</b>, dove i prezzi vengono arrotondati?</li>
 <li><b>Idea:</b> si costruisce una “Croazia senza euro” (il <i>controfattuale</i>) usando i prezzi degli altri 25 paesi UE. Effetto = Croazia vera − Croazia senza euro.</li>
 <li><b>Problema:</b> le serie di controllo sono tantissime (1.113 gruppi, 325 divisioni) rispetto ai mesi (216 prima dell’euro): servono metodi di machine learning (fattori, lasso).</li>
-<li><b>Tre metodi + un benchmark:</b> Bai e Wang (principale), FarmTreat, Bai e Ng, e un OLS semplice di confronto.</li>
+<li><b>Tre metodi + un benchmark:</b> FarmTreat (principale nel paper per impatto e cumulato), Bai e Wang, Bai e Ng, e un OLS semplice di confronto.</li>
 </ul>
 
 <h2>Mappa delle fasi</h2>
@@ -54,12 +54,12 @@
 <tr><th>Fase</th><th>Cosa</th><th>Stato</th></tr>
 <tr><td>0</td><td>Approvare il memorandum, comunicare col professore</td><td><span class="ok">FATTO</span></td></tr>
 <tr><td>1a</td><td>Scaricare e verificare i dati</td><td><span class="ok">FATTO</span></td></tr>
-<tr><td>1b</td><td>Preparare i dati + diagnostiche</td><td><span class="ok">FATTO</span> (1b.6 rimandata alla Fase 5)</td></tr>
+<tr><td>1b</td><td>Preparare i dati + diagnostiche</td><td><span class="ok">FATTO</span> (1b.6, tabella delle misure croate: non compilata, misure citate nel testo del paper)</td></tr>
 <tr><td>2</td><td>Cross-validation: quale metodo funziona meglio, quanti fattori</td><td><span class="ok">FATTO</span> 2.1–2.7 (PR #13–#19); scelte congelate il 28 ottobre</td></tr>
 <tr><td>3</td><td>Stime finali dell’effetto dell’euro</td><td><span class="ok">FATTO</span> 3.0–3.6 (PR #24–#38); 3.7 tolto</td></tr>
 <tr><td>4</td><td>Placebo e robustezza</td><td><span class="ok">FATTO</span> 4.1–4.4 (PR #39–#42)</td></tr>
 <tr><td>R</td><td>Revisione finale: riproducibilità, dati, codice, coerenza con Overleaf, pulizia</td><td><span class="ok">FATTO</span> (7 novembre)</td></tr>
-<tr><td>5</td><td>Scrittura del paper</td><td><span class="todo">DA FARE</span> · lista in R.4</td></tr>
+<tr><td>5</td><td>Scrittura del paper</td><td><span class="ok">FATTO</span> · paper consegnato (13 novembre, v2.19)</td></tr>
 </table>
 
 <p><b>Regola d’oro (vale per tutto):</b> nessuna informazione dopo dicembre 2022 entra nelle stime della parte croata, e nessuna scelta si fa guardando il periodo dopo l’euro.</p>
@@ -388,7 +388,7 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <p><b>Giudizio:</b> il lavoro empirico (pre-registrazione, CV, tre metodi recenti, placebo, riproducibilità) è da 30 e lode; il documento non ancora. Con i punti 1–6 lo diventa.</p>
 
 <h2 class="fase">Fase 5 – Scrittura del paper</h2>
-<div class="box"><p><b>Da fare per primo:</b> la lista R.4 qui sopra. Il PDF del memorandum è stato ricompilato (v2.18). Scegliere se la parte su placebo e robustezze è la sottosezione breve di <code>results.tex</code> o la sezione completa di <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code> (non tutte e due).</p></div>
+<div class="box"><p><b>Stato: <span class="ok">FATTO</span></b>, paper consegnato (<code>paper/</code>). Le bozze di <code>paper/sezioni/</code> citate qui sotto sono state tolte il 13 novembre (restano nella storia git). Testo originale della fase: la lista R.4 qui sopra. Il PDF del memorandum è stato ricompilato (v2.18). Scegliere se la parte su placebo e robustezze è la sottosezione breve di <code>results.tex</code> o la sezione completa di <code>paper/sezioni/fase4_placebo/fase4_placebo.tex</code> (non tutte e due).</p></div>
 
 <h3>5.1 Base</h3>
 <ul><li>Paper in inglese su Overleaf, con le sezioni già pronte in <code>paper/sezioni/</code> (Bai e Wang, Results, placebo) e le parti per fase già scritte (1b, 2, 3.1–3.4), corrette come in R.3.</li></ul>
@@ -413,8 +413,8 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <ul>
 <li><b>Cosa vuol dire:</b> nel paper si discutono gli altri shock croati di gennaio 2023 che potrebbero confondersi con l’euro: Schengen, turismo 2023, tetti ai prezzi (memorandum Sez. 13).</li>
 <li><b>Cosa si fa:</b> compilare la tabella delle misure croate 2022–2023 (step 1b.6, rimandato qui) con periodo, voci coinvolte e fonte, e scrivere il paragrafo corrispondente.</li>
-<li><b>Dove:</b> <code>docs/fase1_dati/misure_politica_croate.md</code>; memorandum Sez. 11.3 e 13.</li>
-<li><b>Stato:</b> <span class="todo">DA FARE</span></li>
+<li><b>Dove:</b> memorandum Sez. 11.3 e 13.</li>
+<li><b>Stato:</b> <span class="ok">FATTO</span> nel testo (ipotesi A3 e conclusioni del paper); la tabella non è stata compilata ed è stata tolta.</li>
 </ul>
 
 <h2 class="fase">Priorità e divisione dei compiti</h2>
@@ -425,7 +425,7 @@ Bai e Ng a gennaio 2023 (confronto): −0,416 (ristima), −0,403 (tall-wide). E
 <li><del>Rifare la cross-validation (Fase 2)</del> — fatto (PR #13–#18).</li>
 <li><del>Fissare le scelte in <code>docs/scelte_cv.md</code> (2.7)</del> — fatto il 28 ottobre 2026 (PR #19).</li>
 <li><del>Stime, placebo, robustezze</del> — fatto (Fasi 3–4); revisione finale fatta.</li>
-<li>Scrittura del paper (Fase 5) — lista R.4.</li>
+<li><del>Scrittura del paper (Fase 5)</del> — fatto, paper consegnato.</li>
 </ol>
 <p><b>Divisione già proposta nel memorandum:</b></p>
 <ul>

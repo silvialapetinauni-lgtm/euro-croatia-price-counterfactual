@@ -3,24 +3,24 @@
 # Progetto: l'euro in Croazia e i prezzi al consumo (ML for Economists)
 #
 # Tabelle, numeri del testo e figure della sezione del paper sullo step 3.1
-# (paper/sezioni/fase3_bai_wang/fase3_bai_wang.tex), generati dai CSV di 14_bai_wang.R:
+# (Sezione 5.3 e Appendice C.3 del paper finale), generati dai CSV di 14_bai_wang.R:
 # nessun numero e' ricopiato a mano. Non stima nulla.
 #
 # Input:  output/fase3_stime/bai_wang_{sintesi,mensile}.csv
 #         output/fase2_cv/tabelle/mde.csv (effetto minimo rilevabile a 36 mesi)
-# Output: paper/sezioni/fase3_bai_wang/
+# Output: output/fase3_stime/paper_bai_wang/
 #           tab_totale_std.tex, tab_totale_nostd.tex, tab_impatto.tex,
 #           numeri.tex (macro \bw... usate nel testo),
 #           fig_bw_tau_std.png, fig_bw_tau_nostd.png
-#         Le tabelle e i numeri sono scritti per esteso in fase3_bai_wang.tex
-#         (file autonomo, senza \input); i file .tex generati qui servono da
-#         riferimento per ricontrollarli o aggiornarli se cambiano i CSV.
+#         Le figure sono le Figure 2 e 9 del paper (la Figura 2 vi e' impaginata
+#         con i pannelli affiancati); i file .tex servono da riferimento per
+#         ricontrollare i numeri della Tabella 10 e delle Sezioni 5.3 e C.3.
 # Da eseguire dalla cartella principale del progetto. Tempo: pochi secondi.
 # =====================================================================
 
 library(data.table)
 
-out_dir <- file.path("paper", "sezioni", "fase3_bai_wang")
+out_dir <- file.path("output", "fase3_stime", "paper_bai_wang")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 s <- fread(file.path("output", "fase3_stime", "bai_wang_sintesi.csv"))
