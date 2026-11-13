@@ -30,9 +30,9 @@ si possono anche lanciare uno per volta, nell'ordine: `Rscript 01_dati.R`, poi `
 | `esegui_tutto.R` | lancia in ordine i quattro file qui sotto |
 | `00_setup.R` | pacchetti, parametri comuni (date, paesi, numero di fattori, schema della CV), funzioni di supporto; lo leggono tutti gli altri file |
 | `01_dati.R` | **Dati.** Download da Eurostat degli indici HICP (ECOICOP v2, 2025 = 100) e dei pesi; variazioni log mensili; stagionalità croata tolta con due blocchi di medie del solo pre-trattamento; pannelli di controllo (25 paesi UE, 1.113 serie ai gruppi e 325 alle divisioni), destagionalizzati, standardizzati e no |
-| `02_cross_validation.R` | **Cross-validation.** 61 finte adozioni dell'euro nel pre-trattamento (2014–2019, orizzonte 36 mesi): previsioni di benchmark OLS, PCR, FarmTreat, Bai e Wang, Bai e Ng; errori sul livello dei prezzi; scelta del numero di fattori (k = 14); tabelle; effetto minimo rilevabile |
+| `02_cross_validation.R` | **Cross-validation.** 61 finte adozioni dell'euro nel pre-trattamento (2014–2019, orizzonte 36 mesi): previsioni di benchmark OLS, PCR, FarmTreat, Bai e Wang, Bai e Ng; errori sul livello dei prezzi; scelta del numero di fattori (k = 14); tabelle; effetto minimo rilevabile; CV di `CP111` con tre stagionalità |
 | `03_stime.R` | **Stime.** Condizione di rotazione di Bai e Ng; Bai e Wang (con tabelle e figure del paper); Bai e Ng; benchmark OLS; FarmTreat; i tre numeri di sintesi; figura "gradino o rampa" |
-| `04_placebo.R` | **Placebo.** Nel tempo (finto euro a gennaio 2017) e nello spazio (14 paesi UE come finti trattati) |
+| `04_placebo.R` | **Placebo.** Nel tempo (finto euro a gennaio 2017) e nello spazio (14 paesi UE come finti trattati), su `TOTAL` e sull'impatto di `CP111` |
 
 Dentro ogni file i passi sono funzioni (`passo_07_cv_previsioni`, `passo_18_farmtreat`, …), ognuna
 preceduta da un commento con cosa fa, cosa legge e cosa scrive; in fondo al file i passi vengono eseguiti
@@ -65,8 +65,11 @@ si ferma.
 | Sezione Bai e Wang: tabelle e figure | `output/fase3_stime/paper_bai_wang/` (`tab_*.tex`, `fig_bw_tau_*.png`) |
 | Robustezze (k = 1, sola costante, versione non standardizzata, Bai e Ng ai gruppi) | `output/fase3_stime/*_sintesi.csv` |
 | Cross-validation: RMSE, scelta di k, effetto minimo rilevabile | `output/fase2_cv/` (`rmse_cv.csv`, `scelta_k.csv`, `tabelle/`) |
+| `CP111`: CV con tre stagionalità (appendice) | `output/fase2_cv/tabelle/stagionalita_cp111.csv` e `.tex` |
+| `CP111`: percorso e cumulato a 12 e 36 mesi (appendice) | `output/fase3_stime/tre_numeri_sintesi.csv`, `tre_numeri_cumulati.csv` |
 | Placebo nel tempo (tabella e figura) | `output/fase4_robustezza/placebo_tempo_sintesi.csv`, `figure/placebo_tempo.png` |
 | Placebo nello spazio (figura) | `output/fase4_robustezza/placebo_spazio_sintesi.csv`, `figure/placebo_spazio.png` |
+| Placebo nello spazio sull'impatto di `CP111` | `output/fase4_robustezza/placebo_spazio_cp111_sintesi.csv`, `figure/placebo_spazio_cp111.png` |
 
 ### Numeri principali da ritrovare (`TOTAL`, versione standardizzata, dati di ottobre 2026)
 
@@ -82,3 +85,4 @@ si ferma.
 | Effetto cumulato, FarmTreat, dicembre 2025 | 7,95 punti (banda al 95% 5,72 – 9,38) |
 | Placebo nel tempo, impatto con FarmTreat | −0,43 (p = 0,098) |
 | Placebo nello spazio: posizione della Croazia | 11ª su 15 (p = 0,733) |
+| Placebo nello spazio sull'impatto di `CP111`: posizione della Croazia | 1ª su 15 (p = 0,067) |
