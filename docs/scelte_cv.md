@@ -499,7 +499,7 @@ Deciso dal gruppo il 7 novembre 2026 (opzione A) e scritto **prima** di stimare 
 
 **Stato: usato nel paper (decisione del gruppo del 9 novembre 2026), come controllo del risultato su `CP111`,
 non come test.** Fino al 9 novembre era "preparato, non usato": il gruppo aveva chiesto di averlo pronto, senza
-deciderne l'uso. Va dichiarato, e nel paper è dichiarato (`paper/sezioni/fase4_placebo/fase4_placebo.tex`, Step 2b):
+deciderne l'uso. Va dichiarato, e nel paper è dichiarato (Sezione 6.3 del paper finale):
 - la **regola** (punti 1–5 sotto) è stata scritta e committata **prima** di stimarlo (commit `2ee1fa9`, prima
   di `ea726b8`);
 - la decisione di **farlo** è arrivata **dopo aver visto i risultati di `TOTAL`** (sezioni 9 e 10), anche se il

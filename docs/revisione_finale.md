@@ -1,5 +1,9 @@
 # Revisione finale del progetto (7 novembre 2026)
 
+> **Documento storico.** Le correzioni delle sezioni 4 e 5 riguardavano la bozza su Overleaf e sono state
+> fatte prima della consegna; il paper finale è in `paper/`. Le bozze in `paper/sezioni/` citate qui sono state
+> tolte il 13 novembre 2026 (restano nella storia git). La parte sulla riproducibilità (sezioni 2–3) resta valida.
+
 Controllo completo del repository a progetto finito: dati, codice, risultati, documenti e coerenza con il
 testo su Overleaf (le tre parti incollate, Fase 1b, Fase 2 e Fase 3.1–3.4, più lo zip della Fase 4).
 Nessuna stima e nessuna scelta di `docs/scelte_cv.md` è stata cambiata.
