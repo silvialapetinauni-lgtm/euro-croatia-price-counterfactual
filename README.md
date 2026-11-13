@@ -4,7 +4,7 @@ Progetto per il corso **Machine Learning for Economists** (Prof. M. Barigozzi, U
 
 Autrici: Sara Melindi, Maria Elena Quatrini, Giulia De Caro, Silvia Lapetina.
 
-Paper consegnato: [`paper/paper.pdf`](paper/paper.pdf) (*Did the Euro Raise Prices in Croatia? A
+Paper consegnato: [`paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf`](paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf) (*Did the Euro Raise Prices in Croatia? A
 High-Dimensional Factor-Model Counterfactual*). Pacchetto di replica consegnato:
 [`replication_package/`](replication_package/) (in inglese, un comando: `Rscript run_all.R`).
 
@@ -119,7 +119,7 @@ orizzonte 36, 61 origini), errore sul livello dei prezzi a h = 1, 12, 36. Placeb
 | scelte fissate prima delle stime (pre-registrazione) | [`docs/scelte_cv.md`](docs/scelte_cv.md) |
 | note e controlli di ogni stima | [`docs/fase2_cv/`](docs/fase2_cv/), [`docs/fase3_stime/`](docs/fase3_stime/), [`docs/fase4_robustezza/`](docs/fase4_robustezza/) |
 | revisione finale: riproducibilità, coerenza con Overleaf, cosa manca | [`docs/revisione_finale.md`](docs/revisione_finale.md) |
-| il paper consegnato | [`paper/paper.pdf`](paper/paper.pdf) |
+| il paper consegnato | [`paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf`](paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf) |
 | il codice consegnato (replica in un comando) | [`replication_package/`](replication_package/) |
 | sezioni del paper in LaTeX con tabelle e figure generate (bozze di lavoro) | [`paper/sezioni/`](paper/sezioni/) |
 
@@ -165,7 +165,7 @@ cosa fa ciascun file.
 │   └── sessioni/                      # resoconti delle sessioni di lavoro
 ├── output/                            # tabelle, CSV e figure: una sottocartella per fase
 ├── archivio/                       # lavoro esplorativo fuori dalla pipeline (vecchi branch), con README
-└── paper/    ├── paper.pdf                      # PAPER CONSEGNATO
+└── paper/    ├── De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf  # PAPER CONSEGNATO
     └── sezioni/                       # bozze LaTeX delle sezioni, con tabelle e figure generate dagli script
 ```
 
@@ -201,7 +201,7 @@ source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori
 | 3 | Stime: ρ₂, Bai e Wang, Bai e Ng, benchmark OLS, FarmTreat, tre numeri, gradino o rampa | `R/fase3_stime/13`–`19`, `python/fase3_stime/20` | fatto |
 | 4 | Placebo nel tempo e nello spazio (robustezze: solo quelle già stimate) | `R/fase4_robustezza/21`–`23` | fatto |
 | — | Revisione finale: pipeline rilanciata da zero, coerenza con il testo | `docs/revisione_finale.md` | fatto (7/11) |
-| 5 | Scrittura del paper e pacchetto di replica | `paper/paper.pdf`, `replication_package/` | fatto |
+| 5 | Scrittura del paper e pacchetto di replica | `paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf`, `replication_package/` | fatto |
 
 ## Regole di lavoro
 
@@ -213,7 +213,7 @@ source("R/fase1_dati/06_diagnostiche_fattori.R") # diagnostiche sui fattori
 
 ## Dal paper ai file
 
-Da dove viene ogni tabella e figura di [`paper/paper.pdf`](paper/paper.pdf). Tutti i numeri sono stati
+Da dove viene ogni tabella e figura di [`paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf`](paper/De_Caro_Lapetina_Melindi_Quatrini_ML_Final_Essay.pdf). Tutti i numeri sono stati
 ricontrollati contro questi file il 13 novembre 2026. Le colonne indicano lo script della pipeline completa
 e il suo output; i risultati principali li rifà anche `replication_package/` (cartella `output/` creata
 dall'esecuzione).
