@@ -1,0 +1,113 @@
+=== GROUPS vs DIVISIONS COMPARISON (controls) ===
+
+      level    N sd_p50 p90_over_p10 max_over_min
+1: division  325   0.74          4.4         29.6
+2:    group 1113   0.86          7.3        269.8
+
+Eigenvalues (first 5):
+       level k eigenvalue_over_N cumulative_share ratio_k_k1
+ 1: division 1            0.0872           0.0872       1.73
+ 2: division 2            0.0504           0.1376       1.56
+ 3: division 3            0.0322           0.1698       1.16
+ 4: division 4            0.0277           0.1976       1.23
+ 5: division 5            0.0225           0.2201       1.05
+ 6:    group 1            0.0674           0.0674       2.29
+ 7:    group 2            0.0294           0.0968       1.22
+ 8:    group 3            0.0242           0.1210       1.10
+ 9:    group 4            0.0220           0.1430       1.03
+10:    group 5            0.0214           0.1644       1.11
+
+Criteria for k:
+      level k_bai_ng_icp2 k_ahn_horenstein
+1: division             2                1
+2:    group             3                1
+
+Factor strength:
+       level factor series_r2_above_005 series_share countries top_country
+ 1: division      1                 147         0.45        25          PL
+ 2: division      2                  42         0.13        24          LU
+ 3: division      3                  50         0.15        24          DK
+ 4: division      4                  55         0.17        21          IE
+ 5: division      5                  41         0.13        18          RO
+ 6:    group      1                 382         0.34        25          PL
+ 7:    group      2                 201         0.18        25          IE
+ 8:    group      3                 123         0.11        25          IT
+ 9:    group      4                 136         0.12        24          RO
+10:    group      5                 158         0.14        25          EL
+    top_country_share top_item top_item_share
+ 1:             0.087     CP01          0.233
+ 2:             0.062     CP07          0.716
+ 3:             0.076     CP03          0.497
+ 4:             0.094     CP03          0.172
+ 5:             0.114     CP01          0.157
+ 6:             0.119    CP111          0.098
+ 7:             0.071    CP073          0.088
+ 8:             0.073    CP072          0.283
+ 9:             0.125    CP072          0.172
+10:             0.084    CP072          0.069
+
+Block residuals (mean |corr|):
+      level k same_country different_countries same_country_same_div
+1: division 3       0.0826              0.0666                    NA
+2: division 4       0.0812              0.0651                    NA
+3:    group 3       0.0806              0.0618                0.0748
+4:    group 4       0.0794              0.0616                0.0724
+   same_country_different_div different_countries_same_div
+1:                         NA                           NA
+2:                         NA                           NA
+3:                     0.0612                          NaN
+4:                     0.0612                          NaN
+
+Loading stability (generalised correlation, max = k):
+       level                   comparison k generalised_corr
+ 1: division reference_2005_12_vs_2013_20 1            0.555
+ 2: division reference_2005_12_vs_2013_20 3            1.030
+ 3: division reference_2005_12_vs_2013_20 5            1.403
+ 4: division       pre_2005_20_vs_2021_25 1            0.136
+ 5: division       pre_2005_20_vs_2021_25 3            1.004
+ 6: division       pre_2005_20_vs_2021_25 5            1.530
+ 7:    group reference_2005_12_vs_2013_20 1            0.082
+ 8:    group reference_2005_12_vs_2013_20 3            0.420
+ 9:    group reference_2005_12_vs_2013_20 5            0.919
+10:    group       pre_2005_20_vs_2021_25 1            0.094
+11:    group       pre_2005_20_vs_2021_25 3            0.358
+12:    group       pre_2005_20_vs_2021_25 5            1.021
+
+k chosen by the CV (rule v2.8):
+      level  k mean_h12
+1: division 15    0.769
+2:    group 14    0.717
+
+--- division ---
+Benchmark:
+   series    1   12   36
+1:  CP111 0.37 1.31 2.19
+2:  TOTAL 0.26 0.92 3.93
+PCR / FarmTreat, CV k = 15 :
+   series    1   12   36
+1:  CP111 0.32 1.00 2.21
+2:  TOTAL 0.23 0.54 2.71
+Bai and Wang pre-period model, k = 2 :
+   series    1   12   36
+1:  CP111 0.33 1.09 2.27
+2:  TOTAL 0.23 1.06 4.07
+
+--- group ---
+Benchmark:
+   series    1   12   36
+1:  CP111 0.37 1.31 2.19
+2:  TOTAL 0.26 0.92 3.93
+PCR / FarmTreat, CV k = 14 :
+   series    1   12   36
+1:  CP111 0.32 1.02 2.02
+2:  TOTAL 0.24 0.41 0.90
+Bai and Wang pre-period model, k = 3 :
+   series    1   12   36
+1:  CP111 0.32 1.10 2.09
+2:  TOTAL 0.26 1.29 3.42
+
+Rule (h = 12, CV k): change in RMSE when moving to divisions
+   series rmse_groups rmse_divisions change
+1:  CP111        1.02           1.00 -0.020
+2:  TOTAL        0.41           0.54  0.298
+=> Under the rule: GROUPS as the main specification, divisions as robustness.

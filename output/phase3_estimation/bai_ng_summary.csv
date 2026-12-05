@@ -1,0 +1,45 @@
+series,version,method,quantity,estimate,se,ci_low,ci_high,statistic,p_value,note
+TOTAL,std,reest,avg_effect_36_months,0.11322,0.046831,0.021434,0.205007,2.417649,0.015621,var_loading = 0.000715944; var_noise = 0.00147717; Omega = 0.0531782; sigma2 pre = 0.0653405; L = 4; T0 = 216; T1 = 36
+TOTAL,std,reest,var_loading,0.000716,,,,,,""
+TOTAL,std,reest,var_noise,0.001477,,,,,,""
+TOTAL,std,tw,avg_effect_36_months,0.114805,0.0482,0.020335,0.209275,2.381847,0.017226,var_loading = 0.000768757; var_noise = 0.00155447; Omega = 0.0559608; sigma2 pre = 0.0681305; L = 4; T0 = 216; T1 = 36
+TOTAL,std,tw,var_loading,0.000769,,,,,,""
+TOTAL,std,tw,var_noise,0.001554,,,,,,""
+TOTAL,nostd,reest,avg_effect_36_months,0.197763,0.109311,-0.016483,0.412009,1.809178,0.070423,var_loading = 0.00171394; var_noise = 0.010235; Omega = 0.368459; sigma2 pre = 0.144356; L = 4; T0 = 216; T1 = 36
+TOTAL,nostd,reest,var_loading,0.001714,,,,,,""
+TOTAL,nostd,reest,var_noise,0.010235,,,,,,""
+TOTAL,nostd,tw,avg_effect_36_months,0.197122,0.109269,-0.017041,0.411285,1.804005,0.071231,var_loading = 0.00170289; var_noise = 0.0102368; Omega = 0.368525; sigma2 pre = 0.144426; L = 4; T0 = 216; T1 = 36
+TOTAL,nostd,tw,var_loading,0.001703,,,,,,""
+TOTAL,nostd,tw,var_noise,0.010237,,,,,,""
+TOTAL,std,reest,jan2023_observed_minus_counterfactual,-0.415507,,,,,,"descriptive, no test; observed 0.4060; counterfactual 0.8215"
+TOTAL,std,tw,jan2023_observed_minus_counterfactual,-0.40329,,,,,,"descriptive, no test; observed 0.4060; counterfactual 0.8093"
+TOTAL,std,projection,jan2023_observed_minus_counterfactual,-0.408794,,,,,,"descriptive, no test; observed 0.4060; counterfactual 0.8148"
+TOTAL,nostd,reest,jan2023_observed_minus_counterfactual,0.44354,,,,,,"descriptive, no test; observed 0.4060; counterfactual -0.0376"
+TOTAL,nostd,tw,jan2023_observed_minus_counterfactual,0.441493,,,,,,"descriptive, no test; observed 0.4060; counterfactual -0.0355"
+TOTAL,nostd,projection,jan2023_observed_minus_counterfactual,0.443291,,,,,,"descriptive, no test; observed 0.4060; counterfactual -0.0373"
+CP111,std,reest,jan2023_observed_minus_counterfactual,1.887668,,,,,,"descriptive, no test; observed 3.0901; counterfactual 1.2025"
+CP111,std,tw,jan2023_observed_minus_counterfactual,1.920544,,,,,,"descriptive, no test; observed 3.0901; counterfactual 1.1696"
+CP111,std,projection,jan2023_observed_minus_counterfactual,1.900581,,,,,,"descriptive, no test; observed 3.0901; counterfactual 1.1895"
+CP111,nostd,reest,jan2023_observed_minus_counterfactual,3.032893,,,,,,"descriptive, no test; observed 3.0901; counterfactual 0.0572"
+CP111,nostd,tw,jan2023_observed_minus_counterfactual,3.023098,,,,,,"descriptive, no test; observed 3.0901; counterfactual 0.0670"
+CP111,nostd,projection,jan2023_observed_minus_counterfactual,3.033753,,,,,,"descriptive, no test; observed 3.0901; counterfactual 0.0564"
+TOTAL,std,appendix,groups_k3_avg_effect_reest,0.009973,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_avg_effect_tw,0.012842,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k14_avg_effect_projection,0.222348,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k14_avg_effect_pcr,0.222348,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k14_max_diff_projection_pcr,0,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_rho1,0.998847,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_rho2,0.971096,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_r2_f1,0.956783,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_r2_f2,0.777707,,,,,,robustness in the appendix: point estimate only
+TOTAL,std,appendix,groups_k3_r2_f3,0.887418,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_avg_effect_reest,0.193036,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_avg_effect_tw,0.193399,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k14_avg_effect_projection,0.219076,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k14_avg_effect_pcr,0.219076,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k14_max_diff_projection_pcr,0,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_rho1,0.999019,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_rho2,0.996642,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_r2_f1,0.94852,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_r2_f2,0.89628,,,,,,robustness in the appendix: point estimate only
+TOTAL,nostd,appendix,groups_k3_r2_f3,0.990586,,,,,,robustness in the appendix: point estimate only

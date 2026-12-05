@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Series & Specification & Impact ($h=1$) & Dec.~2023 ($h=12$) & Dec.~2025 ($h=36$) \\
+\midrule
+\texttt{TOTAL} & OLS benchmark & 0.7 & 2.6 & 11.0 \\
+ & FarmTreat, groups, $k = 14$ & 0.7 & 1.2 & 2.5 \\
+ & PCR, groups, $k = 14$ & 0.7 & 1.2 & 2.5 \\
+ & Bai and Wang pre, divisions, $k = 2$ & 0.6 & 3.0 & 11.4 \\
+ & Bai and Ng tall-wide (a) & 0.7 & 3.0 & 12.2 \\
+ & Bai and Ng tall-wide (b) & 0.7 & 3.4 & 10.0 \\
+ & Bai and Ng with re-estimation (a) & 0.6 & 3.0 & 11.9 \\
+ & Bai and Ng with re-estimation (b) & 0.7 & 3.4 & 10.1 \\
+\midrule
+\texttt{CP111} & OLS benchmark & 1.0 & 3.3 & 6.0 \\
+ & FarmTreat, groups, $k = 14$ & 0.9 & 3.4 & 7.5 \\
+ & PCR, groups, $k = 14$ & 0.9 & 3.5 & 7.6 \\
+ & Bai and Wang pre, divisions, $k = 2$ & 0.9 & 3.2 & 10.9 \\
+ & Bai and Ng tall-wide (a) & 0.9 & 3.2 & 16.3 \\
+ & Bai and Ng tall-wide (b) & 1.0 & 3.5 & 8.9 \\
+ & Bai and Ng with re-estimation (a) & 0.9 & 3.3 & 15.0 \\
+ & Bai and Ng with re-estimation (b) & 1.0 & 3.5 & 9.0 \\
+\midrule
+\multicolumn{2}{l}{Reference: Eurostat, \texttt{TOTAL}} & 0.04--0.18 & \multicolumn{2}{c}{ECB: $\lesssim 0.4$ on annual inflation} \\
+\bottomrule
+\end{tabular}
+\caption{Minimum detectable effect, $2.8 \times$ CV RMSE (percentage points on the level; 80\% power, 5\% test), standardised version. $k$ of PCR and FarmTreat chosen by the CV; Bai and Ng on the divisions with $k = 2$. \texttt{CP111} with two-block seasonality and without the windows containing January 2017. Bai and Ng: (a) RMSE on all 61 origins; (b) only on the origins up to June 2018 (43 for \texttt{TOTAL}; 42, 31 and 18 for \texttt{CP111}), where the factors of the tall and the wide block coincide.}
+\label{tab:mde-std}
+\end{table}

@@ -1,0 +1,35 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Standardised} & \multicolumn{3}{c}{Not standardised} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Seasonality & Method & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+two blocks (v2.11, current) & OLS benchmark (RMSE) & 0.37 & 1.19 & 2.15 & 0.37 & 1.19 & 2.15 \\
+ & Bai and Wang pre & 0.92 & 0.97 & 1.82 & 0.91 & 0.98 & 2.95 \\
+ & PCR & 0.91 & 1.04 & 1.26 & 0.92 & 0.98 & 2.06 \\
+ & FarmTreat & 0.91 & 1.03 & 1.25 & 0.92 & 0.98 & 2.06 \\
+ & Bai and Ng tall-wide & 0.92 & 0.96 & 2.72 & 0.91 & 0.98 & 2.95 \\
+ & Bai and Ng with re-estimation & 0.92 & 0.98 & 2.49 & 0.91 & 0.98 & 2.95 \\
+\midrule
+one set of means & OLS benchmark (RMSE) & 0.37 & 1.21 & 2.07 & 0.37 & 1.21 & 2.07 \\
+ & Bai and Wang pre & 0.88 & 0.83 & 1.40 & 0.88 & 0.92 & 2.81 \\
+ & PCR & 0.87 & 0.92 & 1.11 & 0.90 & 0.88 & 1.71 \\
+ & FarmTreat & 0.88 & 0.92 & 1.11 & 0.90 & 0.88 & 1.71 \\
+ & Bai and Ng tall-wide & 0.89 & 0.82 & 2.51 & 0.88 & 0.92 & 2.81 \\
+ & Bai and Ng with re-estimation & 0.88 & 0.84 & 2.24 & 0.88 & 0.92 & 2.81 \\
+\midrule
+one set + 2013 step (v2.8) & OLS benchmark (RMSE) & 0.37 & 1.31 & 2.19 & 0.37 & 1.31 & 2.19 \\
+ & Bai and Wang pre & 0.88 & 0.83 & 1.04 & 0.88 & 0.88 & 2.87 \\
+ & PCR & 0.86 & 0.78 & 0.92 & 0.89 & 0.84 & 1.62 \\
+ & FarmTreat & 0.86 & 0.78 & 0.92 & 0.90 & 0.84 & 1.62 \\
+ & Bai and Ng tall-wide & 0.88 & 0.82 & 2.04 & 0.88 & 0.88 & 2.87 \\
+ & Bai and Ng with re-estimation & 0.88 & 0.85 & 1.77 & 0.88 & 0.88 & 2.87 \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{CP111}: Phase 2 CV with three seasonality treatments, without the windows containing January 2017 (60, 49 and 36 origins). Benchmark: RMSE on the price level (percentage points); other methods: RMSE relative to the benchmark with the same seasonality. PCR and FarmTreat on the groups with $k = 14$ (standardised) and $k = 21$ (not standardised); Bai and Wang and Bai and Ng on the divisions with $k = 2$.}
+\label{tab:seasonality-cp111}
+\end{table}

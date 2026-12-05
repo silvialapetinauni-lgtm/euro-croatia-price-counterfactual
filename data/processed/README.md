@@ -1,37 +1,37 @@
-# `data/processed/` — dati trasformati (MEMORANDUM v2.11)
+# `data/processed/` — transformed data
 
-Prodotti da `R/fase1_dati/03_trasforma_dati.R` a partire da `data/raw/hicp_minr_I25.rds`
-(data dell'ultima esecuzione in `supporto/data_esecuzione.txt`). Non si modificano a mano:
-per cambiarli si cambia lo script e lo si rilancia (circa 20 secondi).
+Produced by `R/phase1_data/03_transform_data.R` from `data/raw/hicp_minr_I25.rds`
+(date of the last run in `support/run_date.txt`). Never edited by hand:
+to change them, change the script and rerun it (about 20 seconds).
 
-## Formato comune
+## Common format
 
-- Ogni file esiste in `.rds` (per R) e `.csv` (per Python o Excel), con lo stesso contenuto.
-- File "larghi": una riga per mese, gen 2005 – dic 2025 (252 mesi: 216 pre, 36 post);
-  prima colonna `time`, poi una colonna per serie con id `PAESE_VOCE` (es. `DE_CP011`).
-- Valori: variazioni mensili y_t = 100 × (log P_t − log P_{t−1}), in punti percentuali.
-- Nessun valore mancante.
+- Every file exists as `.rds` (for R) and `.csv` (for Python or Excel), with the same content.
+- "Wide" files: one row per month, Jan 2005 – Dec 2025 (252 months: 216 pre, 36 post);
+  first column `time`, then one column per series with id `COUNTRY_ITEM` (e.g. `DE_CP011`).
+- Values: monthly changes y_t = 100 × (log P_t − log P_{t−1}), in percentage points.
+- No missing values.
 
-## Sottocartelle e step della pipeline
+## Subfolders and pipeline steps
 
-| Cartella | Cosa contiene | Step in cui si usa |
+| Folder | What it contains | Step in which it is used |
 |---|---|---|
-| [`croazia/`](croazia/) | le serie trattate HR_TOTAL e HR_CP111: grezze, destagionalizzate a due blocchi, medie stagionali | Fase 2 (grezze, ricalcolo per finestra), Fase 3 (destagionalizzate + medie per tornare ai livelli) |
-| [`controlli_gruppi/`](controlli_gruppi/) | pannello dei controlli a livello di gruppi ECOICOP (1.113 serie, 25 paesi) | Fase 2 (grezze), Fase 3 (PCA/fattori: `std` o `nostd`) |
-| [`controlli_divisioni/`](controlli_divisioni/) | pannello dei controlli a livello di divisioni ECOICOP (325 serie) | come i gruppi, come alternativa / robustezza |
-| [`benchmark/`](benchmark/) | stessa voce negli altri 25 paesi (TOTAL, CP111); TOTAL anche non destagionalizzato | Fase 2 e 3: benchmark a bassa dimensione (OLS); Fase 4: placebo tra paesi (TOTAL grezzo) |
-| [`supporto/`](supporto/) | calendario, deviazioni standard, elenchi delle serie | in tutte le fasi, per indici temporali, dummy e controlli |
+| [`croatia/`](croatia/) | the treated series HR_TOTAL and HR_CP111: raw, deseasonalised with two blocks, seasonal means | Phase 2 (raw, recomputed for each window), Phase 3 (deseasonalised + means to go back to levels) |
+| [`controls_groups/`](controls_groups/) | panel of controls at the ECOICOP group level (1,113 series, 25 countries) | Phase 2 (raw), Phase 3 (PCA/factors: `std` or `nostd`) |
+| [`controls_divisions/`](controls_divisions/) | panel of controls at the ECOICOP division level (325 series) | like the groups, as an alternative / robustness |
+| [`benchmark/`](benchmark/) | the same item in the other 25 countries (TOTAL, CP111); TOTAL also not deseasonalised | Phases 2 and 3: low-dimensional benchmark (OLS); Phase 4: placebo across countries (raw TOTAL) |
+| [`support/`](support/) | calendar, standard deviations, lists of series | in all phases, for time indices, dummies and checks |
 
-## Scelte (v2.11)
+## Choices
 
-- **Completezza**: una serie (coppia paese × voce) si tiene se ha tutti i livelli da dic 2004 a
-  dic 2025, positivi; si scarta solo quella serie, non la voce negli altri paesi.
-- **Croazia**: medie stagionali in due blocchi (2005–2012, 2013–2022, break dell'ingresso
-  nell'UE), calcolate solo sul pre; il post (2023–2025) usa il blocco 2 e non entra in nessuna media.
-  Per HR_CP111 gennaio 2017 (IVA sulla ristorazione) è escluso dalla media dei gennaio ma resta
-  nella serie. Nessun gradino di livello per CP111.
-- **Controlli e benchmark**: un solo set di 12 medie su tutto il campione 2005–2025, senza break.
-- **Standardizzazione**: solo i controlli (media 0, sd 1 su 2005–2025). Croazia e benchmark
-  restano in punti percentuali.
-- **CV**: medie stagionali e standardizzazione vanno ricalcolate in ogni finestra partendo dai
-  file `*_inflazione_grezza`; i file destagionalizzati qui usano tutto il campione.
+- **Completeness**: a series (country × item pair) is kept if it has all levels from Dec 2004 to
+  Dec 2025, positive; only that series is dropped, not the item in the other countries.
+- **Croatia**: seasonal means in two blocks (2005–2012, 2013–2022, break at EU accession),
+  computed on the pre-period only; the post-period (2023–2025) uses block 2 and enters no mean.
+  For HR_CP111, January 2017 (VAT on restaurants) is excluded from the mean of the Januaries but
+  stays in the series. No level step for CP111.
+- **Controls and benchmark**: a single set of 12 means over the whole 2005–2025 sample, no break.
+- **Standardisation**: controls only (mean 0, sd 1 over 2005–2025). Croatia and the benchmark
+  stay in percentage points.
+- **CV**: seasonal means and standardisation are recomputed in every window starting from the
+  `*_raw_inflation` files; the deseasonalised files here use the whole sample.

@@ -1,0 +1,15 @@
+series,version,quantity,estimate,se,ci_low,ci_high,statistic,p_value,note
+TOTAL,std,avg_effect_36_months,0.113414,0.062562,-0.009206,0.236034,1.812817,0.06986,var_reg = 0.00390686; var_f = 7.18154e-06
+TOTAL,std,diff_intercept_a1_minus_a0,0.156622,0.057378,0.044164,0.26908,2.729673,0.00634,t test
+TOTAL,std,chow_F_jan2023,,,,,2.727716,0.044662,"classical F, df = (3, 246)"
+TOTAL,std,intercept_only_post_dummy,0.12185,0.056428,0.011254,0.232446,2.159403,0.030819,"single regression, 252 months, HAC L = 4"
+TOTAL,nostd,avg_effect_36_months,0.197766,0.069429,0.061687,0.333844,2.848459,0.004393,var_reg = 0.00434566; var_f = 0.000474724
+TOTAL,nostd,diff_intercept_a1_minus_a0,0.231759,0.065416,0.103546,0.359973,3.542842,0.000396,t test
+TOTAL,nostd,chow_F_jan2023,,,,,8.974675,1.2e-05,"classical F, df = (3, 246)"
+TOTAL,nostd,intercept_only_post_dummy,0.199197,0.07214,0.057804,0.340589,2.76124,0.005758,"single regression, 252 months, HAC L = 4"
+TOTAL,std,impact_jan2023,-0.408794,,,,-1.761063,0.112903,observed 0.4060; counterfactual 0.8148; CV RMSE h=1 0.2321 (61 errors); threshold 0.4550; empirical p
+CP111,std,impact_jan2023,1.900581,,,,5.659884,0.016393,observed 3.0901; counterfactual 1.1895; CV RMSE h=1 0.3358 (60 errors); threshold 0.6582; empirical p
+TOTAL,std,k1_avg_effect_36_months,0.06824,,,,,,"robustness k = 1, point estimate only"
+TOTAL,std,k1_diff_intercept_a1_minus_a0,0.113127,,,,,,"robustness k = 1, point estimate only"
+TOTAL,nostd,k1_avg_effect_36_months,0.195167,,,,,,"robustness k = 1, point estimate only"
+TOTAL,nostd,k1_diff_intercept_a1_minus_a0,0.19283,,,,,,"robustness k = 1, point estimate only"

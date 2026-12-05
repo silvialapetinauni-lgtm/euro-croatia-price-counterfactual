@@ -1,0 +1,30 @@
+check,value,outcome
+T0 (pre months: 2005-01 - 2022-12),216,OK
+T1 (post months: 2023-01 - 2025-12),36,OK
+Croatian all-items HICP complete,TRUE,OK
+Start of the Croatian series (groups),1997-12-01,OK
+n0: complete Croatian groups,46,OK
+N: complete control groups (EU25),1113,OK
+N/T0 at the group level,5.2,OK
+N / initial CV window (120 months),9.3,OK
+N: complete control classes (robustness),2711,OK
+Donor-pool countries with complete groups,25,OK
+Minimum complete groups per donor country,41,OK
+Bulgaria and Croatia excluded from the controls,TRUE,OK
+Complete groups NO / IS / CH (robustness),"NO = 37, IS = 0, CH = 48",OK
+Benchmark: min countries for the same Croatian item,14 (CP102),OK
+Benchmark: max countries (p of design A),25,OK
+Complete Croatian item: CP111 (restaurants and cafes),TRUE,OK
+Complete Croatian item: CP045 (energy),TRUE,OK
+Complete Croatian item: CP011 (food),TRUE,OK
+Complete Croatian item: CP131 (personal care (hairdressers)),TRUE,OK
+Rolling CV origins,61,OK
+"Placebo 2017-01: pre / post months (36 months, ending 2019-12)",144 / 36,OK
+Croatian weights 2023-25 for all groups used,46 of 46,OK
+"Share of Croatian spending covered by the groups used (2023, %)",100,OK
+Panel for the PCA (T0-1 months x N series),215 x 1113,OK
+Variance explained by 1 / 3 / 5 / 10 factors (%),7.3 / 13.1 / 17.6 / 25.4,OK
+"Number of factors, Bai-Ng IC_p2 (kmax = 15)",3,OK
+"Noise (std, divisions k=2): explained variance % / pre R2 TOTAL / pre R2 CP111",14.8 / 0.53 / 0.56,OK
+"Noise (std, groups k=14): explained variance % / pre R2 TOTAL / pre R2 CP111",30.4 / 0.56 / 0.59,OK
+"Noise (std, groups k=3): explained variance % / pre R2 TOTAL / pre R2 CP111",13.1 / 0.43 / 0.54,OK

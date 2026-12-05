@@ -1,0 +1,44 @@
+=== Checks of 19_headline_numbers.R (2026-12-05 19:40) ===
+
+1-3. CV errors at h = 1 (std), RMSE and thresholds
+ series        method n_cv_errors cv_rmse_h1 rmse_file threshold
+  CP111   BaiWang_pre          60     0.3358    0.3358    0.6582
+  CP111     FarmTreat          60     0.3339    0.3339    0.6544
+  CP111 OLS_benchmark          60     0.3666    0.3666    0.7185
+  TOTAL   BaiWang_pre          61     0.2321    0.2321    0.4550
+  TOTAL     FarmTreat          61     0.2387    0.2387    0.4678
+  TOTAL OLS_benchmark          61     0.2627    0.2627    0.5149
+ threshold_design max_abs_err
+             0.66      1.5653
+             0.65      1.5639
+             0.72      1.3575
+             0.46      0.5487
+             0.47      0.5375
+             0.51      0.6018
+   excluded by the January 2017 filter:
+ series        method origin_date    month_h
+  CP111   BaiWang_pre  2016-12-01 2017-01-01
+  CP111     FarmTreat  2016-12-01 2017-01-01
+  CP111 OLS_benchmark  2016-12-01 2017-01-01
+   1 (61 errors TOTAL, 60 CP111): TRUE | 2 (RMSE = cv_rmse.csv): TRUE | 3 (thresholds = design document): TRUE 
+
+6. rho2 (TOTAL std, rule): 0.9981 -> Bai and Ng as a comparison 
+
+4. t and p recomputed against those of 18_farmtreat.R and 14_bai_wang.R
+ series      method        t   p_value  t_saved p_value_saved
+  CP111 BaiWang_pre  5.65988 0.0163934  5.65988      0.016393
+  CP111   FarmTreat  8.44274 0.0163934  8.44274      0.016393
+  TOTAL BaiWang_pre -1.76106 0.1129032 -1.76106      0.112903
+  TOTAL   FarmTreat  1.73203 0.1129032  1.73203      0.112903
+   outcome: TRUE 
+
+5. FarmTreat cumulative (TOTAL std): max |sum of the effects - cumulative| = 3e-06 
+            outcome  effect  p_value estimate  p_saved
+ cumulative_dec2023 2.16960 0.027473  2.16960 0.027473
+ cumulative_dec2025 7.94756 0.005495  7.94756 0.005495
+   outcome: TRUE 
+
+7. CP111, January 2023 of the recomputed path against 18_farmtreat.R: difference 3.1e-07 
+   outcome: TRUE 
+
+Summary of the checks: 1 = TRUE | 2 = TRUE | 3 = TRUE | 4 = TRUE | 5 = TRUE | 7 = TRUE 

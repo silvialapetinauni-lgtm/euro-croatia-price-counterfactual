@@ -1,0 +1,47 @@
+Controls: groups 1113, divisions 325; T = 252
+
+=== 1. Standard deviations of the deseasonalised monthly changes (p.p.) ===
+groups     p10 0.37  median 0.86  p90 2.66  p90/p10 7.3  max/min 270  share of total variance from the 5% most volatile series: 49%
+   10 most volatile: DE_CP082 11.76, EE_CP101 9.55, EE_CP095 8.97, SK_CP091 8.56, FR_CP098 8.21, CY_CP073 7.76, DK_CP112 7.54, AT_CP104 7.43, CZ_CP063 6.99, SE_CP098 6.43
+   10 least volatile: DE_CP041 0.04, BE_CP064 0.05, LU_CP041 0.12, ES_CP062 0.13, IT_CP111 0.14, FR_CP041 0.16, IT_CP055 0.16, IT_CP063 0.17, LU_CP071 0.17, FR_CP043 0.17
+   median by division: CP03 2.16, CP07 1.60, CP12 1.03, CP09 0.98, CP02 0.87, CP08 0.83, CP01 0.81, CP06 0.76, CP04 0.73, CP11 0.72, CP05 0.72, CP10 0.69, CP13 0.66
+divisions  p10 0.38  median 0.74  p90 1.69  p90/p10 4.4  max/min 30  share of total variance from the 5% most volatile series: 44%
+   10 most volatile: EL_CP03 6.06, NL_CP10 5.57, BE_CP03 4.95, RO_CP12 4.10, IT_CP03 4.05, ES_CP03 3.54, EE_CP10 3.41, LU_CP03 3.08, PT_CP03 2.87, NL_CP03 2.59
+   10 least volatile: ES_CP05 0.20, FR_CP10 0.21, ES_CP13 0.21, IT_CP13 0.22, FR_CP13 0.22, IT_CP05 0.23, RO_CP03 0.24, DE_CP13 0.25, BE_CP13 0.25, BE_CP06 0.26
+   median by division: CP03 2.15, CP04 1.55, CP07 1.20, CP09 0.77, CP02 0.76, CP01 0.72, CP10 0.67, CP08 0.66, CP12 0.65, CP06 0.64, CP11 0.59, CP05 0.48, CP13 0.39
+
+=== 2. Explained variance and number of factors ===
+groups     standardised        share of the first 1/2/3/5 factors: 6.7% / 9.7% / 12.1% / 16.4%   k Bai-Ng ICp2 = 3, k Ahn-Horenstein = 1
+groups     not standardised    share of the first 1/2/3/5 factors: 7.4% / 12.0% / 16.3% / 23.2%   k Bai-Ng ICp2 = 15, k Ahn-Horenstein = 1
+divisions  standardised        share of the first 1/2/3/5 factors: 8.7% / 13.8% / 17.0% / 22.0%   k Bai-Ng ICp2 = 2, k Ahn-Horenstein = 1
+divisions  not standardised    share of the first 1/2/3/5 factors: 13.4% / 21.3% / 28.4% / 38.1%   k Bai-Ng ICp2 = 13, k Ahn-Horenstein = 1
+
+=== 3. Who makes the factors: effective number of series and main divisions ===
+Weight of a series in a factor = loading^2 / sum of loadings^2 (sums to 1).
+Effective number of series = 1 / sum of weights^2 (N if all weigh the same).
+groups     standardised        f1: effective N    326 of 1113; divisions CP05 23%, CP09 13%, CP04 13%; top series: HU_CP111, PL_CP043, PL_CP054
+groups     standardised        f2: effective N    294 of 1113; divisions CP07 16%, CP09 15%, CP05 12%; top series: LV_CP073, CZ_CP021, FR_CP074
+groups     standardised        f3: effective N    181 of 1113; divisions CP07 33%, CP03 13%, CP09 12%; top series: BE_CP072, ES_CP072, EL_CP072
+groups     not standardised    f1: effective N     23 of 1113; divisions CP09 33%, CP07 31%, CP11 27%; top series: CY_CP073, DK_CP112, BE_CP112
+groups     not standardised    f2: effective N     15 of 1113; divisions CP03 57%, CP09 14%, CP11 9%; top series: EL_CP031, EL_CP032, DK_CP112
+groups     not standardised    f3: effective N      1 of 1113; divisions CP08 88%, CP09 4%, CP03 2%; top series: DE_CP082, EE_CP095, DE_CP098
+divisions  standardised        f1: effective N    126 of 325; divisions CP01 23%, CP05 17%, CP11 12%; top series: ES_CP05, CZ_CP11, PL_CP11
+divisions  standardised        f2: effective N     42 of 325; divisions CP07 72%, CP04 9%, CP01 4%; top series: ES_CP07, BE_CP07, LU_CP07
+divisions  standardised        f3: effective N     49 of 325; divisions CP03 50%, CP09 11%, CP11 8%; top series: IT_CP03, LT_CP03, EL_CP03
+divisions  not standardised    f1: effective N      4 of 325; divisions CP03 92%, CP12 3%, CP10 1%; top series: EL_CP03, IT_CP03, ES_CP03
+divisions  not standardised    f2: effective N      3 of 325; divisions CP10 56%, CP03 28%, CP12 7%; top series: NL_CP10, BE_CP03, RO_CP12
+divisions  not standardised    f3: effective N      6 of 325; divisions CP03 67%, CP10 23%, CP07 4%; top series: BE_CP03, NL_CP10, IT_CP03
+
+=== 4. Canonical correlations between standardised and non-standardised factors (1 = same space) ===
+groups     k = 2: 0.79, 0.08
+groups     k = 3: 0.80, 0.68, 0.01
+groups     k = 5: 0.90, 0.82, 0.68, 0.05, 0.03
+divisions  k = 2: 0.26, 0.02
+divisions  k = 3: 0.87, 0.34, 0.10
+divisions  k = 5: 0.98, 0.88, 0.65, 0.38, 0.04
+
+=== 5. R2 of the Croatian series (pre) on the first k factors ===
+groups     TOTAL  sta k=3: 0.43  sta k=5: 0.50  sta k=14: 0.56  not k=3: 0.00  not k=5: 0.06  not k=14: 0.38
+groups     CP111  sta k=3: 0.43  sta k=5: 0.44  sta k=14: 0.51  not k=3: 0.01  not k=5: 0.01  not k=14: 0.17
+divisions  TOTAL  sta k=2: 0.53  sta k=3: 0.53  sta k=5: 0.55  not k=2: 0.00  not k=3: 0.03  not k=5: 0.40
+divisions  CP111  sta k=2: 0.44  sta k=3: 0.44  sta k=5: 0.48  not k=2: 0.02  not k=3: 0.02  not k=5: 0.15

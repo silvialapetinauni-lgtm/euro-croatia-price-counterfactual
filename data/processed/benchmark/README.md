@@ -1,13 +1,13 @@
-# `benchmark/` — benchmark a bassa dimensione
+# `benchmark/` — low-dimensional benchmark
 
-La stessa voce della serie croata negli altri 25 paesi: circa 25 predittori, per l'OLS di confronto.
-Destagionalizzati con 12 medie su tutto il campione 2005–2025, **non** standardizzati (punti percentuali).
+The same item as the Croatian series in the other 25 countries: about 25 predictors, for the comparison OLS.
+Deseasonalised with 12 means over the whole 2005–2025 sample, **not** standardised (percentage points).
 
-| File | Contenuto | Step |
+| File | Content | Step |
 |---|---|---|
-| `benchmark_TOTAL_destag` | indice generale (TOTAL) dei 25 paesi | **Fase 2 e 3**: benchmark per HR_TOTAL |
-| `benchmark_CP111_destag` | ristoranti e bar (CP111) dei 25 paesi | **Fase 2 e 3**: benchmark per HR_CP111 |
-| `benchmark_TOTAL_inflazione_grezza` | TOTAL dei 25 paesi, variazioni mensili **non** destagionalizzate (stesse colonne di `benchmark_TOTAL_destag`) | **Fase 2 (CV)**: benchmark ricalcolato per finestra; **Fase 4, placebo tra paesi**: il paese "finto trattato" si destagionalizza come la Croazia (medie sul solo pre, un blocco) |
+| `benchmark_TOTAL_deseas` | headline index (TOTAL) of the 25 countries | **Phases 2 and 3**: benchmark for HR_TOTAL |
+| `benchmark_CP111_deseas` | restaurants and cafés (CP111) of the 25 countries | **Phases 2 and 3**: benchmark for HR_CP111 |
+| `benchmark_TOTAL_raw_inflation` | TOTAL of the 25 countries, monthly changes **not** deseasonalised (same columns as `benchmark_TOTAL_deseas`) | **Phase 2 (CV)**: benchmark recomputed for each window; **Phase 4, placebo across countries**: the "fictitious treated" country is deseasonalised with means over its pre-period only (one block) |
 
-Nella CV la versione grezza di CP111 si ottiene dalle colonne `*_CP111` di
-`../controlli_gruppi/controlli_gruppi_inflazione_grezza`.
+In the CV the raw version of CP111 is taken from the `*_CP111` columns of
+`../controls_groups/controls_groups_raw_inflation`.

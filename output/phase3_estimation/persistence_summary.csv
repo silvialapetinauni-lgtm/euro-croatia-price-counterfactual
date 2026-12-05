@@ -1,0 +1,8 @@
+tool,quantity,unit,estimate,band_low,band_high,p_value,source
+FarmTreat,impact_jan2023,points on the level,0.413372,,,0.112903,18_farmtreat.R (empirical p on the CV)
+FarmTreat,cumulative_dec2023,points on the level,2.169605,0.100687,3.843325,0.027473,18_farmtreat.R (blocks)
+FarmTreat,cumulative_dec2025,points on the level,7.947562,5.715178,9.375832,0.005495,18_farmtreat.R (blocks)
+FarmTreat,avg_effect_36_months,points per month,0.220766,0.158755,0.26044,0.005495,"18_farmtreat.R (cumulative / 36, blocks)"
+Bai and Wang,diff_intercept_a1_minus_a0,points per month,0.156622,0.044164,0.26908,0.00634,14_bai_wang.R (HAC)
+Bai and Wang,avg_effect_36_months,points per month,0.113414,-0.009206,0.236034,0.06986,14_bai_wang.R (HAC)
+Bai and Ng (re-estimated),avg_effect_36_months,points per month,0.11322,0.021434,0.205007,0.015621,15_bai_ng.R (section 7.2 of pre_registered_choices.md)

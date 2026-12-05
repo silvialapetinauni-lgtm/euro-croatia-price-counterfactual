@@ -1,9 +1,0 @@
-serie,versione,quantita,stima,banda_inf,banda_sup,osservato,controfattuale,rmse_cv_h1,soglia,t,p_value,n_errori,metodo_p
-TOTAL,std,impatto_gen2023,0.413372,,,0.405961,-0.007411,0.238663,0.46777,1.732035,0.112903,61,empirico sulla CV
-CP111,std,impatto_gen2023,2.818834,,,3.090124,0.27129,0.333877,0.654386,8.442744,0.016393,60,empirico sulla CV
-TOTAL,std,cumulato_dic2023,2.169605,0.100687,3.843325,,,,,,0.027473,181,blocchi del pre
-TOTAL,std,cumulato_dic2025,7.947562,5.715178,9.375832,,,,,,0.005495,181,blocchi del pre
-TOTAL,std,effetto_medio_36_mesi,0.220766,0.158755,0.26044,,,,,,0.005495,181,blocchi del pre
-TOTAL,nostd,cumulato_dic2023,3.770948,1.461707,5.758381,,,,,,0.005495,181,blocchi del pre
-TOTAL,nostd,cumulato_dic2025,7.960871,5.45476,11.160918,,,,,,0.005495,181,blocchi del pre
-TOTAL,nostd,effetto_medio_36_mesi,0.221135,0.151521,0.310025,,,,,,0.005495,181,blocchi del pre

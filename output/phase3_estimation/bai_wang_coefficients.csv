@@ -1,0 +1,13 @@
+series,version,regime,months,hac_lag,coefficient,estimate,se_hac
+TOTAL,std,pre,216,4,a,0.01167,0.017035
+TOTAL,std,pre,216,4,lambda_1,-0.256484,0.022812
+TOTAL,std,pre,216,4,lambda_2,0.087625,0.020813
+TOTAL,std,post,36,3,a,0.168292,0.054791
+TOTAL,std,post,36,3,lambda_1,-0.196856,0.062909
+TOTAL,std,post,36,3,lambda_2,0.132823,0.050449
+TOTAL,nostd,pre,216,4,a,-0.00038,0.041306
+TOTAL,nostd,pre,216,4,lambda_1,0.007683,0.020161
+TOTAL,nostd,pre,216,4,lambda_2,0.019501,0.021222
+TOTAL,nostd,post,36,3,a,0.231379,0.050725
+TOTAL,nostd,post,36,3,lambda_1,-0.344866,0.04861
+TOTAL,nostd,post,36,3,lambda_2,0.33919,0.068473
