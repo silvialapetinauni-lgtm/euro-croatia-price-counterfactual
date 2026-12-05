@@ -26,3 +26,9 @@ Thumbs.db
 __pycache__/
 output/fase1_scelte_trasformazioni/stagionalita_standardizzazione/cv_errori.csv
 output/fase1_scelte_trasformazioni/livelli/5_cv_errori.csv
+
+# Python / editor
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/

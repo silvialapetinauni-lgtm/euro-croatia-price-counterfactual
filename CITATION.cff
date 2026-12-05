@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or the results, please cite it as below."
+title: "Did the Euro Raise Prices in Croatia? A High-Dimensional Factor-Model Counterfactual"
+authors:
+  - family-names: De Caro
+    given-names: Giulia
+  - family-names: Lapetina
+    given-names: Silvia
+  - family-names: Melindi
+    given-names: Sara
+  - family-names: Quatrini
+    given-names: Maria Elena
+date-released: 2026-11-13
+license: MIT
+repository-code: "https://github.com/silvialapetinauni-lgtm/euro-croatia-price-counterfactual"
+keywords:
+  - econometrics
+  - causal inference
+  - factor models
+  - high-dimensional statistics
+  - inflation
+  - euro adoption
+  - Croatia
