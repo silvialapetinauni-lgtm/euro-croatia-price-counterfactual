@@ -1,0 +1,289 @@
+=== CV: RMSE (mean bias) of the log level, 61 origins ===
+k = Bai and Ng k (groups 3, divisions 2). Bias > 0: the model underestimates the level.
+
+--- A. Dummies | PCR | Bai and Ng k | windows: all ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.40 (+0.06) 1.73 (+0.78) 3.78 (+3.24)
+  CP111      design_step_jan17 0.40 (+0.07) 1.98 (+0.79) 4.16 (+3.04)
+  CP111                  jan17 0.40 (+0.06) 1.71 (+0.67) 3.55 (+2.90)
+  CP111          jan_feb_jun17 0.40 (+0.06) 1.73 (+0.77) 3.75 (+3.21)
+  CP111               no_dummy 0.40 (+0.05) 1.68 (+0.58) 3.59 (+2.74)
+  CP111          step_all_2017 0.41 (+0.09) 2.06 (+1.11) 4.67 (+4.14)
+  TOTAL        design_two_sets 0.23 (+0.08) 1.06 (+0.87) 4.07 (+3.81)
+  TOTAL                one_set 0.27 (-0.06) 0.83 (-0.73) 2.17 (-2.08)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.08) 1.07 (+0.87) 4.09 (+3.83)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 1.09 (+0.92) 4.10 (+3.86)
+  TOTAL    two_sets_shape_only 0.22 (-0.06) 0.88 (-0.77) 1.94 (-1.91)
+     group_h1    group_h12    group_h36
+ 0.40 (+0.10) 2.07 (+1.18) 4.32 (+3.30)
+ 0.40 (+0.06) 1.92 (+0.71) 3.68 (+1.82)
+ 0.40 (+0.09) 2.03 (+1.07) 4.20 (+3.26)
+ 0.40 (+0.10) 2.06 (+1.17) 4.29 (+3.36)
+ 0.40 (+0.08) 2.01 (+0.89) 4.19 (+2.47)
+ 0.40 (+0.08) 1.97 (+0.95) 3.76 (+2.41)
+ 0.26 (+0.08) 1.29 (+0.74) 3.42 (+2.76)
+ 0.30 (-0.01) 1.03 (-0.29) 2.80 (-1.18)
+ 0.26 (+0.08) 1.29 (+0.75) 3.42 (+2.79)
+ 0.26 (+0.09) 1.35 (+0.82) 3.63 (+2.85)
+ 0.24 (-0.02) 1.11 (-0.45) 3.62 (-1.85)
+
+--- A. Dummies | PCR | Bai and Ng k | windows: without_jan17_in_forecast ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.33 (+0.03) 1.06 (+0.21) 3.36 (+2.63)
+  CP111      design_step_jan17 0.33 (+0.04) 1.09 (+0.07) 2.27 (+1.24)
+  CP111                  jan17 0.33 (+0.03) 1.01 (+0.08) 2.89 (+2.07)
+  CP111          jan_feb_jun17 0.33 (+0.03) 1.05 (+0.20) 3.30 (+2.58)
+  CP111               no_dummy 0.32 (+0.02) 0.95 (-0.03) 2.99 (+1.78)
+  CP111          step_all_2017 0.33 (+0.06) 1.28 (+0.47) 3.57 (+3.11)
+  TOTAL        design_two_sets 0.23 (+0.08) 0.88 (+0.69) 4.00 (+3.57)
+  TOTAL                one_set 0.27 (-0.06) 0.88 (-0.79) 2.35 (-2.24)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.08) 0.88 (+0.70) 4.04 (+3.60)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 0.91 (+0.75) 3.96 (+3.57)
+  TOTAL    two_sets_shape_only 0.23 (-0.06) 0.94 (-0.85) 1.93 (-1.89)
+     group_h1    group_h12    group_h36
+ 0.33 (+0.07) 1.25 (+0.54) 2.35 (+1.40)
+ 0.32 (+0.03) 1.10 (+0.02) 2.09 (-0.40)
+ 0.32 (+0.07) 1.14 (+0.41) 1.98 (+1.33)
+ 0.33 (+0.07) 1.23 (+0.53) 2.28 (+1.50)
+ 0.33 (+0.05) 1.12 (+0.18) 1.91 (-0.01)
+ 0.33 (+0.05) 1.20 (+0.32) 2.31 (+0.61)
+ 0.26 (+0.08) 1.10 (+0.47) 2.02 (+1.40)
+ 0.30 (-0.01) 1.08 (-0.55) 3.57 (-2.58)
+ 0.26 (+0.08) 1.09 (+0.47) 2.01 (+1.44)
+ 0.26 (+0.09) 1.15 (+0.54) 2.17 (+1.34)
+ 0.24 (-0.01) 1.20 (-0.70) 4.69 (-3.47)
+
+--- A. Dummies | PCR | Bai and Ng k | windows: without_months2017_in_forecast ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.25 (-0.01) 1.02 (-0.02) 3.70 (+2.89)
+  CP111      design_step_jan17 0.23 (-0.01) 0.95 (-0.27) 1.58 (+0.61)
+  CP111                  jan17 0.24 (-0.01) 0.98 (-0.15) 3.14 (+2.27)
+  CP111          jan_feb_jun17 0.25 (-0.01) 1.02 (-0.03) 3.62 (+2.83)
+  CP111               no_dummy 0.24 (-0.03) 0.95 (-0.24) 3.36 (+2.09)
+  CP111          step_all_2017 0.24 (+0.01) 1.07 (+0.11) 3.23 (+2.70)
+  TOTAL        design_two_sets 0.23 (+0.07) 0.63 (+0.49) 4.41 (+3.89)
+  TOTAL                one_set 0.27 (-0.07) 0.96 (-0.91) 2.47 (-2.32)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.07) 0.63 (+0.49) 4.45 (+3.93)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 0.68 (+0.55) 4.32 (+3.85)
+  TOTAL    two_sets_shape_only 0.23 (-0.06) 1.03 (-0.99) 1.82 (-1.77)
+     group_h1    group_h12    group_h36
+ 0.23 (+0.02) 1.11 (+0.26) 1.52 (+0.56)
+ 0.23 (-0.01) 1.05 (-0.26) 1.90 (-1.26)
+ 0.23 (+0.02) 1.02 (+0.15) 1.19 (+0.77)
+ 0.23 (+0.02) 1.09 (+0.26) 1.44 (+0.75)
+ 0.22 (-0.00) 1.08 (-0.05) 1.54 (-0.86)
+ 0.23 (+0.00) 1.11 (+0.02) 1.84 (-0.38)
+ 0.25 (+0.07) 0.89 (+0.14) 1.34 (+0.71)
+ 0.29 (-0.02) 1.19 (-0.84) 4.24 (-3.43)
+ 0.25 (+0.07) 0.88 (+0.15) 1.32 (+0.76)
+ 0.26 (+0.07) 0.94 (+0.22) 1.48 (+0.54)
+ 0.24 (-0.03) 1.34 (-0.99) 5.59 (-4.62)
+
+--- A. Dummies | FarmTreat | Bai and Ng k | windows: all ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.40 (+0.07) 1.75 (+0.81) 3.81 (+3.27)
+  CP111      design_step_jan17 0.40 (+0.07) 1.99 (+0.79) 4.18 (+2.99)
+  CP111                  jan17 0.39 (+0.06) 1.72 (+0.66) 3.52 (+2.84)
+  CP111          jan_feb_jun17 0.40 (+0.07) 1.75 (+0.80) 3.78 (+3.24)
+  CP111               no_dummy 0.40 (+0.06) 1.71 (+0.56) 3.53 (+2.61)
+  CP111          step_all_2017 0.41 (+0.09) 2.07 (+1.11) 4.68 (+4.14)
+  TOTAL        design_two_sets 0.23 (+0.08) 1.06 (+0.87) 4.07 (+3.81)
+  TOTAL                one_set 0.27 (-0.06) 0.83 (-0.73) 2.17 (-2.08)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.08) 1.07 (+0.87) 4.09 (+3.83)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 1.09 (+0.92) 4.10 (+3.86)
+  TOTAL    two_sets_shape_only 0.23 (-0.05) 0.85 (-0.74) 1.91 (-1.88)
+     group_h1    group_h12    group_h36
+ 0.40 (+0.10) 2.07 (+1.18) 4.32 (+3.30)
+ 0.40 (+0.07) 1.92 (+0.71) 3.67 (+1.78)
+ 0.40 (+0.10) 2.02 (+1.07) 4.18 (+3.20)
+ 0.40 (+0.10) 2.06 (+1.17) 4.29 (+3.36)
+ 0.40 (+0.08) 2.01 (+0.89) 4.19 (+2.47)
+ 0.40 (+0.08) 1.97 (+0.95) 3.76 (+2.41)
+ 0.26 (+0.08) 1.22 (+0.76) 3.39 (+2.82)
+ 0.30 (-0.01) 0.98 (-0.27) 2.74 (-1.15)
+ 0.26 (+0.08) 1.22 (+0.77) 3.39 (+2.84)
+ 0.26 (+0.09) 1.29 (+0.85) 3.62 (+2.95)
+ 0.24 (-0.02) 1.01 (-0.40) 3.45 (-1.75)
+
+--- A. Dummies | FarmTreat | Bai and Ng k | windows: without_jan17_in_forecast ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.32 (+0.04) 1.11 (+0.25) 3.40 (+2.69)
+  CP111      design_step_jan17 0.32 (+0.04) 1.11 (+0.07) 2.26 (+1.14)
+  CP111                  jan17 0.32 (+0.03) 1.04 (+0.07) 2.84 (+1.97)
+  CP111          jan_feb_jun17 0.32 (+0.04) 1.11 (+0.24) 3.35 (+2.63)
+  CP111               no_dummy 0.32 (+0.03) 1.02 (-0.06) 2.85 (+1.58)
+  CP111          step_all_2017 0.33 (+0.06) 1.29 (+0.48) 3.57 (+3.10)
+  TOTAL        design_two_sets 0.23 (+0.08) 0.88 (+0.69) 4.00 (+3.57)
+  TOTAL                one_set 0.27 (-0.06) 0.88 (-0.79) 2.35 (-2.24)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.08) 0.88 (+0.70) 4.04 (+3.60)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 0.91 (+0.75) 3.96 (+3.57)
+  TOTAL    two_sets_shape_only 0.23 (-0.05) 0.90 (-0.81) 1.93 (-1.89)
+     group_h1    group_h12    group_h36
+ 0.33 (+0.07) 1.25 (+0.54) 2.35 (+1.40)
+ 0.32 (+0.04) 1.10 (+0.02) 2.07 (-0.46)
+ 0.32 (+0.07) 1.14 (+0.40) 1.89 (+1.24)
+ 0.33 (+0.07) 1.23 (+0.53) 2.28 (+1.50)
+ 0.33 (+0.05) 1.11 (+0.18) 1.91 (-0.01)
+ 0.33 (+0.05) 1.20 (+0.32) 2.31 (+0.61)
+ 0.26 (+0.08) 1.01 (+0.50) 1.97 (+1.51)
+ 0.30 (-0.01) 1.03 (-0.53) 3.49 (-2.54)
+ 0.26 (+0.08) 1.00 (+0.50) 1.97 (+1.55)
+ 0.26 (+0.09) 1.05 (+0.58) 2.12 (+1.51)
+ 0.24 (-0.02) 1.08 (-0.64) 4.47 (-3.28)
+
+--- A. Dummies | FarmTreat | Bai and Ng k | windows: without_months2017_in_forecast ---
+ series                   spec  division_h1 division_h12 division_h36
+  CP111               all_2017 0.25 (-0.01) 1.03 (-0.02) 3.68 (+2.87)
+  CP111      design_step_jan17 0.23 (-0.01) 0.97 (-0.28) 1.56 (+0.47)
+  CP111                  jan17 0.24 (-0.02) 1.01 (-0.17) 3.05 (+2.13)
+  CP111          jan_feb_jun17 0.25 (-0.01) 1.03 (-0.03) 3.60 (+2.80)
+  CP111               no_dummy 0.24 (-0.03) 1.01 (-0.30) 3.15 (+1.77)
+  CP111          step_all_2017 0.24 (+0.01) 1.08 (+0.11) 3.21 (+2.68)
+  TOTAL        design_two_sets 0.23 (+0.07) 0.63 (+0.49) 4.41 (+3.89)
+  TOTAL                one_set 0.27 (-0.07) 0.96 (-0.91) 2.47 (-2.32)
+  TOTAL two_sets_impulse_jan17 0.23 (+0.07) 0.63 (+0.49) 4.45 (+3.93)
+  TOTAL two_sets_impulse_may12 0.23 (+0.08) 0.68 (+0.55) 4.32 (+3.85)
+  TOTAL    two_sets_shape_only 0.23 (-0.06) 0.99 (-0.94) 1.82 (-1.77)
+     group_h1    group_h12    group_h36
+ 0.23 (+0.02) 1.11 (+0.26) 1.52 (+0.56)
+ 0.23 (-0.01) 1.05 (-0.26) 1.91 (-1.30)
+ 0.23 (+0.02) 1.02 (+0.14) 1.16 (+0.72)
+ 0.23 (+0.02) 1.09 (+0.26) 1.44 (+0.75)
+ 0.22 (-0.00) 1.07 (-0.06) 1.54 (-0.86)
+ 0.23 (+0.00) 1.11 (+0.02) 1.84 (-0.38)
+ 0.25 (+0.07) 0.80 (+0.21) 1.35 (+0.91)
+ 0.30 (-0.03) 1.13 (-0.80) 4.15 (-3.36)
+ 0.25 (+0.07) 0.80 (+0.22) 1.35 (+0.96)
+ 0.25 (+0.07) 0.86 (+0.31) 1.48 (+0.82)
+ 0.24 (-0.03) 1.21 (-0.91) 5.33 (-4.40)
+
+Number of origins by windows (CP111, h = 12):  all 61; without_jan17_in_forecast 49; without_months2017_in_forecast 38 
+
+--- B. Standardisation: design specification, windows without January 2017 for CP111 ---
+
+Bai and Ng k:
+       level series  h not_standardised standardised
+ 1: division  CP111  1            0.329        0.327
+ 2: division  CP111 12            1.157        1.089
+ 3: division  CP111 36            6.293        2.269
+ 4: division  TOTAL  1            0.260        0.232
+ 5: division  TOTAL 12            1.108        1.063
+ 6: division  TOTAL 36            5.873        4.072
+ 7:    group  CP111  1            0.329        0.322
+ 8:    group  CP111 12            1.162        1.098
+ 9:    group  CP111 36            6.322        2.088
+10:    group  TOTAL  1            0.285        0.261
+11:    group  TOTAL 12            1.105        1.295
+12:    group  TOTAL 36            5.646        3.419
+
+Best CV k (mean of TOTAL and CP111 at h = 12) for each case:
+      level  standardisation  k  mean
+1: division     standardised 15 0.769
+2: division not_standardised 15 0.830
+3:    group     standardised 14 0.717
+4:    group not_standardised 12 1.001
+       level  standardisation  k series  h  rmse
+ 1: division not_standardised 15  TOTAL  1 0.236
+ 2: division not_standardised 15  TOTAL 12 0.728
+ 3: division not_standardised 15  TOTAL 36 3.960
+ 4: division not_standardised 15  CP111  1 0.326
+ 5: division not_standardised 15  CP111 12 0.932
+ 6: division not_standardised 15  CP111 36 2.713
+ 7: division     standardised 15  TOTAL  1 0.225
+ 8: division     standardised 15  TOTAL 12 0.537
+ 9: division     standardised 15  TOTAL 36 2.707
+10: division     standardised 15  CP111  1 0.318
+11: division     standardised 15  CP111 12 1.001
+12: division     standardised 15  CP111 36 2.209
+13:    group not_standardised 12  TOTAL  1 0.229
+14:    group not_standardised 12  TOTAL 12 0.837
+15:    group not_standardised 12  TOTAL 36 4.369
+16:    group not_standardised 12  CP111  1 0.336
+17:    group not_standardised 12  CP111 12 1.164
+18:    group not_standardised 12  CP111 36 5.468
+19:    group     standardised 14  TOTAL  1 0.238
+20:    group     standardised 14  TOTAL 12 0.414
+21:    group     standardised 14  TOTAL 36 0.900
+22:    group     standardised 14  CP111  1 0.320
+23:    group     standardised 14  CP111 12 1.021
+24:    group     standardised 14  CP111 36 2.019
+       level  standardisation  k series  h  rmse
+
+RMSE at h = 12 for k = 1..15 (PCR):
+       level series  k not_standardised standardised
+ 1: division  CP111  1            1.166        1.115
+ 2: division  CP111  2            1.157        1.089
+ 3: division  CP111  3            1.160        1.036
+ 4: division  CP111  4            1.134        1.024
+ 5: division  CP111  5            1.127        1.022
+ 6: division  CP111  6            1.141        1.039
+ 7: division  CP111  7            1.124        1.059
+ 8: division  CP111  8            1.109        1.054
+ 9: division  CP111  9            1.071        1.067
+10: division  CP111 10            1.035        1.072
+11: division  CP111 11            1.007        1.055
+12: division  CP111 12            0.993        1.033
+13: division  CP111 13            0.976        1.026
+14: division  CP111 14            0.964        1.013
+15: division  CP111 15            0.932        1.001
+16: division  TOTAL  1            1.091        1.067
+17: division  TOTAL  2            1.108        1.063
+18: division  TOTAL  3            0.833        0.967
+19: division  TOTAL  4            0.808        1.018
+20: division  TOTAL  5            0.795        0.753
+21: division  TOTAL  6            0.783        0.732
+22: division  TOTAL  7            0.784        0.716
+23: division  TOTAL  8            0.796        0.703
+24: division  TOTAL  9            0.804        0.667
+25: division  TOTAL 10            0.812        0.621
+26: division  TOTAL 11            0.831        0.586
+27: division  TOTAL 12            0.821        0.582
+28: division  TOTAL 13            0.832        0.564
+29: division  TOTAL 14            0.819        0.533
+30: division  TOTAL 15            0.728        0.537
+31:    group  CP111  1            1.163        1.139
+32:    group  CP111  2            1.161        1.151
+33:    group  CP111  3            1.162        1.098
+34:    group  CP111  4            1.172        1.101
+35:    group  CP111  5            1.143        1.117
+36:    group  CP111  6            1.154        1.098
+37:    group  CP111  7            1.141        1.032
+38:    group  CP111  8            1.142        1.068
+39:    group  CP111  9            1.168        1.107
+40:    group  CP111 10            1.180        1.068
+41:    group  CP111 11            1.196        1.039
+42:    group  CP111 12            1.164        1.020
+43:    group  CP111 13            1.166        1.025
+44:    group  CP111 14            1.186        1.021
+45:    group  CP111 15            1.182        1.005
+46:    group  TOTAL  1            1.085        1.252
+47:    group  TOTAL  2            1.086        1.224
+48:    group  TOTAL  3            1.105        1.295
+49:    group  TOTAL  4            1.062        1.130
+50:    group  TOTAL  5            1.065        1.129
+51:    group  TOTAL  6            1.012        0.962
+52:    group  TOTAL  7            0.933        0.914
+53:    group  TOTAL  8            0.931        0.723
+54:    group  TOTAL  9            0.888        0.623
+55:    group  TOTAL 10            0.832        0.544
+56:    group  TOTAL 11            0.828        0.521
+57:    group  TOTAL 12            0.837        0.508
+58:    group  TOTAL 13            0.855        0.495
+59:    group  TOTAL 14            0.863        0.414
+60:    group  TOTAL 15            0.852        0.443
+       level series  k not_standardised standardised
+
+FarmTreat (Bai and Ng k):
+       level series  h not_standardised standardised
+ 1: division  CP111  1            0.321        0.318
+ 2: division  CP111 12            1.170        1.110
+ 3: division  CP111 36            5.775        2.265
+ 4: division  TOTAL  1            0.246        0.232
+ 5: division  TOTAL 12            1.031        1.063
+ 6: division  TOTAL 36            5.576        4.072
+ 7:    group  CP111  1            0.328        0.322
+ 8:    group  CP111 12            1.139        1.099
+ 9:    group  CP111 36            6.020        2.072
+10:    group  TOTAL  1            0.255        0.255
+11:    group  TOTAL 12            0.974        1.225
+12:    group  TOTAL 36            5.374        3.389

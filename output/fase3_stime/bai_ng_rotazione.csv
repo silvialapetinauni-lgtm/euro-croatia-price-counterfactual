@@ -1,7 +1,0 @@
-pannello,k,serie,versione,rho1,rho2,r2_f1,r2_f2,r2_f3
-divisioni,2,TOTAL,std,0.9993,0.9981,0.9745,0.9732,
-divisioni,2,TOTAL,nostd,0.9993,0.9923,0.9909,0.9794,
-divisioni,2,CP111,std,0.9993,0.9978,0.9734,0.971,
-divisioni,2,CP111,nostd,0.9993,0.9916,0.9907,0.9782,
-gruppi,3,TOTAL,std,0.9988,0.9711,0.9568,0.7777,0.8874
-gruppi,3,TOTAL,nostd,0.999,0.9966,0.9485,0.8963,0.9906

@@ -1,0 +1,3 @@
+series,pre_months,impulse_jan2017,n_obs,n_parameters,r2_pre,r2_adj_pre,rmse_pre,sd_y_pre,post_months,NA_post
+TOTAL,216,FALSE,216,26,0.634053,0.585902,0.230235,0.381478,36,0
+CP111,216,TRUE,215,27,0.611376,0.55997,0.244808,0.393616,36,0

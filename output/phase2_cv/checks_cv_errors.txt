@@ -1,0 +1,41 @@
+=== Checks of 08_cv_errors.R (2026-12-05 19:38) ===
+
+1. Origins used by series and h (expected: TOTAL 61/61/61, CP111 60/49/36)
+ series h1 h12 h36
+  CP111 60  49  36
+  TOTAL 61  61  61
+   outcome: OK 
+
+2. CP111: no error used contains January 2017 in the first h months
+  h      first       last
+ 36 2014-12-01 2016-12-01
+ 12 2016-01-01 2016-12-01
+  1 2016-12-01 2016-12-01
+   outcome: OK 
+
+3. RMSE on the level, std version, comparison with design document v2.14
+ series        method  k  h  rmse expected rmse_rel   ok
+  TOTAL OLS_benchmark NA  1 0.263     0.26    1.000 TRUE
+  TOTAL OLS_benchmark NA 12 0.918     0.92    1.000 TRUE
+  TOTAL OLS_benchmark NA 36 3.931     3.93    1.000 TRUE
+  TOTAL   BaiWang_pre  2  1 0.232     0.23    0.884 TRUE
+  TOTAL   BaiWang_pre  2 12 1.063     1.06    1.158 TRUE
+  TOTAL   BaiWang_pre  2 36 4.072     4.07    1.036 TRUE
+  TOTAL           PCR 14  1 0.238     0.24    0.907 TRUE
+  TOTAL           PCR 14 12 0.414     0.41    0.451 TRUE
+  TOTAL           PCR 14 36 0.900     0.90    0.229 TRUE
+  CP111 OLS_benchmark NA  1 0.367     0.37    1.000 TRUE
+  CP111 OLS_benchmark NA 12 1.191     1.19    1.000 TRUE
+  CP111 OLS_benchmark NA 36 2.148     2.15    1.000 TRUE
+  CP111   BaiWang_pre  2  1 0.336     0.34    0.916 TRUE
+  CP111   BaiWang_pre  2 12 1.149     1.15    0.965 TRUE
+  CP111   BaiWang_pre  2 36 3.909     3.91    1.820 TRUE
+  CP111           PCR 14  1 0.332     0.33    0.905 TRUE
+  CP111           PCR 14 12 1.242     1.24    1.043 TRUE
+  CP111           PCR 14 36 2.709     2.71    1.261 TRUE
+   outcome: OK (all equal to the second decimal place) 
+
+4. Relative RMSE of the benchmark = 1
+   outcome: OK 
+
+Summary: 1 = TRUE | 2 = TRUE | 3 = TRUE | 4 = TRUE 

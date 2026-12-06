@@ -1,16 +1,16 @@
-# Installa (se mancano) e carica i pacchetti usati nel progetto.
+# Installs (if missing) and loads the packages used in the project.
 
 packages <- c(
-  "hicp",      # download dei dati Eurostat (ECOICOP v2)
+  "hicp",      # download of the Eurostat data (ECOICOP v2)
   "data.table",
   "dplyr",
   "tidyr",
   "readr",
   "lubridate",
   "ggplot2",
-  "glmnet",    # lasso per FarmTreat
-  "R.utils",   # fread dei .csv.gz (previsioni della CV)
-  "sandwich"   # stimatori HAC per l'inferenza
+  "glmnet",    # lasso for FarmTreat
+  "R.utils",   # fread of the .csv.gz files (CV forecasts)
+  "sandwich"   # HAC estimators for inference
 )
 
 missing <- packages[!packages %in% rownames(installed.packages())]

@@ -1,0 +1,34 @@
+=== Checks of 15_bai_ng.R (2026-12-05 19:39) ===
+
+A. Fictitious date (end of the pre-period in December 2019 = origin 61 of the CV)
+ series version  diff_tw diff_reest diff_projection_groups14_pcr
+  TOTAL     std 1.11e-16   1.33e-15                            0
+  TOTAL   nostd 5.55e-17   1.44e-15                            0
+  CP111     std 2.78e-17   1.67e-16                            0
+  CP111   nostd 6.94e-18   0.00e+00                            0
+   outcome: OK (matches the CV) 
+
+B. Croatian data after December 2022 replaced by random numbers
+ series version diff_tw diff_reest diff_projection diff_variance
+  TOTAL     std       0          0               0             0
+  TOTAL   nostd       0          0               0             0
+  CP111     std       0          0               0             0
+  CP111   nostd       0          0               0             0
+   outcome: OK (the counterfactual does not change) 
+
+C. Projection variant (divisions, k = 2) = Bai and Wang pre counterfactual (step 3.1)
+ series version diff_exact_ols diff_csv_step31
+  TOTAL     std       6.66e-16        4.55e-07
+  TOTAL   nostd       2.78e-17        4.56e-07
+  CP111     std       4.44e-16              NA
+  CP111   nostd       9.02e-17              NA
+   CP111 std, January 2023, against bai_wang_summary.csv (4 decimals): 4.33e-05 
+   outcome: OK 
+
+D. y(0) = c_t' coef in the basis of each version: maximum difference 2.22e-16 
+E. rho_1, rho_2, R^2 against rho_diagnostics.csv (4 decimals): maximum difference 4.24e-05 
+F. (1/T0) cbar' Q^-1 Phi Q^-1 cbar = cbar' (C'C)^-1 S (C'C)^-1 cbar: difference 6.51e-19 
+   mean of the Croatian pre-period residuals (choice 3): 8.69e-18 
+G. Projection on the groups (k = 14) = PCR (OLS on 1 and 14 factors, pre): maximum difference 1.55e-15 
+
+Summary: A = TRUE | B = TRUE | C = TRUE | D = TRUE | E = TRUE | F = TRUE | G = TRUE 

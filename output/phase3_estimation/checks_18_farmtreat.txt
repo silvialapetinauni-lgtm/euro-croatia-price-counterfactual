@@ -1,0 +1,16 @@
+=== Checks of 18_farmtreat.R (2026-12-05 19:40) ===
+
+0. Fictitious date (end of the pre-period in December 2019 = origin 61 of the CV)
+ series version  k max_diff
+  TOTAL     std 14        0
+  TOTAL   nostd 21        0
+  CP111     std 14        0
+  CP111   nostd 21        0
+   outcome: OK (matches the CV) 
+
+1. h = 1 RMSE recomputed from the CV errors = cv_rmse.csv: OK (61 errors TOTAL, 60 CP111)
+
+2. Lasso on the actual pre-period (TOTAL)
+ series version  k lambda n_selected selected_series coefficient
+  TOTAL     std 14 0.0627          1        CY_CP072      0.0234
+  TOTAL   nostd 21 0.1917          0            <NA>          NA

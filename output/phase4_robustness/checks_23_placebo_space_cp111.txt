@@ -1,0 +1,28 @@
+=== Checks of 23_placebo_space_cp111.R (2026-12-05 19:42) ===
+USED in the paper as a check, decided on 9/11/2026 after seeing the result (pre_registered_choices.md, section 11)
+
+A. Croatian impact redone against farmtreat_summary.csv: difference 3.1e-07 
+B. Series of the country removed from the controls (14 countries): TRUE 
+C. Pre-period means by month equal to zero after deseasonalisation: TRUE 
+
+Placebo in space, CP111 impact (decreasing order of |impact| / pre RMSE)
+ unit impact_jan2023 rmse_pre normalised_impact n_lasso rank p_croatia
+   HR         2.8188   0.2635           10.6962       0    1    0.0667
+   LU         2.1163   0.2507            8.4405       1    2        NA
+   ES         0.3139   0.0823            3.8161       6    3        NA
+   SE         0.8848   0.2353            3.7600       1    4        NA
+   BE         0.3832   0.1329            2.8836       1    5        NA
+   EL         0.8776   0.3542            2.4778       3    6        NA
+   PT         0.3670   0.1612            2.2767       7    7        NA
+   DK         0.4466   0.2025            2.2053       0    8        NA
+   IE        -0.5754   0.2626            2.1915       1    9        NA
+   NL        -0.3342   0.1630            2.0502       3   10        NA
+   DE         0.2493   0.1265            1.9704       2   11        NA
+   AT         0.2825   0.1948            1.4502       0   12        NA
+   FR         0.1811   0.1470            1.2320       9   13        NA
+   IT        -0.0863   0.0809            1.0676       0   14        NA
+   FI         0.0085   0.3064            0.0277       3   15        NA
+
+Croatia: rank 1 of 15; p = 0.067 (minimum 1/15 = 0.067)
+
+Summary of the checks: A = TRUE | B = TRUE | C = TRUE 

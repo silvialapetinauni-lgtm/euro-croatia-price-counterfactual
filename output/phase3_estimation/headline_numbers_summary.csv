@@ -1,0 +1,14 @@
+series,outcome,method,role,effect,cv_rmse_h1,threshold,threshold_design,t,n_cv_errors,p_value,p_method,band_low,band_high,significant_t,significant_p,note
+TOTAL,impact_jan2023,FarmTreat,main,0.413372,0.238663,0.46777,0.47,1.732035,61,0.112903,empirical on the CV,,,no,no,61 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 62
+TOTAL,impact_jan2023,OLS_benchmark,robustness,-0.217527,0.262712,0.514907,0.51,-0.828004,61,0.451613,empirical on the CV,,,no,no,61 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 62
+TOTAL,impact_jan2023,BaiWang_pre,robustness,-0.408794,0.232129,0.454964,0.46,-1.761064,61,0.112903,empirical on the CV,,,no,no,61 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 62
+TOTAL,impact_jan2023,BaiNg_reest,comparison (descriptive),-0.415507,,,,,,,,,,,,"rho2 = 0.9981 >= 0.71; effect only, no test (15_bai_ng.R)"
+TOTAL,impact_jan2023,BaiNg_tw,comparison (descriptive),-0.40329,,,,,,,,,,,,"rho2 = 0.9981 >= 0.71; effect only, no test (15_bai_ng.R)"
+TOTAL,cumulative_dec2023,FarmTreat,main,2.169605,,,,,,0.027473,pre-period blocks,0.100687,3.843325,,yes,95% band and p-value from the 181 blocks of 36 months of pre-period residuals (18_farmtreat.R)
+TOTAL,cumulative_dec2025,FarmTreat,main,7.947562,,,,,,0.005495,pre-period blocks,5.715178,9.375832,,yes,95% band and p-value from the 181 blocks of 36 months of pre-period residuals (18_farmtreat.R)
+TOTAL,avg_effect_36_months,BaiWang_pre,average effect,0.113414,,,,,,0.06986,HAC (14_bai_wang.R),-0.009206,0.236034,,no,95% CI; not used for the cumulative effect
+TOTAL,avg_effect_36_months,BaiNg_reest,average effect,0.11322,,,,,,0.015621,variance of section 7.2 (15_bai_ng.R),0.021434,0.205007,,yes,95% CI; not used for the cumulative effect
+TOTAL,avg_effect_36_months,BaiNg_tw,comparison,0.114805,,,,,,0.017226,variance of section 7.2 (15_bai_ng.R),0.020335,0.209275,,yes,95% CI; not used for the cumulative effect
+CP111,impact_jan2023,FarmTreat,main,2.818834,0.333877,0.654386,0.65,8.442743,60,0.016393,empirical on the CV,,,yes,yes,60 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 61
+CP111,impact_jan2023,OLS_benchmark,robustness,2.436476,0.366565,0.718454,0.72,6.646784,60,0.016393,empirical on the CV,,,yes,yes,60 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 61
+CP111,impact_jan2023,BaiWang_pre,robustness,1.900581,0.335799,0.658153,0.66,5.659885,60,0.016393,empirical on the CV,,,yes,yes,60 CV errors at h = 1; p = (1 + #{|e| >= |effect|}) / 61

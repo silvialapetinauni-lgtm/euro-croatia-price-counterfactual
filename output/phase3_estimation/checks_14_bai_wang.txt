@@ -1,0 +1,25 @@
+=== Checks of 14_bai_wang.R (2026-12-05 19:39) ===
+
+0. Fictitious date (end of the pre-period in December 2019 = origin 61 of the CV): Bai and Wang pre
+ series version diff_counterfactual diff_coefficients cv_residual
+  TOTAL     std            4.44e-16          1.11e-16    2.78e-16
+  TOTAL   nostd            2.22e-16          1.39e-17    1.11e-16
+  CP111     std            2.22e-16          9.71e-17    2.22e-16
+  CP111   nostd            1.39e-16          1.56e-17    1.04e-17
+   outcome: OK (matches the CV) 
+
+1. Exact properties of the average effect (TOTAL)
+ version i_mean_observed_minus_counterfactual ii_lrv_post_residuals
+     std                                    0              4.34e-19
+   nostd                                    0              8.67e-19
+   outcome: OK 
+
+2. HAC lags: pre 4 - post 3 - full sample 4 (expected 4, 3, 4)
+
+3. Decomposition: tau* = intercept part + loadings part
+   maximum difference: 1.11e-16 
+
+4. Var(f_t): Q from the estimated loadings; with F'F/T = I, Q = diag(eigenvalues)/N
+   maximum off-diagonal of Q: 1.01e-17 
+
+Summary: 0 = TRUE | 1 = TRUE | 3 = TRUE 

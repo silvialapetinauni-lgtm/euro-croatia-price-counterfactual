@@ -1,14 +1,14 @@
-# `data/raw/` — dati originali
+# `data/raw/` — original data
 
-Dati scaricati da Eurostat con `R/fase1_dati/01_download_hicp.R`. **Non si modificano a mano**:
-ogni trasformazione passa da uno script. Per riscaricare, cancellare il file e rilanciare lo script
-(Eurostat rivede le serie: annotare la data del download).
+Data downloaded from Eurostat with `R/phase1_data/01_download_hicp.R`. **Never edited by hand**:
+every transformation goes through a script. To download again, delete the file and rerun the script
+(Eurostat revises the series: note the download date).
 
-| File | Contenuto | Formato | Usato in |
+| File | Content | Format | Used in |
 |---|---|---|---|
-| `hicp_minr_I25.rds` | indici HICP mensili, ECOICOP v2 (Eurostat `prc_hicp_minr`), base 2025 = 100 (`I25`); gen 1996 – dic 2025; UE27 + NO, IS, CH; 553 codici (TOTAL, divisioni `CPxx`, gruppi `CPxxx`, classi, sottoclassi, aggregati speciali) | lungo: `unit`, `coicop18`, `geo`, `time` (`"AAAA-MM"`), `values` | **input di tutto**: verifica (02), trasformazioni (03), verifiche sulle scelte (04, 05, python) |
-| `hicp_iw.rds` | pesi delle voci, per mille, annuali 2005–2025 (Eurostat `prc_hicp_iw`) | lungo: `coicop18`, `statinfo`, `geo`, `time` (`"AAAA"`), `values` | verifica (02); in Fase 3 per aggregare gli effetti delle voci croate |
-| `conteggi.csv` | numero di serie complete per livello ECOICOP: N controlli (25 paesi), con NO/IS/CH, voci croate n0, T0 = 216, rapporto N/T0 | una riga per livello | Fase 1, scelta del livello dei controlli (gruppi: N = 1.113; divisioni: N = 325) |
+| `hicp_minr_I25.rds` | monthly HICP indices, ECOICOP v2 (Eurostat `prc_hicp_minr`), base 2025 = 100 (`I25`); Jan 1996 – Dec 2025; EU27 + NO, IS, CH; 553 codes (TOTAL, divisions `CPxx`, groups `CPxxx`, classes, subclasses, special aggregates) | long: `unit`, `coicop18`, `geo`, `time` (`"YYYY-MM"`), `values` | **input of everything**: checks (02), transformations (03), checks on the choices (04, 05, python) |
+| `hicp_iw.rds` | item weights, per thousand, annual 2005–2025 (Eurostat `prc_hicp_iw`) | long: `coicop18`, `statinfo`, `geo`, `time` (`"YYYY"`), `values` | checks (02) |
+| `counts.csv` | number of complete series by ECOICOP level: N controls (25 countries), with NO/IS/CH, Croatian items n0, T0 = 216, ratio N/T0 | one row per level | Phase 1, choice of the level of the controls (groups: N = 1,113; divisions: N = 325) |
 
-Download: ottobre 2026. Attenzione: la Grecia è `EL`, non `GR`; non mescolare con il vecchio
+Download: October 2026. Note: Greece is `EL`, not `GR`; do not mix with the old
 `prc_hicp_midx` (ECOICOP v1, base 2015).

@@ -1,0 +1,10 @@
+method,quantity,estimate,actual_estimate_phase3,cv_rmse_h1,threshold,t,n_cv_errors,p_value,band_low,band_high,p_method,no_effect
+FarmTreat,impact_jan2017,-0.43291,0.413372,0.234063,0.458756,-1.849541,60,0.098361,,,empirical on the CV,yes
+BaiWang_pre,impact_jan2017,0.073385,-0.408794,0.233864,0.458364,0.313793,60,0.754098,,,empirical on the CV,yes
+OLS_benchmark,impact_jan2017,-0.141186,-0.217527,0.264265,0.517949,-0.534259,60,0.622951,,,empirical on the CV,yes
+FarmTreat,cumulative_dec2017,0.003423,2.169605,,,,,1,-1.693034,1.69697,109 blocks of the fictitious pre,yes
+FarmTreat,cumulative_dec2019,-0.193458,7.947562,,,,,0.881818,-1.920511,2.602355,109 blocks of the fictitious pre,yes
+FarmTreat,avg_effect_36_months,-0.005374,0.220766,,,,,0.881818,-0.053348,0.072288,109 blocks of the fictitious pre (cumulative / 36),yes
+BaiWang_pre,avg_effect_36_months,0.099345,0.113414,,,,,0.00415,0.031419,0.167272,HAC (as 14_bai_wang.R),no
+BaiNg_reest,impact_jan2017,0.067112,-0.415507,,,,,,,,descriptive: rho2 = 0.683 < 0.71 (from the CV),
+BaiNg_reest,avg_effect_36_months,0.099466,0.11322,,,,,,,,descriptive: rho2 = 0.683 < 0.71 (from the CV),

@@ -1,0 +1,42 @@
+=== Checks of 17_benchmark_ols.R (2026-12-05 19:40) ===
+
+A. Fictitious date (end of the pre-period in December 2019 = origin 61 of the CV): OLS_benchmark
+ series cv_version impulse estimation_months diff_forecast
+  TOTAL        std   FALSE               180             0
+  TOTAL      nostd   FALSE               180             0
+  CP111        std    TRUE               180             0
+  CP111      nostd    TRUE               180             0
+   outcome: OK (matches the CV) 
+
+B. Phase 3 deseasonalised files = transformations of script 07
+ series croatia_hr_deseas_origin_dec2022 benchmark_deseas_ctrl_2005_2025
+  TOTAL                                0                               0
+  CP111                                0                               0
+   outcome: OK 
+
+C. Golden rule: post-period Croatian data replaced by random numbers
+ series diff_forecast_random_deseas diff_coef_random_deseas diff_pre_random_raw
+  TOTAL                           0                       0                   0
+  CP111                           0                       0                   0
+ diff_forecast_random_raw
+                        0
+                        0
+   outcome: OK (identical, difference 0) 
+
+D. Estimates: full rank, no NA in the 36 post-period months, zero residual in January 2017 (CP111)
+ series estimation_months parameters rank coef_NA forecasts NA_post NA_effect
+  TOTAL               216         26   26       0        36       0         0
+  CP111               216         27   27       0        36       0         0
+ residual_jan2017 diff_pred_coef
+         9.06e-02              0
+        -8.88e-16              0
+   outcome: OK 
+
+Pre-period summary (R^2 and RMSE over the observed months; CP111 without January 2017)
+ series pre_months impulse_jan2017 n_obs n_parameters r2_pre r2_adj_pre
+  TOTAL        216           FALSE   216           26 0.6341     0.5859
+  CP111        216            TRUE   215           27 0.6114     0.5600
+ rmse_pre sd_y_pre post_months NA_post
+   0.2302   0.3815          36       0
+   0.2448   0.3936          36       0
+

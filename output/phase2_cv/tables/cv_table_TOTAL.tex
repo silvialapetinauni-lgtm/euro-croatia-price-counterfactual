@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Standardised (main)} & \multicolumn{3}{c}{Not standardised} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & $h=1$ & $h=12$ & $h=36$ & $h=1$ & $h=12$ & $h=36$ \\
+\midrule
+OLS benchmark & 0.26 (+0.06) & 0.92 (+0.70) & 3.93 (+3.43) & \multicolumn{3}{c}{(same)} \\
+Bai and Wang pre & 0.88 (+0.08) & 1.16 (+0.87) & 1.04 (+3.81) & 0.99 (+0.07) & 1.21 (+0.53) & 1.49 (+4.55) \\
+PCR, CV $k$ & 0.91 (+0.00) & 0.45 ($-$0.05) & 0.23 (+0.23) & 0.93 (+0.06) & 0.89 (+0.62) & 1.02 (+3.41) \\
+FarmTreat, CV $k$ & 0.91 (+0.00) & 0.45 ($-$0.05) & 0.23 (+0.24) & 0.93 (+0.06) & 0.89 (+0.62) & 1.02 (+3.41) \\
+Bai and Ng tall-wide & 0.88 (+0.08) & 1.15 (+0.84) & 1.11 (+3.98) & 1.03 (+0.06) & 1.21 (+0.51) & 1.48 (+4.47) \\
+Bai and Ng with re-estimation & 0.88 (+0.08) & 1.16 (+0.87) & 1.08 (+3.93) & 1.00 (+0.07) & 1.21 (+0.53) & 1.49 (+4.53) \\
+\bottomrule
+\end{tabular}
+\caption{Phase 2 CV, \texttt{TOTAL}, all origins (61, 61, 61 origins at $h = 1, 12, 36$). Bai and Wang pre and Bai and Ng on the divisions with $k = 2$, PCR and FarmTreat on the groups. Benchmark: RMSE on the price level (percentage points); other methods: RMSE relative to the benchmark (below 1 the method beats it). In brackets the mean error on the level, observed minus forecast (positive: the method underestimates prices). $k$ of PCR and FarmTreat chosen by the CV (RMSE of \texttt{TOTAL} at $h = 12$): $k = 14$ in the standardised version, $k = 21$ in the non-standardised one.}
+\label{tab:cv-total}
+\end{table}

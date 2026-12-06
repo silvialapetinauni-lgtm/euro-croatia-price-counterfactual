@@ -1,9 +1,0 @@
-campione,serie,versione,ruolo,rho1,rho2,r2_f1,r2_f2,mesi_tall,mesi_pre,esito_regola
-"fase3: tall 2005-2025, wide 2005-2022",TOTAL,std,regola,0.9993,0.9981,0.9745,0.9732,252,216,"rho2 >= 0,71: Bai e Ng nel testo"
-"fase3: tall 2005-2025, wide 2005-2022",TOTAL,nostd,descrittivo,0.9993,0.9923,0.9909,0.9794,252,216,""
-"fase3: tall 2005-2025, wide 2005-2022",CP111,std,descrittivo,0.9993,0.9978,0.9734,0.971,252,215,""
-"fase3: tall 2005-2025, wide 2005-2022",CP111,nostd,descrittivo,0.9993,0.9916,0.9907,0.9782,252,215,""
-"controllo: tall 2005-2022, wide 2005-2019 (origine 61 della CV)",TOTAL,std,controllo,0.9838,0.1394,0.4895,0.3599,216,180,""
-"controllo: tall 2005-2022, wide 2005-2019 (origine 61 della CV)",TOTAL,nostd,controllo,0.9988,0.8317,0.983,0.2121,216,180,""
-"controllo: tall 2005-2022, wide 2005-2019 (origine 61 della CV)",CP111,std,controllo,0.9835,0.1962,0.4909,0.3711,216,179,""
-"controllo: tall 2005-2022, wide 2005-2019 (origine 61 della CV)",CP111,nostd,controllo,0.9987,0.8062,0.9806,0.1986,216,179,""

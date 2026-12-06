@@ -1,0 +1,45 @@
+=== Checks of 22_placebo_space.R (2026-12-05 19:42) ===
+
+A. Croatia redone against farmtreat_monthly.csv: max difference 4.7e-07 
+
+B. Series removed from the controls for each country
+ country removed remaining country_still_in croatia
+      AT      46      1067            FALSE   FALSE
+      BE      44      1069            FALSE   FALSE
+      DE      44      1069            FALSE   FALSE
+      DK      41      1072            FALSE   FALSE
+      EL      46      1067            FALSE   FALSE
+      ES      42      1071            FALSE   FALSE
+      FI      45      1068            FALSE   FALSE
+      FR      46      1067            FALSE   FALSE
+      IE      45      1068            FALSE   FALSE
+      IT      46      1067            FALSE   FALSE
+      LU      47      1066            FALSE   FALSE
+      NL      41      1072            FALSE   FALSE
+      PT      46      1067            FALSE   FALSE
+      SE      43      1070            FALSE   FALSE
+   outcome: TRUE 
+C. Pre-period means by month after deseasonalisation (max |mean|): 2e-16 
+   outcome: TRUE 
+
+Placebo in space, FarmTreat, TOTAL std (decreasing order of the post RMSE / pre RMSE ratio)
+ unit rmse_pre rmse_post ratio impact_jan2023 cumulative_dec2025 n_lasso rank
+   AT    0.185     0.573  3.10         1.4392              10.94       0    1
+   BE    0.241     0.652  2.71        -0.1767              10.07      14    2
+   DK    0.229     0.620  2.70         0.3715               4.24       1    3
+   FR    0.151     0.329  2.18         0.3869               1.72       1    4
+   FI    0.184     0.382  2.08        -0.6200              -1.28       2    5
+   SE    0.241     0.497  2.07        -1.7378              -5.62       8    6
+   IE    0.212     0.395  1.87        -0.3498               3.61       0    7
+   PT    0.304     0.537  1.76        -0.6824               3.11       0    8
+   ES    0.305     0.528  1.73         0.7708              11.36       2    9
+   IT    0.276     0.474  1.71        -0.9015              -3.13       1   10
+   HR    0.249     0.387  1.56         0.4134               7.95       1   11
+   NL    0.388     0.599  1.54        -1.6353               1.26      15   12
+   DE    0.227     0.342  1.51        -0.1486               1.31      19   13
+   LU    0.246     0.332  1.35        -0.0288               4.90       6   14
+   EL    0.455     0.503  1.11         0.3238               7.82       0   15
+
+Croatia: rank 11 of 15; p = 0.733 (minimum 1/15 = 0.067)
+
+Summary of the checks: A = TRUE | B = TRUE | C = TRUE 
