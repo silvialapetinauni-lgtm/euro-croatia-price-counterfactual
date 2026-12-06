@@ -17,7 +17,7 @@ No estimate and no choice in `docs/pre_registered_choices.md` was changed.
   documented, no Croatian information after December 2022 (or after the origin, in the CV) in the estimates.
 - **Code: correct and well checked.** Every Phase 3 estimate recovers the CV exactly with a fake
   date (differences ≤ 1.4·10⁻¹⁵); the "random Croatian post period" checks give zero difference.
-- **Verifiable pre-registration:** the tag `pre-registration-2026-10-28` (commit `075f64f`) precedes all the
+- **Verifiable pre-registration:** commit `075f64f` precedes all the
   estimates; sections 9, 10 and 11 of `pre_registered_choices.md` were committed before the
   corresponding scripts (commits `8730b9a` → `c646048`, `a34f85b` → `6bdd627`, `2ee1fa9` → `ea726b8`).
 - **A method point for the paper** (section 4.1): the average effect of Bai and Wang and of Bai and Ng

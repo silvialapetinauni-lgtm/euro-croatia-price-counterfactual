@@ -38,7 +38,7 @@ fixed in `07_cv_forecasts.R` (`standardize = standardize`).
 | `11_lasso_mde.R` | step 2.6 (Silvia): FarmTreat lasso at the chosen k (origins with a selection, selected series with readable names, FarmTreat − PCR difference) and minimum detectable effect = 2.8 × RMSE (Table 27 of the design document; Bai and Ng on all origins and on those up to June 2018). A few seconds | `output/phase2_cv/tables/lasso_summary.csv`, `lasso_series.csv`, `mde.csv`, `mde_std.tex`, `mde_nostd.tex`, `lasso_series_std.tex`; report in `docs/phase2_cv/checks_11_lasso_mde.md` |
 | `12_seasonality_cp111.R` | step 2.7 (Silvia): CV of `CP111` with three seasonality treatments (two blocks, one set of means, one set + 2013 step), all methods at the chosen k, for the group decision in `docs/pre_registered_choices.md`. It reads data and functions from script 07 without rerunning its loop; with two blocks it recovers exactly the forecasts of script 07. About 1 minute | `output/phase2_cv/tables/seasonality_cp111.csv`, `seasonality_cp111.tex` |
 
-Run order: 07 → 08 → 10 → 09 → 11 → 12 (script 09 reads the k chosen by script 10; scripts 11 and 12 read the files of 07, 08 and 10). The choices, approved by the group on 28 October 2026 before the estimates (tag `pre-registration-2026-10-28`), are in `docs/pre_registered_choices.md`.
+Run order: 07 → 08 → 10 → 09 → 11 → 12 (script 09 reads the k chosen by script 10; scripts 11 and 12 read the files of 07, 08 and 10). The choices, approved by the group on 28 October 2026 before the estimates (commit `075f64f`), are in `docs/pre_registered_choices.md`.
 
 ```r
 source("R/phase2_cv/07_cv_forecasts.R")      # or: Rscript R/phase2_cv/07_cv_forecasts.R

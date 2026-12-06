@@ -42,7 +42,7 @@ sector-specific effect at the changeover than with a large and persistent rise i
   empirical null distribution of forecast errors.
 - **Robustness:** placebo in time (fake adoption dates) and placebo in space (each of 14 other EU countries treated as if it had adopted the euro), plus a step-versus-ramp persistence check.
 - **Pre-registration:** all modelling choices were fixed and committed *before* any estimate was produced.
-  See the git tag [`pre-registration-2026-10-28`](../../tree/pre-registration-2026-10-28) and
+  See commit [`075f64f`](../../tree/075f64fd9dee5cb71643ed6d896d0d7977a76c25) (choices frozen on 28 October 2026) and
   [`docs/pre_registered_choices.md`](docs/pre_registered_choices.md).
 - **Data:** Eurostat HICP, monthly indices by ECOICOP v2 (`prc_hicp_minr`) and item weights (`prc_hicp_iw`),
   downloaded in October 2026.

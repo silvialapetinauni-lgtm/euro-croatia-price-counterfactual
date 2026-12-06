@@ -1,7 +1,7 @@
 # Phase 3, step 3.4 — Low-dimensional OLS benchmark
 
 **Date:** 6 November 2026. **Script:** `R/phase3_estimation/17_benchmark_ols.R`. **Choices:** `docs/pre_registered_choices.md`
-(unchanged; tag `pre-registration-2026-10-28`). Design document, sections "Low-dimensional benchmark" and
+(unchanged; commit `075f64f`). Design document, sections "Low-dimensional benchmark" and
 "January 2017 impulse for `CP111`"; outline, Phase 3, step 3.4.
 
 **This report gives only the numbers, without interpretation**: the reading is done together once

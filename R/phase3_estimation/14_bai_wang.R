@@ -4,7 +4,7 @@
 #
 # Phase 3, step 3.1: Bai and Wang (2026) on the divisions, k = 2 (design
 # document, Sec. 9.1, 9.2, 9.5, 9.8, 9.9; choices in docs/pre_registered_choices.md,
-# sections 5 and 6, tag pre-registration-2026-10-28).
+# sections 5 and 6, commit 075f64f).
 #
 #   1. PCA on the controls (divisions, deseasonalised file, k = 2) over Jan 2005 - Dec 2025.
 #   2. OLS of Croatia on (1, f_t) in the pre-period (up to Dec 2022): a(0), lambda(0)
