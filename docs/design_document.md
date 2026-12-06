@@ -131,7 +131,7 @@ Results and the choices fixed from them are in `docs/phase2_cv/` and `docs/pre_r
 
 All choices that determine the main results (data, transformations, k, methods, tests, reading rules
 including the wording for a non-significant result) were written in `docs/pre_registered_choices.md` and
-frozen with the git tag `pre-registration-2026-10-28` (commit `075f64f`) before any Phase 3 estimate.
+frozen with commit `075f64f` before any Phase 3 estimate.
 Later additions (FarmTreat block inference, placebos) are dated, and the document says which were written
 before and which after seeing estimates.
 

@@ -5,7 +5,7 @@
 (Draft of 25 October, PR #19.) It takes over Table 28 of design document v2.14 (choices approved with
 v2.12 and v2.13), updated with the Phase 2 results and with the decisions of 28 October: seasonality
 of `CP111` (section 3), rule for Bai and Ng in Phase 3 (section 2), new role of `CP111` (section 4).
-These choices are frozen by the git tag `pre-registration-2026-10-28` on commit `075f64f`.
+These choices are frozen by the git commit `075f64f`.
 
 **Update of 28 October 2026** (after the merge of PR #19): Bai and Ng with k = 1 removed from the rule
 of section 2 (rationale: "No method from which a result is read in the text, nor a substitute for it, is used in Phase 3 without having been evaluated in the CV. Robustness checks in the appendix do not require the CV: they serve to check whether sign and order of magnitude change with a choice, and neither their significance nor their minimum detectable effect is interpreted.");

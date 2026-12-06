@@ -1,7 +1,7 @@
 # Phase 3, step 3.1 — Bai and Wang (2026)
 
 **Date:** 28 October 2026. **Script:** `R/phase3_estimation/14_bai_wang.R`. **Choices:** `docs/pre_registered_choices.md`,
-sections 5 and 6 (tag `pre-registration-2026-10-28` on commit `075f64f`, merge of PR #25). Design document
+sections 5 and 6 (commit `075f64f`, merge of PR #25). Design document
 v2.15, Sec. 9.1, 9.2, 9.5, 9.8, 9.9.
 
 **This report gives only the numbers, without interpretation**: the reading is done jointly once all

@@ -2,7 +2,7 @@
 
 Script: [`R/phase3_estimation/13_rho_diagnostics.R`](../../R/phase3_estimation/13_rho_diagnostics.R). Output:
 `output/phase3_estimation/rho_diagnostics.csv`. Rule fixed on 28 October 2026 before any estimate
-(`docs/pre_registered_choices.md`, section 2; design document, Bai and Ng section; tag `pre-registration-2026-10-28`).
+(`docs/pre_registered_choices.md`, section 2; design document, Bai and Ng section; commit `075f64f`).
 
 **This is the first step of Phase 3, done before any estimate on Croatia.** The script uses the Croatian
 series on the pre-period only (truncated at December 2022 right after reading) and computes only the rotation between
